@@ -217,10 +217,39 @@ max-width:100%;
 }
 
 }
+.hidden{
+display:none !important;
+}
+.sidebar{
+position:fixed;
+left:20px;
+top:50%;
+transform:translateY(-50%);
+display:flex;
+flex-direction:column;
+gap:12px;
+z-index:999;
+}
+
+.sidebar a{
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(10px);
+padding:12px 18px;
+border-radius:15px;
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+.sidebar a:hover{
+background:#ff5f9d;
+transform:translateX(5px);
+}
 </style>
 </head>
 
 <body>
+
 <audio id="bgmusic" loop>
     <source src="Rafat Hasanlı - Eriyorum (320 kbps).mp3" type="audio/mpeg">
 </audio>
@@ -233,6 +262,16 @@ max-width:100%;
 <div class="card">
 
 <h1>Hoş Geldin Sevgilim ❤️</h1>
+<p id="buyukMesaj"
+style="
+font-size:20px;
+margin-top:20px;
+color:#ffd7e6;
+">
+
+⭐ Bu sitedeki her şey senin için hazırlandı.
+
+</p>
 <button onclick="document.getElementById('bgmusic').play()"
 style="
 display:inline-block;
@@ -271,9 +310,7 @@ ve kurulan hayallerin küçük bir hatırası...
 </div>
 
 <!-- Site İçeriği -->
-
 <div id="content" class="hidden">
-
 <section class="screen">
 
 <div class="card">
@@ -714,7 +751,37 @@ Seni her şeyden ve herkesten çok seviyorum. ❤️
 </div>
 
 </section>
+<section class="section" id="eglence">
 
+<h2>🎮 Eğlence Merkezi</h2>
+
+<div class="letter">
+
+<button onclick="loveMeter()">
+❤️ Aşk Ölçer
+</button>
+
+<p id="loveResult"></p>
+
+<br><br>
+
+<button onclick="kimDahaCokSeviyor()">
+🤭 Kim Daha Çok Seviyor?
+</button>
+
+<p id="kimSonuc"></p>
+
+<br><br>
+
+<button onclick="rastgeleMesaj()">
+🎁 Sürpriz Mesaj
+</button>
+
+<p id="surprizMesaj"></p>
+
+</div>
+
+</section>
 <section class="section">
 
 <p style="
@@ -724,14 +791,47 @@ text-align:center;
 ">
 
 ✨ 27.03.2026'dan sonsuzluğa... ❤️
+<section class="section">
 
+<button onclick="surprizAc()"
+style="
+padding:15px 25px;
+background:#ff5f9d;
+color:white;
+border:none;
+border-radius:15px;
+cursor:pointer;
+">
+
+❤️ Tıkla
+
+</button>
+
+<p id="gizliMesaj"
+style="
+display:none;
+margin-top:20px;
+font-size:20px;
+">
+
+Sen bu sitenin en güzel kısmısın. ❤️
+
+</p>
+
+</section>
 </p>
 
 </section>
 </div>
 
 <script>
+function surprizAc(){
 
+document.getElementById(
+"gizliMesaj"
+).style.display="block";
+
+}
 function checkPassword(){
 
 let pass=document.getElementById("password").value;
@@ -740,7 +840,7 @@ if(pass==="031027"){
 
 document.getElementById("loginScreen").style.display="none";
 document.getElementById("content").classList.remove("hidden");
-
+document.getElementById("sidebar").style.display="flex";
 }else{
 
 alert("Şifre yanlış ❤️");
@@ -774,8 +874,80 @@ document.getElementById("seconds").innerText=seconds;
 }
 
 setInterval(updateCounter,1000);
+function loveMeter(){
+
+document.getElementById("loveResult")
+.innerHTML="❤️ Sonuç: %1000000";
+
+}
+
+function kimDahaCokSeviyor(){
+
+document.getElementById("kimSonuc")
+.innerHTML="😂 Sonuç: İlayda bir tık önde";
+
+}
+
+function rastgeleMesaj(){
+
+const mesajlar=[
+
+"❤️ Seni Seviyorum",
+
+"🌙 İyi ki varsın",
+
+"💍 Bir gün hepsi gerçek olacak",
+
+"✨ Sen benim iyikimsin",
+
+"🫶 Her gün yeniden"
+
+];
+
+let sec=
+Math.floor(Math.random()*mesajlar.length);
+
+document.getElementById("surprizMesaj")
+.innerHTML=mesajlar[sec];
+
+}
+</script>
+<script>
+
+setInterval(() => {
+
+const heart = document.createElement("div");
+
+heart.innerHTML = "❤️";
+
+heart.style.position = "fixed";
+heart.style.left = Math.random()*100+"vw";
+heart.style.bottom = "-20px";
+heart.style.fontSize = "20px";
+heart.style.pointerEvents = "none";
+heart.style.zIndex = "999";
+
+document.body.appendChild(heart);
+
+let pos = -20;
+
+const move = setInterval(()=>{
+
+pos += 2;
+
+heart.style.bottom = pos+"px";
+
+if(pos > window.innerHeight){
+
+heart.remove();
+clearInterval(move);
+
+}
+
+},30);
+
+},2500);
 
 </script>
-
 </body>
 </html>
