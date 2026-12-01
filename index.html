@@ -770,6 +770,95 @@ border:1px solid rgba(255,255,255,0.15);
 box-shadow:none;
 }
 
+/* YENİ BİLGİ YARIŞI GÖRÜNÜMÜ */
+.trivia-stage{
+position:relative;
+overflow:hidden;
+background:radial-gradient(circle at top, rgba(0, 187, 249, 0.16), rgba(247, 37, 133, 0.12) 55%, rgba(6, 11, 30, 0.88) 100%);
+border:1px solid rgba(255, 209, 102, 0.42);
+box-shadow:0 14px 36px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(255, 255, 255, 0.04);
+border-radius:22px;
+padding:20px 16px;
+}
+
+.trivia-cat-pill{
+display:inline-block;
+padding:5px 14px;
+border-radius:999px;
+background:rgba(255, 95, 157, 0.2);
+border:1px solid rgba(255, 155, 200, 0.45);
+color:#ffd7e6;
+font-size:12.5px;
+font-weight:700;
+letter-spacing:0.4px;
+}
+
+.trivia-q-box{
+font-size:18px;
+font-weight:700;
+line-height:1.5;
+margin:14px 0 16px;
+color:#ffffff;
+text-shadow:0 2px 12px rgba(0,0,0,0.45);
+}
+
+.trivia-opt-btn{
+margin-top:0 !important;
+padding:13px 14px !important;
+font-size:14.5px !important;
+border-radius:16px !important;
+background:linear-gradient(145deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04)) !important;
+border:1px solid rgba(255,255,255,0.18) !important;
+box-shadow:0 6px 16px rgba(0,0,0,0.22) !important;
+}
+
+.trivia-opt-btn:hover{
+border-color:#00bbf9 !important;
+background:linear-gradient(145deg, rgba(0,187,249,0.26), rgba(247,37,133,0.18)) !important;
+}
+
+.winner-banner{
+margin-top:12px;
+padding:14px 16px;
+border-radius:18px;
+background:linear-gradient(135deg, rgba(255, 209, 102, 0.22), rgba(255, 95, 157, 0.24));
+border:1px solid rgba(255, 209, 102, 0.65);
+color:#fff3b0;
+font-size:16.5px;
+font-weight:800;
+box-shadow:0 0 28px rgba(255, 209, 102, 0.28);
+}
+
+/* HAVAİ FİŞEK KATMANI */
+#fireworksLayer{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:10120;
+overflow:hidden;
+}
+
+.firework-spark{
+position:fixed;
+width:8px;
+height:8px;
+border-radius:50%;
+pointer-events:none;
+transform:translate(-50%, -50%);
+animation:sparkFly 1.15s cubic-bezier(0.12, 0.85, 0.28, 1) forwards;
+}
+
+@keyframes sparkFly{
+0%{
+opacity:1;
+transform:translate(-50%, -50%) scale(1.2);
+}
+100%{
+opacity:0;
+transform:translate(calc(-50% + var(--fx)), calc(-50% + var(--fy))) scale(0.15);
+}
+}
+
 .wheel-wrap{position:relative;width:170px;height:170px;margin:14px auto;}
 
 .wheel-pointer{
@@ -1010,6 +1099,7 @@ h2{font-size:1.65rem !important;}
 <body>
 
 <div id="progressBar"></div>
+<div id="fireworksLayer"></div>
 
 <audio id="bgmusic" loop>
 <source src="Rafat Hasanlı - Eriyorum (320 kbps).mp3" type="audio/mpeg">
@@ -1383,7 +1473,7 @@ benim için çok değerli. ❤️
 <div class="section-divider"><span>✨ 📸 ✨</span></div>
 
 <section class="section" id="sec-galeri">
-<h2>📸 Bir Özlemin Başlangıcı</h2>
+<h2>📸 Birlikte Olduğumuz Kareler</h2>
 <div class="letter">
 Bazı fotoğraflar sadece fotoğraf değildir.
 
@@ -1407,7 +1497,7 @@ Ve her biri bizim hikâyemizin bir parçası... ❤️
 <div class="foto-kutu">
 <img id="galeriFoto" src="FOTO1.jpg" alt="Galeri Fotoğrafı" onclick="openLightbox()">
 <p id="fotoNo">1 / 6</p>
-<p id="fotoAciklama">📸 Bir Özlemin Başlangıcı ❤️</p>
+<p id="fotoAciklama">📸 Senin beni ve dünyamı güzelleştirdiğin kareler ❤️</p>
 </div>
 <button onclick="sonrakiFoto()" title="Sonraki Fotoğraf">❯</button>
 </div>
@@ -1499,7 +1589,7 @@ Seni her şeyden ve herkesten çok seviyorum. ❤️
 <div class="game-card">
 <div>
 <h3>🏒 Buz Hokeyi</h3>
-<p style="font-size:14px;opacity:0.88;">Parmak kaydırmalı akıcı hokey: Bota karşı oyna veya aynı ekranda 2 kişilik kapış.</p>
+<p style="font-size:14px;opacity:0.88;">Bota karşı, aynı ekranda 2 kişilik veya 2 telefondan canlı odada kapış!</p>
 </div>
 <button onclick="openHockeyWindow()">Oyuna Başla 🏒</button>
 </div>
@@ -1507,7 +1597,7 @@ Seni her şeyden ve herkesten çok seviyorum. ❤️
 <div class="game-card">
 <div>
 <h3>🧠 Bilgi Yarışı</h3>
-<p style="font-size:14px;opacity:0.88;">100+ soruluk sürekli değişen havuz! Tek başına süreli yarış veya 2 telefondan aynı odada kapış.</p>
+<p style="font-size:14px;opacity:0.88;">100+ soruluk sürekli değişen havuz! Tek başına süreli yarış veya 2 telefondan ortak süreli canlı oda.</p>
 </div>
 <button onclick="openTriviaWindow()">Oyuna Başla 🧠</button>
 </div>
@@ -1595,12 +1685,23 @@ Sen bu evrenin bu dünyanın ve en önemlisi benim en güzel sevgilimsin ❤️
 <div class="mode-pills">
 <button type="button" id="modeBotBtn" class="mode-pill-btn active-mode" onclick="setHockeyMode('bot')">🤖 Bota Karşı Oyna</button>
 <button type="button" id="mode2pBtn" class="mode-pill-btn" onclick="setHockeyMode('2p')">👥 Aynı Ekranda 2 Kişilik</button>
+<button type="button" id="modeLiveBtn" class="mode-pill-btn" onclick="setHockeyMode('live')">📱 2 Telefondan Canlı Oda</button>
 </div>
 
 <div id="botDiffRow" class="mode-pills">
 <button type="button" id="diffEasy" class="mode-pill-btn" onclick="setBotDifficulty('easy')">Kolay Bot</button>
 <button type="button" id="diffMed" class="mode-pill-btn active-mode" onclick="setBotDifficulty('medium')">Orta Bot</button>
 <button type="button" id="diffHard" class="mode-pill-btn" onclick="setBotDifficulty('hard')">Zor Bot</button>
+</div>
+
+<div id="hockeyLivePanel" class="hidden">
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0;">
+<input type="text" id="hkRoomCodeInput" placeholder="Oda Kodu (örn: 2703)" style="max-width:185px;margin-top:0;padding:10px 12px;font-size:14.5px;">
+<button type="button" class="mode-pill-btn active-mode" id="hkSideBlueBtn" onclick="selectHockeyLiveSide('blue')">💙 Mavi (Host)</button>
+<button type="button" class="mode-pill-btn" id="hkSidePinkBtn" onclick="selectHockeyLiveSide('pink')">💖 Pembe</button>
+<button type="button" class="mode-pill-btn" onclick="joinHockeyLiveRoom()" style="background:#00bbf9;color:#050816;">🔗 Odaya Bağlan</button>
+</div>
+<p id="hkLiveStatusText" style="font-size:12.5px;color:#72efdd;margin-bottom:6px;">Oda kodu seçilmedi</p>
 </div>
 
 <div class="scoreboard">
@@ -1613,6 +1714,7 @@ Sen bu evrenin bu dünyanın ve en önemlisi benim en güzel sevgilimsin ❤️
 <p id="hkGuideText" style="font-size:13px;color:#ffd7e6;margin-top:6px;">
 👆 Sahada parmağını kaydırarak alttaki vurucuyu hareket ettir.
 </p>
+<div id="hkWinnerBanner" class="winner-banner hidden"></div>
 
 <button type="button" class="sub-btn" onclick="resetHockeyGame()">🔄 Maçı Yeniden Başlat</button>
 </div>
@@ -1641,26 +1743,35 @@ Sen bu evrenin bu dünyanın ve en önemlisi benim en güzel sevgilimsin ❤️
 
 <div id="triviaLivePanel" class="hidden">
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0;">
-<input type="text" id="liveRoomCodeInput" placeholder="Oda Kodu (örn: 2703)" style="max-width:190px;margin-top:0;padding:10px 12px;font-size:14.5px;">
-<button type="button" class="mode-pill-btn active-mode" id="liveSideBlueBtn" onclick="selectLiveSide('blue')">💙 Mavi</button>
-<button type="button" class="mode-pill-btn" id="liveSidePinkBtn" onclick="selectLiveSide('pink')">💖 Pembe</button>
+<input type="text" id="liveRoomCodeInput" placeholder="Oda Kodu (örn: 2703)" style="max-width:170px;margin-top:0;padding:10px 12px;font-size:14.5px;">
+<select id="liveDurationSelect" style="max-width:130px;margin-top:0;padding:10px 8px;font-size:13.5px;">
+<option value="60">60 Sn</option>
+<option value="90" selected>90 Sn</option>
+<option value="120">120 Sn</option>
+<option value="180">180 Sn</option>
+</select>
+<button type="button" class="mode-pill-btn active-mode" id="liveSideBlueBtn" onclick="selectLiveSide('blue')">💙 Mavi (Mert)</button>
+<button type="button" class="mode-pill-btn" id="liveSidePinkBtn" onclick="selectLiveSide('pink')">💖 Pembe (İlayda)</button>
 <button type="button" class="mode-pill-btn" onclick="joinTriviaLiveRoom()" style="background:#00bbf9;color:#050816;">🔗 Odaya Bağlan</button>
+<button type="button" class="mode-pill-btn" onclick="restartTriviaLiveRoom()" style="background:#ffd166;color:#050816;">⏱️ Süreyi Başlat</button>
 </div>
 
 <div class="scoreboard">
 <span style="color:#a0c4ff;">💙 Mavi: <b id="liveBlueScoreEl">0</b></span>
-<span id="liveWaitBadge" style="color:#ffd166;">Oda kodu seçilmedi</span>
+<span id="liveClockEl" style="color:#ffd166;">⏱️ 01:30</span>
+<span id="liveWaitBadge" style="color:#72efdd;">Oda kodu seçilmedi</span>
 <span style="color:#ff9bc8;">💖 Pembe: <b id="livePinkScoreEl">0</b></span>
 </div>
 </div>
 
-<div style="background:rgba(5,9,24,0.65);border:1px solid rgba(255,209,102,0.35);border-radius:18px;padding:18px;">
-<div id="triviaCatBadge" style="font-size:12.5px;color:#ff9bc8;font-weight:700;">Genel Kültür & Güncel Havuz</div>
-<div id="triviaQuestionEl" style="font-size:17px;font-weight:700;margin:10px 0 14px;">
+<div class="trivia-stage">
+<span class="trivia-cat-pill" id="triviaCatBadge">Genel Kültür & Güncel Havuz</span>
+<div class="trivia-q-box" id="triviaQuestionEl">
 "Yarışı Başlat" butonuna bas veya 2 telefondan aynı odaya bağlan!
 </div>
 <div id="triviaOptsEl" class="quiz-options"></div>
 <p id="triviaFbEl" style="margin-top:12px;font-size:14px;font-weight:700;min-height:22px;"></p>
+<div id="triviaWinnerBanner" class="winner-banner hidden"></div>
 </div>
 
 <button type="button" id="triviaStartBtn" onclick="startTriviaRace()" style="background:#f72585;">🚀 Yarışı Başlat</button>
@@ -1682,6 +1793,35 @@ const s = Math.max(0, Math.ceil(sec));
 const m = Math.floor(s / 60);
 const rem = s % 60;
 return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+}
+
+function triggerFireworks(burstCount = 7){
+const layer = document.getElementById("fireworksLayer");
+const palette = ["#ff5f9d", "#ffd166", "#00bbf9", "#80ed99", "#ff9bc8", "#c77dff", "#ffffff"];
+
+for(let b = 0; b < burstCount; b++){
+setTimeout(() => {
+const cx = (14 + Math.random() * 72) * window.innerWidth / 100;
+const cy = (16 + Math.random() * 52) * window.innerHeight / 100;
+const sparks = isMobile ? 18 : 26;
+const color = palette[b % palette.length];
+
+for(let i = 0; i < sparks; i++){
+const sp = document.createElement("span");
+sp.className = "firework-spark";
+const angle = (Math.PI * 2 / sparks) * i + (Math.random() * 0.25);
+const radius = 65 + Math.random() * 95;
+sp.style.left = cx + "px";
+sp.style.top = cy + "px";
+sp.style.background = i % 3 === 0 ? palette[(b + i) % palette.length] : color;
+sp.style.boxShadow = `0 0 10px ${sp.style.background}`;
+sp.style.setProperty("--fx", Math.cos(angle) * radius + "px");
+sp.style.setProperty("--fy", Math.sin(angle) * radius + "px");
+layer.appendChild(sp);
+setTimeout(() => sp.remove(), 1200);
+}
+}, b * 240);
+}
 }
 
 function syncMusicUI(){
@@ -2131,6 +2271,7 @@ document.getElementById("triviaWindowBody").classList.remove("hidden");
 document.getElementById("hockeyWindowBody").classList.add("hidden");
 document.getElementById("gameWindowBackdrop").classList.remove("hidden");
 document.getElementById("triviaPoolSizeEl").innerText = ALL_TRIVIA_QUESTIONS.length;
+hideTriviaWinnerBanner();
 syncTriviaClock();
 }
 
@@ -2139,6 +2280,7 @@ activeWindowType = null;
 triviaRunning = false;
 clearInterval(triviaTimer);
 stopLiveTriviaPoll();
+stopHockeyLiveSync();
 document.getElementById("gameWindowBackdrop").classList.add("hidden");
 }
 
@@ -2146,7 +2288,7 @@ function handleBackdropClick(e){
 if(e.target.id === "gameWindowBackdrop") closeGameWindow();
 }
 
-// KAYDIRMALI BUZ HOKEYİ (BOT & 2 KİŞİLİK)
+// KAYDIRMALI BUZ HOKEYİ (BOT, 2 KİŞİLİK & 2 TELEFONDAN CANLI ODA)
 const hkCanvas = document.getElementById("hockeyCanvas");
 const hkCtx = hkCanvas.getContext("2d");
 const HK_W = hkCanvas.width;
@@ -2155,6 +2297,12 @@ const HK_H = hkCanvas.height;
 let hockeyMode = "bot";
 let botDiff = "medium";
 const winTarget = 5;
+
+let hkLiveSide = "blue";
+let hkRoomCode = "";
+let hkPollTimer = null;
+let hkSyncTimer = null;
+let hkCelebrated = false;
 
 let hk = {
 puckX: HK_W / 2,
@@ -2173,16 +2321,64 @@ scoreTop: 0
 
 const activePointers = new Map();
 
+function hideHockeyWinnerBanner(){
+const el = document.getElementById("hkWinnerBanner");
+el.classList.add("hidden");
+el.innerHTML = "";
+}
+
+function showHockeyWinnerBanner(msg){
+const el = document.getElementById("hkWinnerBanner");
+el.innerHTML = msg;
+el.classList.remove("hidden");
+if(!hkCelebrated){
+hkCelebrated = true;
+triggerFireworks(8);
+spawnConfetti(isMobile ? 18 : 30);
+}
+}
+
+function stopHockeyLiveSync(){
+if(hkPollTimer){ clearInterval(hkPollTimer); hkPollTimer = null; }
+if(hkSyncTimer){ clearInterval(hkSyncTimer); hkSyncTimer = null; }
+}
+
+function hockeyRoomUrl(code){
+const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+return `${base}/hockey_rooms/${encodeURIComponent(code)}.json`;
+}
+
+function selectHockeyLiveSide(side){
+hkLiveSide = side;
+document.getElementById("hkSideBlueBtn").classList.toggle("active-mode", side === "blue");
+document.getElementById("hkSidePinkBtn").classList.toggle("active-mode", side === "pink");
+}
+
 function setHockeyMode(mode){
 hockeyMode = mode;
+hkCelebrated = false;
+hideHockeyWinnerBanner();
 document.getElementById("modeBotBtn").classList.toggle("active-mode", mode === "bot");
 document.getElementById("mode2pBtn").classList.toggle("active-mode", mode === "2p");
+document.getElementById("modeLiveBtn").classList.toggle("active-mode", mode === "live");
 document.getElementById("botDiffRow").classList.toggle("hidden", mode !== "bot");
-document.getElementById("hkLabelTop").innerHTML =
-mode === "bot" ? `🤖 Bot: <b id="hkScoreTop">${hk.scoreTop}</b>` : `💖 Oyuncu 2: <b id="hkScoreTop">${hk.scoreTop}</b>`;
-document.getElementById("hkGuideText").innerText = mode === "bot"
-? "👆 Sahada parmağını kaydırarak alttaki vurucuyu hareket ettir."
-: "👆 Alt yarıda 1. parmakla Mavi, üst yarıda 2. parmakla Pembe vurucuyu kaydır.";
+document.getElementById("hockeyLivePanel").classList.toggle("hidden", mode !== "live");
+
+if(mode === "bot"){
+stopHockeyLiveSync();
+document.getElementById("hkLabelTop").innerHTML = `🤖 Bot: <b id="hkScoreTop">${hk.scoreTop}</b>`;
+document.getElementById("hkLabelBottom").innerHTML = `💙 Sen: <b id="hkScoreBottom">${hk.scoreBottom}</b>`;
+document.getElementById("hkGuideText").innerText = "👆 Sahada parmağını kaydırarak alttaki vurucuyu hareket ettir.";
+}else if(mode === "2p"){
+stopHockeyLiveSync();
+document.getElementById("hkLabelTop").innerHTML = `💖 Oyuncu 2: <b id="hkScoreTop">${hk.scoreTop}</b>`;
+document.getElementById("hkLabelBottom").innerHTML = `💙 Oyuncu 1: <b id="hkScoreBottom">${hk.scoreBottom}</b>`;
+document.getElementById("hkGuideText").innerText = "👆 Alt yarıda 1. parmakla Mavi, üst yarıda 2. parmakla Pembe vurucuyu kaydır.";
+}else{
+document.getElementById("hkLabelTop").innerHTML = `💖 Pembe: <b id="hkScoreTop">${hk.scoreTop}</b>`;
+document.getElementById("hkLabelBottom").innerHTML = `💙 Mavi: <b id="hkScoreBottom">${hk.scoreBottom}</b>`;
+document.getElementById("hkGuideText").innerText = "📱 Oda kodunu gir, tarafını seç ve bağlan; parmağınla kendi vurucunu oynat.";
+}
 }
 
 function setBotDifficulty(diff){
@@ -2193,6 +2389,8 @@ document.getElementById("diffHard").classList.toggle("active-mode", diff === "ha
 }
 
 function resetHockeyGame(){
+hkCelebrated = false;
+hideHockeyWinnerBanner();
 hk.scoreBottom = 0;
 hk.scoreTop = 0;
 hk.bottomX = HK_W / 2;
@@ -2201,6 +2399,26 @@ hk.topX = HK_W / 2;
 hk.topY = 68;
 resetHockeyPuck(1);
 updateHockeyScoreUI();
+
+if(hockeyMode === "live" && hkRoomCode){
+fetch(hockeyRoomUrl(hkRoomCode), {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+puckX: hk.puckX,
+puckY: hk.puckY,
+vx: hk.vx,
+vy: hk.vy,
+bottomX: hk.bottomX,
+bottomY: hk.bottomY,
+topX: hk.topX,
+topY: hk.topY,
+scoreBottom: 0,
+scoreTop: 0,
+updatedAt: Date.now()
+})
+}).catch(() => {});
+}
 }
 
 function resetHockeyPuck(dirY){
@@ -2217,18 +2435,151 @@ if(topScoreNode) topScoreNode.innerText = hk.scoreTop;
 
 const st = document.getElementById("hkStatusBanner");
 if(hk.scoreBottom >= winTarget){
-st.innerText = "🏆 Kazandın!";
+st.innerText = "🏆 Mavi Kazandı!";
+showHockeyWinnerBanner(`🎆 ŞAMPİYON: 💙 MAVİ (${hk.scoreBottom} - ${hk.scoreTop})! 🎆`);
 }else if(hk.scoreTop >= winTarget){
-st.innerText = hockeyMode === "bot" ? "🤖 Bot Kazandı!" : "🏆 Üst Oyuncu Kazandı!";
+const topTitle = hockeyMode === "bot" ? "🤖 BOT" : "💖 PEMBE";
+st.innerText = `🏆 ${topTitle} Kazandı!`;
+showHockeyWinnerBanner(`🎆 ŞAMPİYON: ${topTitle} (${hk.scoreTop} - ${hk.scoreBottom})! 🎆`);
 }else{
 st.innerText = `Hedef: ${winTarget} Gol`;
 }
+}
+
+async function joinHockeyLiveRoom(){
+const rawCode = (document.getElementById("hkRoomCodeInput").value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+if(!rawCode){
+document.getElementById("hkLiveStatusText").innerText = "Lütfen bir oda kodu yaz.";
+return;
+}
+hkRoomCode = rawCode;
+hkCelebrated = false;
+hideHockeyWinnerBanner();
+document.getElementById("hkLiveStatusText").innerText = "Odaya bağlanıyor...";
+
+try{
+const res = await fetch(hockeyRoomUrl(hkRoomCode));
+let data = await res.json();
+if(!data){
+data = {
+puckX: HK_W / 2,
+puckY: HK_H / 2,
+vx: 4.2,
+vy: 5.0,
+bottomX: HK_W / 2,
+bottomY: HK_H - 68,
+topX: HK_W / 2,
+topY: 68,
+scoreBottom: 0,
+scoreTop: 0,
+blueActive: hkLiveSide === "blue",
+pinkActive: hkLiveSide === "pink",
+updatedAt: Date.now()
+};
+await fetch(hockeyRoomUrl(hkRoomCode), {
+method: "PUT",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(data)
+});
+}else{
+const patch = { updatedAt: Date.now() };
+if(hkLiveSide === "blue") patch.blueActive = true;
+if(hkLiveSide === "pink") patch.pinkActive = true;
+await fetch(hockeyRoomUrl(hkRoomCode), {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(patch)
+});
+}
+
+stopHockeyLiveSync();
+await pollHockeyLiveRoom();
+hkPollTimer = setInterval(pollHockeyLiveRoom, 180);
+hkSyncTimer = setInterval(pushHockeyLiveState, 180);
+}catch(_e){
+document.getElementById("hkLiveStatusText").innerText = "Bağlantı hatası";
+}
+}
+
+async function pushHockeyLiveState(){
+if(!hkRoomCode || activeWindowType !== "hockey" || hockeyMode !== "live") return;
+try{
+if(hkLiveSide === "blue"){
+await fetch(hockeyRoomUrl(hkRoomCode), {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+puckX: hk.puckX,
+puckY: hk.puckY,
+vx: hk.vx,
+vy: hk.vy,
+bottomX: hk.bottomX,
+bottomY: hk.bottomY,
+scoreBottom: hk.scoreBottom,
+scoreTop: hk.scoreTop,
+updatedAt: Date.now()
+})
+});
+}else{
+await fetch(hockeyRoomUrl(hkRoomCode), {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+topX: hk.topX,
+topY: hk.topY,
+updatedAt: Date.now()
+})
+});
+}
+}catch(_e){}
+}
+
+async function pollHockeyLiveRoom(){
+if(!hkRoomCode || activeWindowType !== "hockey" || hockeyMode !== "live") return;
+try{
+const res = await fetch(hockeyRoomUrl(hkRoomCode));
+const data = await res.json();
+if(!data) return;
+
+const ready = Boolean(data.blueActive) && Boolean(data.pinkActive);
+document.getElementById("hkLiveStatusText").innerText = ready
+? `Oda: ${hkRoomCode} · Canlı Bağlantı Aktif`
+: `Oda: ${hkRoomCode} · Diğer telefon bekleniyor...`;
+
+if(hkLiveSide === "blue"){
+if(typeof data.topX === "number") hk.topX = data.topX;
+if(typeof data.topY === "number") hk.topY = data.topY;
+}else{
+if(typeof data.puckX === "number") hk.puckX = data.puckX;
+if(typeof data.puckY === "number") hk.puckY = data.puckY;
+if(typeof data.vx === "number") hk.vx = data.vx;
+if(typeof data.vy === "number") hk.vy = data.vy;
+if(typeof data.bottomX === "number") hk.bottomX = data.bottomX;
+if(typeof data.bottomY === "number") hk.bottomY = data.bottomY;
+const prevB = hk.scoreBottom;
+const prevT = hk.scoreTop;
+hk.scoreBottom = Number(data.scoreBottom || 0);
+hk.scoreTop = Number(data.scoreTop || 0);
+if(hk.scoreBottom !== prevB || hk.scoreTop !== prevT) updateHockeyScoreUI();
+}
+}catch(_e){}
 }
 
 function moveMalletFromClientPoint(clientX, clientY){
 const rect = hkCanvas.getBoundingClientRect();
 const x = ((clientX - rect.left) / rect.width) * HK_W;
 const y = ((clientY - rect.top) / rect.height) * HK_H;
+
+if(hockeyMode === "live"){
+if(hkLiveSide === "pink"){
+hk.topX = Math.max(hk.malletR + 14, Math.min(HK_W - hk.malletR - 14, x));
+hk.topY = Math.max(hk.malletR + 18, Math.min(HK_H / 2 - hk.malletR - 8, y));
+}else{
+hk.bottomX = Math.max(hk.malletR + 14, Math.min(HK_W - hk.malletR - 14, x));
+hk.bottomY = Math.max(HK_H / 2 + hk.malletR + 8, Math.min(HK_H - hk.malletR - 18, y));
+}
+return;
+}
 
 if(hockeyMode === "2p" && y < HK_H / 2){
 hk.topX = Math.max(hk.malletR + 14, Math.min(HK_W - hk.malletR - 14, x));
@@ -2276,6 +2627,8 @@ hk.vy = pushDown ? Math.max(3.6, Math.abs(ny) * speed) : -Math.max(3.6, Math.abs
 
 function stepHockeyLoop(){
 if(activeWindowType === "hockey" && hk.scoreBottom < winTarget && hk.scoreTop < winTarget){
+const shouldSimulatePhysics = hockeyMode !== "live" || hkLiveSide === "blue";
+
 if(hockeyMode === "bot"){
 const botSpeed = botDiff === "easy" ? 3.2 : (botDiff === "hard" ? 6.6 : 4.8);
 const desiredX = hk.puckY < HK_H * 0.65 ? hk.puckX : HK_W / 2;
@@ -2287,6 +2640,7 @@ const diffY = desiredY - hk.topY;
 hk.topY += Math.sign(diffY) * Math.min(botSpeed * 0.75, Math.abs(diffY));
 }
 
+if(shouldSimulatePhysics){
 hk.puckX += hk.vx;
 hk.puckY += hk.vy;
 
@@ -2326,6 +2680,7 @@ hk.vy = -Math.abs(hk.vy);
 
 hk.vx *= 0.996;
 hk.vy *= 0.996;
+}
 }
 
 hkCtx.clearRect(0, 0, HK_W, HK_H);
@@ -2491,9 +2846,26 @@ let triviaIdx = 0;
 let liveSide = "blue";
 let liveRoomCode = "";
 let livePollTimer = null;
+let liveFinishedCelebrated = false;
+
+function hideTriviaWinnerBanner(){
+const banner = document.getElementById("triviaWinnerBanner");
+banner.classList.add("hidden");
+banner.innerHTML = "";
+}
+
+function showTriviaWinnerBanner(htmlText){
+const banner = document.getElementById("triviaWinnerBanner");
+banner.innerHTML = htmlText;
+banner.classList.remove("hidden");
+triggerFireworks(8);
+spawnConfetti(isMobile ? 18 : 32);
+}
 
 function setTriviaMode(mode){
 triviaMode = mode;
+liveFinishedCelebrated = false;
+hideTriviaWinnerBanner();
 document.getElementById("triviaSoloBtn").classList.toggle("active-mode", mode === "solo");
 document.getElementById("triviaLiveBtn").classList.toggle("active-mode", mode === "live");
 document.getElementById("triviaSoloPanel").classList.toggle("hidden", mode !== "solo");
@@ -2508,7 +2880,9 @@ syncTriviaClock();
 document.getElementById("triviaQuestionEl").innerText = '"Yarışı Başlat" butonuna basınca sorular karıştırılarak gelir!';
 document.getElementById("triviaOptsEl").innerHTML = "";
 }else{
-document.getElementById("triviaQuestionEl").innerText = "Oda kodunu yaz, taraf seç ve 'Odaya Bağlan' butonuna bas.";
+const sec = Number(document.getElementById("liveDurationSelect").value || 90);
+document.getElementById("liveClockEl").innerText = `⏱️ ${formatClock(sec)}`;
+document.getElementById("triviaQuestionEl").innerText = "Oda kodunu ve süreyi seç, tarafını belirle ve 'Odaya Bağlan' butonuna bas.";
 document.getElementById("triviaOptsEl").innerHTML = "";
 }
 }
@@ -2531,6 +2905,12 @@ const base = FIREBASE_DB_URL.replace(/\/+$/, "");
 return `${base}/trivia_rooms/${encodeURIComponent(code)}.json`;
 }
 
+function computeRemainingLiveSec(data){
+if(!data || !data.startedAt || !data.durationSec) return Number(document.getElementById("liveDurationSelect").value || 90);
+const elapsed = Math.floor((Date.now() - Number(data.startedAt)) / 1000);
+return Math.max(0, Number(data.durationSec) - elapsed);
+}
+
 async function joinTriviaLiveRoom(){
 const rawCode = (document.getElementById("liveRoomCodeInput").value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
 if(!rawCode){
@@ -2539,7 +2919,10 @@ document.getElementById("triviaFbEl").innerText = "Lütfen bir oda kodu yaz.";
 return;
 }
 liveRoomCode = rawCode;
+liveFinishedCelebrated = false;
+hideTriviaWinnerBanner();
 document.getElementById("liveWaitBadge").innerText = "Bağlanıyor...";
+const chosenSec = Number(document.getElementById("liveDurationSelect").value || 90);
 
 try{
 const res = await fetch(liveRoomUrl(liveRoomCode));
@@ -2553,6 +2936,8 @@ blueScore: 0,
 pinkScore: 0,
 blueActive: liveSide === "blue",
 pinkActive: liveSide === "pink",
+durationSec: chosenSec,
+startedAt: Date.now(),
 updatedAt: Date.now()
 };
 await fetch(liveRoomUrl(liveRoomCode), {
@@ -2564,6 +2949,13 @@ body: JSON.stringify(data)
 const patch = { updatedAt: Date.now() };
 if(liveSide === "blue") patch.blueActive = true;
 if(liveSide === "pink") patch.pinkActive = true;
+if(!data.startedAt || computeRemainingLiveSec(data) <= 0){
+patch.durationSec = chosenSec;
+patch.startedAt = Date.now();
+patch.blueScore = 0;
+patch.pinkScore = 0;
+patch.round = 1;
+}
 await fetch(liveRoomUrl(liveRoomCode), {
 method: "PATCH",
 headers: { "Content-Type": "application/json" },
@@ -2572,11 +2964,61 @@ body: JSON.stringify(patch)
 }
 stopLiveTriviaPoll();
 await pollLiveTriviaRoom();
-livePollTimer = setInterval(pollLiveTriviaRoom, 1200);
-}catch(err){
+livePollTimer = setInterval(pollLiveTriviaRoom, 1000);
+}catch(_e){
 document.getElementById("liveWaitBadge").innerText = "Bağlantı hatası";
 document.getElementById("triviaFbEl").style.color = "#ff9bc8";
 document.getElementById("triviaFbEl").innerText = "Veritabanına bağlanılamadı.";
+}
+}
+
+async function restartTriviaLiveRoom(){
+if(!liveRoomCode){
+document.getElementById("triviaFbEl").style.color = "#ff9bc8";
+document.getElementById("triviaFbEl").innerText = "Önce bir odaya bağlan.";
+return;
+}
+const chosenSec = Number(document.getElementById("liveDurationSelect").value || 90);
+liveFinishedCelebrated = false;
+hideTriviaWinnerBanner();
+await fetch(liveRoomUrl(liveRoomCode), {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+durationSec: chosenSec,
+startedAt: Date.now(),
+blueScore: 0,
+pinkScore: 0,
+round: 1,
+qIndex: Math.floor(Math.random() * ALL_TRIVIA_QUESTIONS.length),
+updatedAt: Date.now()
+})
+});
+pollLiveTriviaRoom();
+}
+
+function renderLiveOutcome(blueScore, pinkScore){
+const box = document.getElementById("triviaOptsEl");
+box.innerHTML = "";
+document.getElementById("triviaQuestionEl").innerText = "⏱️ Süre Doldu! Yarışma Tamamlandı!";
+
+let winnerText = "";
+if(blueScore > pinkScore){
+winnerText = `🎆 ŞAMPİYON: 💙 MAVİ (MERT) — ${blueScore} Doğru vs ${pinkScore} Doğru! 🎆`;
+}else if(pinkScore > blueScore){
+winnerText = `🎆 ŞAMPİYON: 💖 PEMBE (İLAYDA) — ${pinkScore} Doğru vs ${blueScore} Doğru! 🎆`;
+}else{
+winnerText = `🎆 BERABERE! 💙 Mavi: ${blueScore} · 💖 Pembe: ${pinkScore} 🎆`;
+}
+
+const banner = document.getElementById("triviaWinnerBanner");
+banner.innerHTML = winnerText;
+banner.classList.remove("hidden");
+
+if(!liveFinishedCelebrated){
+liveFinishedCelebrated = true;
+triggerFireworks(9);
+spawnConfetti(isMobile ? 20 : 34);
 }
 }
 
@@ -2586,14 +3028,26 @@ try{
 const res = await fetch(liveRoomUrl(liveRoomCode));
 const data = await res.json();
 if(!data) return;
-document.getElementById("liveBlueScoreEl").innerText = data.blueScore || 0;
-document.getElementById("livePinkScoreEl").innerText = data.pinkScore || 0;
+
+const blueScore = Number(data.blueScore || 0);
+const pinkScore = Number(data.pinkScore || 0);
+document.getElementById("liveBlueScoreEl").innerText = blueScore;
+document.getElementById("livePinkScoreEl").innerText = pinkScore;
+
+const remSec = computeRemainingLiveSec(data);
+document.getElementById("liveClockEl").innerText = `⏱️ ${formatClock(remSec)}`;
 
 const bothReady = Boolean(data.blueActive) && Boolean(data.pinkActive);
 document.getElementById("liveWaitBadge").innerText = bothReady
-? `Oda: ${liveRoomCode} · Hazır`
-: `Oda: ${liveRoomCode} · Oyuncu bekleniyor...`;
+? `Oda: ${liveRoomCode} · Canlı`
+: `Oda: ${liveRoomCode} · Rakip bekleniyor...`;
 
+if(remSec <= 0){
+renderLiveOutcome(blueScore, pinkScore);
+return;
+}
+
+hideTriviaWinnerBanner();
 const qItem = ALL_TRIVIA_QUESTIONS[(data.qIndex || 0) % ALL_TRIVIA_QUESTIONS.length];
 document.getElementById("triviaCatBadge").innerText = `${qItem.cat} · Tur ${data.round || 1}`;
 document.getElementById("triviaQuestionEl").innerText = qItem.q;
@@ -2603,7 +3057,7 @@ box.innerHTML = "";
 qItem.opts.forEach((optText, idx) => {
 const btn = document.createElement("button");
 btn.type = "button";
-btn.className = "quiz-opt";
+btn.className = "quiz-opt trivia-opt-btn";
 btn.innerText = optText;
 btn.onclick = () => handleLiveAnswer(idx, qItem.ans, data);
 box.appendChild(btn);
@@ -2613,6 +3067,7 @@ box.appendChild(btn);
 
 async function handleLiveAnswer(chosenIdx, correctIdx, currentData){
 if(!liveRoomCode) return;
+if(computeRemainingLiveSec(currentData) <= 0) return;
 const fb = document.getElementById("triviaFbEl");
 const nextQIndex = ((currentData.qIndex || 0) + 1) % ALL_TRIVIA_QUESTIONS.length;
 const nextRound = (currentData.round || 1) + 1;
@@ -2665,6 +3120,7 @@ return copy;
 function startTriviaRace(){
 clearInterval(triviaTimer);
 triviaRunning = true;
+hideTriviaWinnerBanner();
 triviaTimeLeft = Number(document.getElementById("triviaSecSelect").value || 120);
 triviaCorrect = 0;
 triviaDeck = shuffleTriviaDeck();
@@ -2682,9 +3138,8 @@ if(triviaTimeLeft <= 0){
 clearInterval(triviaTimer);
 triviaRunning = false;
 document.getElementById("triviaOptsEl").innerHTML = "";
-document.getElementById("triviaQuestionEl").innerText =
-`⏱️ Süre bitti! Toplam Doğru Sayın: ${triviaCorrect}`;
-spawnConfetti(isMobile ? 16 : 28);
+document.getElementById("triviaQuestionEl").innerText = "⏱️ Süre Doldu!";
+showTriviaWinnerBanner(`🎆 EN ÇOK YAPAN: ${triviaCorrect} DOĞRU CEVAP İLE SEN! 🎆`);
 }
 }, 1000);
 }
@@ -2705,7 +3160,7 @@ box.innerHTML = "";
 item.opts.forEach((optText, idx) => {
 const btn = document.createElement("button");
 btn.type = "button";
-btn.className = "quiz-opt";
+btn.className = "quiz-opt trivia-opt-btn";
 btn.innerText = optText;
 btn.onclick = () => {
 if(!triviaRunning) return;
@@ -2828,7 +3283,7 @@ spawnConfetti(isMobile ? 12 : 22);
 
 const fotograflar = ["FOTO1.jpg", "FOTO2.jpg", "FOTO3.jpg", "FOTO4.jpg", "FOTO5.jpg", "FOTO6.jpg"];
 const aciklamalar = [
-"📸 Bir Özlemin Başlangıcı ❤️",
+"📸 Senin beni ve dünyamı güzelleştirdiğin kareler ❤️",
 "🌙 Birlikte Geçen Güzel Bir Gün",
 "💍 En Sevdiğim Kare",
 "🫶 Seninle",
