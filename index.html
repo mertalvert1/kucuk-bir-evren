@@ -41,15 +41,52 @@ z-index:10001;
 transition:width 0.12s linear;
 }
 
+.top-online-bar{
+position:fixed;
+top:58px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+align-items:center;
+gap:10px;
+padding:6px 14px;
+background:rgba(10, 16, 43, 0.86);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.14);
+border-radius:999px;
+z-index:9988;
+box-shadow:0 6px 20px rgba(0,0,0,0.3);
+font-size:12.5px;
+font-weight:700;
+white-space:nowrap;
+}
+
+.top-status-dot{
+display:inline-flex;
+align-items:center;
+gap:5px;
+padding:3px 10px;
+border-radius:999px;
+background:rgba(255,255,255,0.06);
+color:#ffd7e6;
+border:1px solid rgba(255,255,255,0.12);
+}
+
+.top-status-dot.is-online{
+background:rgba(128, 237, 153, 0.16);
+color:#80ed99;
+border-color:rgba(128, 237, 153, 0.45);
+}
+
 .cat-nav{
 position:fixed;
-top:18px;
+top:14px;
 left:50%;
 transform:translateX(-50%);
 display:flex;
 align-items:center;
 gap:8px;
-padding:8px 12px;
+padding:7px 12px;
 background:rgba(15, 22, 54, 0.82);
 backdrop-filter:blur(14px);
 border:1px solid rgba(255,255,255,0.16);
@@ -68,9 +105,9 @@ display:none;
 .cat-nav a{
 color:rgba(255,255,255,0.85);
 text-decoration:none;
-font-size:14px;
+font-size:13.5px;
 font-weight:600;
-padding:8px 14px;
+padding:7px 13px;
 border-radius:999px;
 white-space:nowrap;
 transition:0.25s;
@@ -140,7 +177,7 @@ min-height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
-padding:90px 20px 30px;
+padding:105px 20px 30px;
 text-align:center;
 }
 
@@ -942,7 +979,7 @@ background:rgba(255,255,255,0.05);
 border:1px solid rgba(114, 239, 221, 0.28);
 border-radius:18px;
 padding:14px 16px;
-max-width:700px;
+max-width:720px;
 }
 
 .online-room-bar{
@@ -1277,11 +1314,11 @@ transform:translateY(105vh) rotate(540deg);
 
 .top-controls{
 position:fixed;
-top:18px;
-right:18px;
+top:14px;
+right:14px;
 display:flex;
 align-items:center;
-gap:10px;
+gap:8px;
 z-index:9999;
 }
 
@@ -1289,26 +1326,26 @@ z-index:9999;
 background:rgba(15, 22, 54, 0.8);
 backdrop-filter:blur(10px);
 border:1px solid rgba(255,255,255,0.15);
-padding:8px 14px;
+padding:7px 12px;
 border-radius:999px;
-font-size:13px;
+font-size:12.5px;
 color:#ffd7e6;
-max-width:170px;
+max-width:150px;
 white-space:nowrap;
 overflow:hidden;
 text-overflow:ellipsis;
 }
 
 .icon-btn{
-width:48px;
-height:48px;
+width:42px;
+height:42px;
 margin-top:0;
 padding:0;
 border-radius:50%;
 background:rgba(255,95,157,0.9);
 backdrop-filter:blur(8px);
 color:white;
-font-size:20px;
+font-size:18px;
 display:flex;
 align-items:center;
 justify-content:center;
@@ -1373,8 +1410,22 @@ body{
 padding:0 8px 72px;
 }
 
-.card, .letter, .cat-nav, .music-tag, .icon-btn{
+.card, .letter, .cat-nav, .music-tag, .icon-btn, .top-online-bar{
 backdrop-filter:none;
+}
+
+.top-online-bar{
+top:8px;
+left:8px;
+transform:none;
+max-width:calc(100vw - 110px);
+padding:5px 10px;
+gap:6px;
+font-size:11.5px;
+}
+
+.top-status-dot{
+padding:2px 8px;
 }
 
 .card{
@@ -1411,15 +1462,15 @@ display:none;
 }
 
 .top-controls{
-top:12px;
-right:12px;
-gap:8px;
+top:8px;
+right:8px;
+gap:6px;
 }
 
 .icon-btn{
-width:42px;
-height:42px;
-font-size:18px;
+width:38px;
+height:38px;
+font-size:16px;
 }
 
 h1{
@@ -1520,6 +1571,12 @@ right:2px;
 <body>
 
 <div id="progressBar"></div>
+
+<!-- En Üst Sabit Çevrim İçi Göstergesi -->
+<div class="top-online-bar" id="topOnlineBar">
+<span id="topIlaydaStatus" class="top-status-dot">💖 İlayda: Çevrimdışı</span>
+<span id="topMertStatus" class="top-status-dot">💙 Mert: Çevrimdışı</span>
+</div>
 
 <audio id="bgmusic" loop>
 <source src="Rafat Hasanlı - Eriyorum (320 kbps).mp3" type="audio/mpeg">
@@ -1953,8 +2010,8 @@ Seni her şeyden ve herkesten çok seviyorum. ❤️
 <span id="onlineSyncStatus" style="font-size:12.5px;color:#ffd166;font-weight:700;">⏳ Bağlanıyor...</span>
 </div>
 <div class="presence-strip">
-<span id="chipPink" class="player-chip">💖 İlayda (Pembe): Bekleniyor</span>
-<span id="chipBlue" class="player-chip">💙 Mert (Mavi): Bekleniyor</span>
+<span id="chipPink" class="player-chip">💖 İlayda (Pembe): Çevrimdışı</span>
+<span id="chipBlue" class="player-chip">💙 Mert (Mavi): Çevrimdışı</span>
 </div>
 </div>
 
@@ -2152,11 +2209,19 @@ const musicBtn = document.getElementById("musicBtn");
 const musicTag = document.getElementById("musicTag");
 const isMobile = window.innerWidth <= 768;
 
-// Firebase Realtime Database URL'sini buraya yapıştır:
-// Örnek: "https://senin-proje-default-rtdb.europe-west1.firebasedatabase.app"
 const FIREBASE_DB_URL = "https://deneme-3439a-default-rtdb.firebaseio.com";
-
 const NTFY_TOPIC = "";
+
+// Her cihaz için benzersiz kimlik (birbirinin rolünü ezmemesi için)
+function getDeviceId(){
+let id = localStorage.getItem("biz27DeviceId");
+if(!id){
+id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+localStorage.setItem("biz27DeviceId", id);
+}
+return id;
+}
+const myDeviceId = getDeviceId();
 
 // "pink" = İlayda (Pembe), "blue" = Mert (Mavi)
 let myColorRole = "pink";
@@ -2211,6 +2276,11 @@ body: JSON.stringify(data)
 return res.ok;
 }
 
+function syncRoleButtonsUI(){
+document.getElementById("rolePinkBtn").classList.toggle("active-pink", myColorRole === "pink");
+document.getElementById("roleBlueBtn").classList.toggle("active-blue", myColorRole === "blue");
+}
+
 function updatePerspectiveHint(){
 const hint = document.getElementById("hockeyPerspectiveHint");
 if(myColorRole === "pink"){
@@ -2222,8 +2292,7 @@ hint.innerHTML = "Senin tokmağın (<b>💙 Mavi</b>) her zaman <b>altta</b>, ra
 
 function setOnlineRole(role){
 myColorRole = role;
-document.getElementById("rolePinkBtn").classList.toggle("active-pink", role === "pink");
-document.getElementById("roleBlueBtn").classList.toggle("active-blue", role === "blue");
+syncRoleButtonsUI();
 updatePerspectiveHint();
 updateHockeyScoreboard();
 renderTriviaQuestion();
@@ -2232,33 +2301,67 @@ sendPresencePing();
 }
 }
 
-function renderPresenceChips(presenceObj){
+function renderPresenceChips(sessionsObj){
 const pinkChip = document.getElementById("chipPink");
 const blueChip = document.getElementById("chipBlue");
+const topIlayda = document.getElementById("topIlaydaStatus");
+const topMert = document.getElementById("topMertStatus");
 const now = Date.now();
 
-const pinkSeen = presenceObj && presenceObj.pink ? Number(presenceObj.pink.lastSeen || 0) : 0;
-const blueSeen = presenceObj && presenceObj.blue ? Number(presenceObj.blue.lastSeen || 0) : 0;
+let pinkOnline = false;
+let blueOnline = false;
+let latestOppPink = null;
+let latestOppBlue = null;
 
-const pinkOnline = (now - pinkSeen) < 12000;
-const blueOnline = (now - blueSeen) < 12000;
+if(sessionsObj && typeof sessionsObj === "object"){
+Object.entries(sessionsObj).forEach(([devId, info]) => {
+if(!info || typeof info !== "object") return;
+const seen = Number(info.lastSeen || 0);
+const isAlive = (now - seen) < 12000;
+const role = info.role;
+
+if(role === "pink"){
+if(isAlive) pinkOnline = true;
+if(devId !== myDeviceId && (!latestOppPink || seen > latestOppPink.lastSeen)){
+latestOppPink = { ...info, lastSeen: seen };
+}
+}else if(role === "blue"){
+if(isAlive) blueOnline = true;
+if(devId !== myDeviceId && (!latestOppBlue || seen > latestOppBlue.lastSeen)){
+latestOppBlue = { ...info, lastSeen: seen };
+}
+}
+});
+}
 
 pinkChip.classList.toggle("online", pinkOnline);
 blueChip.classList.toggle("online", blueOnline);
+pinkChip.innerText = pinkOnline ? "💖 İlayda (Pembe): Çevrim İçi" : "💖 İlayda (Pembe): Çevrimdışı";
+blueChip.innerText = blueOnline ? "💙 Mert (Mavi): Çevrim İçi" : "💙 Mert (Mavi): Çevrimdışı";
 
-pinkChip.innerText = pinkOnline
-? "💖 İlayda (Pembe): Aktif"
-: "💖 İlayda (Pembe): Çevrimdışı";
+if(topIlayda){
+topIlayda.classList.toggle("is-online", pinkOnline);
+topIlayda.innerText = pinkOnline ? "💖 İlayda: Çevrim İçi" : "💖 İlayda: Çevrimdışı";
+}
+if(topMert){
+topMert.classList.toggle("is-online", blueOnline);
+topMert.innerText = blueOnline ? "💙 Mert: Çevrim İçi" : "💙 Mert: Çevrimdışı";
+}
 
-blueChip.innerText = blueOnline
-? "💙 Mert (Mavi): Aktif"
-: "💙 Mert (Mavi): Çevrimdışı";
+if(myColorRole === "blue" && latestOppPink){
+if(typeof latestOppPink.x === "number") hockeyState.pink.x = latestOppPink.x;
+if(typeof latestOppPink.y === "number") hockeyState.pink.y = latestOppPink.y;
+}else if(myColorRole === "pink" && latestOppBlue){
+if(typeof latestOppBlue.x === "number") hockeyState.blue.x = latestOppBlue.x;
+if(typeof latestOppBlue.y === "number") hockeyState.blue.y = latestOppBlue.y;
+}
 }
 
 function sendPresencePing(){
 if(!getCleanDbUrl()) return;
 const mine = hockeyState[myColorRole];
-dbPatch(`presence/${myColorRole}`, {
+dbPatch(`sessions/${encodeURIComponent(myDeviceId)}`, {
+role: myColorRole,
 online: true,
 lastSeen: Date.now(),
 x: mine.x,
@@ -2266,11 +2369,6 @@ y: mine.y
 }).catch(() => {});
 }
 
-// Kanonik (dünya) koordinatlar:
-// y -> 0..HH (0 = Pembe kale tarafı, HH = Mavi kale tarafı)
-// Her oyuncu kendi ekranında kendi tarafını altta görür:
-// myColorRole === "pink" ise ekranY = dünyaY
-// myColorRole === "blue"  ise ekranY = HH - dünyaY
 function worldToLocalY(worldY){
 return myColorRole === "pink" ? worldY : (HH - worldY);
 }
@@ -2282,14 +2380,8 @@ return myColorRole === "pink" ? localY : (HH - localY);
 function applyRemoteRoomSnapshot(room){
 if(!room || typeof room !== "object") return;
 
-if(room.presence){
-renderPresenceChips(room.presence);
-const oppRole = myColorRole === "pink" ? "blue" : "pink";
-if(room.presence[oppRole]){
-const opp = room.presence[oppRole];
-if(typeof opp.x === "number") hockeyState[oppRole].x = opp.x;
-if(typeof opp.y === "number") hockeyState[oppRole].y = opp.y;
-}
+if(room.sessions){
+renderPresenceChips(room.sessions);
 }
 
 if(room.hockey){
@@ -2347,7 +2439,7 @@ roomStream = null;
 const streamUrl = `${base}/rooms/${encodeURIComponent(currentRoomCode)}.json`;
 try{
 roomStream = new EventSource(streamUrl);
-roomStream.addEventListener("put", (evt) => {
+const handleStreamEvent = (evt) => {
 try{
 const payload = JSON.parse(evt.data);
 if(!payload) return;
@@ -2367,30 +2459,10 @@ applyRemoteRoomSnapshot(rootPatch);
 }
 document.getElementById("onlineSyncStatus").innerText = `🟢 Canlı (${currentRoomCode})`;
 }catch(_err){}
-});
+};
 
-roomStream.addEventListener("patch", (evt) => {
-try{
-const payload = JSON.parse(evt.data);
-if(!payload) return;
-if(payload.path === "/"){
-applyRemoteRoomSnapshot(payload.data || {});
-}else if(payload.path){
-const clean = payload.path.replace(/^\/+/, "");
-const parts = clean.split("/");
-let rootPatch = {};
-let cursor = rootPatch;
-for(let i = 0; i < parts.length - 1; i++){
-cursor[parts[i]] = {};
-cursor = cursor[parts[i]];
-}
-cursor[parts[parts.length - 1]] = payload.data;
-applyRemoteRoomSnapshot(rootPatch);
-}
-document.getElementById("onlineSyncStatus").innerText = `🟢 Canlı (${currentRoomCode})`;
-}catch(_err){}
-});
-
+roomStream.addEventListener("put", handleStreamEvent);
+roomStream.addEventListener("patch", handleStreamEvent);
 roomStream.onerror = () => {
 refreshRoomOnce();
 };
@@ -2410,11 +2482,11 @@ if(fallbackPollTimer) clearInterval(fallbackPollTimer);
 if(!getCleanDbUrl()){
 statusEl.innerText = "⚠️ Yerel Mod (Firebase URL girilmedi)";
 renderPresenceChips({
-[myColorRole]: { online: true, lastSeen: Date.now() }
+[myDeviceId]: { role: myColorRole, online: true, lastSeen: Date.now() }
 });
 presenceHeartbeat = setInterval(() => {
 renderPresenceChips({
-[myColorRole]: { online: true, lastSeen: Date.now() }
+[myDeviceId]: { role: myColorRole, online: true, lastSeen: Date.now() }
 });
 }, 3000);
 return;
@@ -2949,7 +3021,7 @@ isSpinning = false;
 }, 3250);
 }
 
-// Oyun 4: Neon Buz Hokeyi (Dünya Koordinatı + Kendi Ekranında Her Zaman Altta!)
+// Oyun 4: Neon Buz Hokeyi
 const hCanvas = document.getElementById("hockeyCanvas");
 const hCtx = hCanvas.getContext("2d");
 const HW = hCanvas.width;
@@ -2960,8 +3032,6 @@ const GOAL_RIGHT = (HW + GOAL_W) / 2;
 const MALLET_R = 28;
 const PUCK_R = 14;
 
-// pink: y=115 dünya koordinatında (kendi ekranında alt yarıda görünür)
-// blue:  y=HH-115 dünya koordinatında (kendi ekranında alt yarıda görünür)
 const hockeyState = {
 running: false,
 goldenGoal: false,
@@ -3018,7 +3088,6 @@ hockeyState.puckTrail = [];
 if(serveTowardRole){
 const angle = (Math.random() * 0.65 - 0.325);
 const speed = 5.4;
-// serveTowardRole "pink" ise y=0 yönüne, "blue" ise y=HH yönüne gider
 const dirY = serveTowardRole === "pink" ? -1 : 1;
 hockeyState.puck.vx = Math.sin(angle) * speed;
 hockeyState.puck.vy = Math.cos(angle) * speed * dirY;
@@ -3132,10 +3201,8 @@ keysPressed[e.key.toLowerCase()] = false;
 function clampWorldMallet(mallet, role){
 mallet.x = Math.max(MALLET_R + 6, Math.min(HW - MALLET_R - 6, mallet.x));
 if(role === "pink"){
-// Pembe kale y=0 tarafındadır, kendi savunma alanı 0..HH/2
 mallet.y = Math.max(MALLET_R + 6, Math.min(HH / 2 - MALLET_R - 4, mallet.y));
 }else{
-// Mavi kale y=HH tarafındadır, kendi savunma alanı HH/2..HH
 mallet.y = Math.max(HH / 2 + MALLET_R + 4, Math.min(HH - MALLET_R - 6, mallet.y));
 }
 }
@@ -3172,9 +3239,6 @@ const mine = hockeyState[myColorRole];
 const prevX = mine.x;
 const prevY = mine.y;
 
-// Kendi ekranında aşağı/yukarı basıldığında dünya koordinatına doğru çevir:
-// pink ekranında aşağı (+y) = dünya +y
-// blue ekranında aşağı (+y) = dünya -y
 const dirSign = myColorRole === "pink" ? 1 : -1;
 const speed = 6.8;
 
@@ -3197,7 +3261,8 @@ mine.vy = mine.y - prevY;
 const nowMs = Date.now();
 if(getCleanDbUrl() && nowMs - lastPositionPush > 85){
 lastPositionPush = nowMs;
-dbPatch(`presence/${myColorRole}`, {
+dbPatch(`sessions/${encodeURIComponent(myDeviceId)}`, {
+role: myColorRole,
 x: mine.x,
 y: mine.y,
 online: true,
@@ -3205,7 +3270,6 @@ lastSeen: nowMs
 }).catch(() => {});
 }
 
-// Çok oyunculu modda disk fiziğini pink tarafı (veya yerel modda) yürütür
 const isHost = !getCleanDbUrl() || myColorRole === "pink";
 if(!hockeyState.running || !isHost) return;
 
@@ -3229,7 +3293,6 @@ puck.vx = -Math.abs(puck.vx);
 
 const inGoalX = puck.x > GOAL_LEFT + PUCK_R * 0.4 && puck.x < GOAL_RIGHT - PUCK_R * 0.4;
 
-// Üst kale (y = 0, Pembe kale): disk buraya girerse Mavi (Mert) gol atar
 if(puck.y - PUCK_R < 4){
 if(inGoalX){
 hockeyState.scoreBlue++;
@@ -3249,7 +3312,6 @@ puck.vy = Math.abs(puck.vy);
 }
 }
 
-// Alt kale (y = HH, Mavi kale): disk buraya girerse Pembe (İlayda) gol atar
 if(puck.y + PUCK_R > HH - 4){
 if(inGoalX){
 hockeyState.scorePink++;
@@ -3332,14 +3394,12 @@ hCtx.beginPath();
 hCtx.arc(HW / 2, HH / 2, 56, 0, Math.PI * 2);
 hCtx.stroke();
 
-// Kendi kalen her zaman altta görünür
 const myRole = myColorRole;
 const oppRole = myColorRole === "pink" ? "blue" : "pink";
 
 const myColor = myRole === "pink" ? "#ff75a8" : "#4cc9f0";
 const oppColor = oppRole === "pink" ? "#ff75a8" : "#4cc9f0";
 
-// Üst kale çizgisi (rakibin kalesi)
 hCtx.strokeStyle = oppColor;
 hCtx.lineWidth = 4;
 hCtx.beginPath();
@@ -3347,14 +3407,12 @@ hCtx.moveTo(GOAL_LEFT, 4);
 hCtx.lineTo(GOAL_RIGHT, 4);
 hCtx.stroke();
 
-// Alt kale çizgisi (senin kalen)
 hCtx.strokeStyle = myColor;
 hCtx.beginPath();
 hCtx.moveTo(GOAL_LEFT, HH - 4);
 hCtx.lineTo(GOAL_RIGHT, HH - 4);
 hCtx.stroke();
 
-// Disk izi (kendi ekranına göre aynalı)
 hockeyState.puckTrail.forEach((pt, idx) => {
 const alpha = ((idx + 1) / hockeyState.puckTrail.length) * 0.25;
 hCtx.fillStyle = `rgba(255, 209, 102, ${alpha})`;
@@ -3363,7 +3421,6 @@ hCtx.arc(pt.x, worldToLocalY(pt.y), PUCK_R * 0.75, 0, Math.PI * 2);
 hCtx.fill();
 });
 
-// Disk
 hCtx.fillStyle = "#ffd166";
 hCtx.shadowColor = "#ffd166";
 hCtx.shadowBlur = 12;
@@ -3372,7 +3429,6 @@ hCtx.arc(hockeyState.puck.x, worldToLocalY(hockeyState.puck.y), PUCK_R, 0, Math.
 hCtx.fill();
 hCtx.shadowBlur = 0;
 
-// Rakip tokmak (yukarıda) ve senin tokmağın (altta)
 [
 { m: hockeyState[oppRole], col: oppColor },
 { m: hockeyState[myRole], col: myColor }
@@ -3834,6 +3890,11 @@ function temaDegistir(){
 aktifTema = (aktifTema + 1) % temalar.length;
 document.documentElement.style.setProperty("--bg-grad", temalar[aktifTema]);
 }
+
+// Sayfa açılır açılmaz en üstteki çevrimiçi göstergesi de canlı kontrol başlatsın
+setTimeout(() => {
+connectOnlineRoom();
+}, 200);
 </script>
 
 </body>
