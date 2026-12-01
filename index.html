@@ -936,19 +936,46 @@ margin-bottom:10px;
 font-size:1.3rem;
 }
 
-/* Canlı Oda & Çok Oyunculu Alanlar */
+.online-room-box{
+margin:14px auto 8px;
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(114, 239, 221, 0.28);
+border-radius:18px;
+padding:14px 16px;
+max-width:700px;
+}
+
 .online-room-bar{
 display:flex;
 justify-content:center;
 align-items:center;
 flex-wrap:wrap;
 gap:10px;
-margin:12px auto 6px;
-background:rgba(255,255,255,0.05);
-border:1px solid rgba(114, 239, 221, 0.25);
-border-radius:16px;
-padding:10px 14px;
-max-width:640px;
+}
+
+.presence-strip{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-wrap:wrap;
+gap:10px;
+margin-top:10px;
+font-size:13px;
+}
+
+.player-chip{
+padding:5px 12px;
+border-radius:999px;
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(255,255,255,0.14);
+color:#ffd7e6;
+font-weight:600;
+}
+
+.player-chip.online{
+background:rgba(128, 237, 153, 0.14);
+border-color:rgba(128, 237, 153, 0.45);
+color:#80ed99;
 }
 
 .room-code-input{
@@ -974,7 +1001,14 @@ border:1px solid rgba(255,255,255,0.2);
 box-shadow:none;
 }
 
-.role-pill.active-role{
+.role-pill.active-pink{
+background:#ff5f9d;
+border-color:#ff9bc8;
+color:#ffffff;
+font-weight:800;
+}
+
+.role-pill.active-blue{
 background:#00bbf9;
 border-color:#72efdd;
 color:#050816;
@@ -1026,7 +1060,7 @@ align-items:center;
 flex-wrap:wrap;
 gap:12px;
 margin:12px auto 14px;
-max-width:620px;
+max-width:640px;
 background:rgba(255,255,255,0.06);
 border:1px solid rgba(255,255,255,0.12);
 border-radius:16px;
@@ -1067,7 +1101,6 @@ opacity:0.9;
 line-height:1.6;
 }
 
-/* Canlı Bilgi Yarışması Kartı */
 .trivia-box{
 max-width:660px;
 margin:14px auto 0;
@@ -1909,14 +1942,20 @@ Seni her şeyden ve herkesten çok seviyorum. ❤️
 <p id="surprizMesaj" style="margin-top:8px;font-size:19px;color:#ffd7e6;"></p>
 <p id="iltifatSonuc" style="margin-top:8px;font-size:19px;color:#ffd166;font-weight:600;"></p>
 
-<!-- Ortak İki Telefonlu Oda Bağlantı Çubuğu -->
+<!-- İki Telefon Odası & Canlı Aktiflik -->
+<div class="online-room-box">
 <div class="online-room-bar">
-<span style="font-size:13.5px;color:#72efdd;font-weight:700;">📡 İki Telefon Odası:</span>
+<span style="font-size:13.5px;color:#72efdd;font-weight:700;">📡 Oda:</span>
 <input type="text" id="onlineRoomCode" class="room-code-input" value="BIZ27" maxlength="14" placeholder="ODA KODU">
-<button type="button" id="roleIlaydaBtn" class="role-pill active-role" onclick="setOnlineRole('top')">💖 Ben İlayda (Üst)</button>
-<button type="button" id="roleMertBtn" class="role-pill" onclick="setOnlineRole('bottom')">💙 Ben Mert (Alt)</button>
+<button type="button" id="rolePinkBtn" class="role-pill active-pink" onclick="setOnlineRole('pink')">💖 Ben İlayda (Pembe)</button>
+<button type="button" id="roleBlueBtn" class="role-pill" onclick="setOnlineRole('blue')">💙 Ben Mert (Mavi)</button>
 <button type="button" class="sub-btn" style="margin-top:0;padding:8px 12px;font-size:13px;" onclick="connectOnlineRoom()">Bağlan</button>
-<span id="onlineSyncStatus" style="font-size:12.5px;color:#ffd166;font-weight:700;">⏳ Hazır</span>
+<span id="onlineSyncStatus" style="font-size:12.5px;color:#ffd166;font-weight:700;">⏳ Bağlanıyor...</span>
+</div>
+<div class="presence-strip">
+<span id="chipPink" class="player-chip">💖 İlayda (Pembe): Bekleniyor</span>
+<span id="chipBlue" class="player-chip">💙 Mert (Mavi): Bekleniyor</span>
+</div>
 </div>
 
 <div class="game-grid">
@@ -1957,7 +1996,7 @@ Süre: <span id="catchTime">15</span>s &nbsp;|&nbsp; Skor: <span id="catchScore"
 <p id="quizFeedback" style="margin-top:12px;font-size:14.5px;font-weight:bold;"></p>
 </div>
 
-<!-- Oyun 3: İlayda & Mert Görev Çarkı (10 İlayda + 10 Mert = 20 Seçenek) -->
+<!-- Oyun 3: İlayda & Mert Görev Çarkı -->
 <div class="game-card">
 <div>
 <h3>🎡 İlayda & Mert Çarkı</h3>
@@ -1975,11 +2014,11 @@ Süre: <span id="catchTime">15</span>s &nbsp;|&nbsp; Skor: <span id="catchScore"
 
 </div>
 
-<!-- Çok Oyunculu / İki Telefonlu Neon Buz Hokeyi -->
+<!-- Neon Buz Hokeyi: Kendi Tokmağın Her Zaman Altta! -->
 <div class="hockey-arena-box">
-<h3 style="color:#72efdd;font-size:1.55rem;margin-bottom:6px;">🏒 Neon Buz Hokeyi (İki Telefon Senkron)</h3>
-<p style="font-size:14.5px;color:#ffd7e6;opacity:0.9;">
-Üst Kale: <b>İlayda</b> &nbsp;•&nbsp; Alt Kale: <b>Mert</b> — Aynı oda koduna girip kendi telefonunuzdan oynayabilirsiniz!
+<h3 style="color:#72efdd;font-size:1.55rem;margin-bottom:6px;">🏒 Neon Buz Hokeyi (Kendi Tokmağın Altta)</h3>
+<p id="hockeyPerspectiveHint" style="font-size:14.5px;color:#ffd7e6;opacity:0.9;">
+Senin tokmağın (💖 Pembe) altta, rakibinin tokmağı (💙 Mavi) yukarıda görünür.
 </p>
 
 <div class="match-settings-bar">
@@ -2007,7 +2046,7 @@ Süre: <span id="catchTime">15</span>s &nbsp;|&nbsp; Skor: <span id="catchScore"
 
 <div class="hockey-scoreboard">
 <div class="hockey-score-pill" style="color:#ff9bc8;">
-💖 İlayda (Üst): <span class="hockey-score-num" id="hockeyScoreTop">0</span>
+💖 İlayda (Pembe): <span class="hockey-score-num" id="hockeyScorePink">0</span>
 </div>
 <div style="font-size:13.5px;color:#ffd166;font-weight:700;" id="hockeyClockText">
 ⏱️ 02:00
@@ -2016,7 +2055,7 @@ Süre: <span id="catchTime">15</span>s &nbsp;|&nbsp; Skor: <span id="catchScore"
 Hedef: 5 Gol
 </div>
 <div class="hockey-score-pill" style="color:#a0c4ff;">
-💙 Mert (Alt): <span class="hockey-score-num" id="hockeyScoreBottom">0</span>
+💙 Mert (Mavi): <span class="hockey-score-num" id="hockeyScoreBlue">0</span>
 </div>
 </div>
 
@@ -2032,11 +2071,11 @@ Hedef: 5 Gol
 </div>
 
 <div class="hockey-controls-info">
-📱 <b>Telefon / Fare:</b> Kendi tokmağını sahada sürükle &nbsp;|&nbsp; ⌨️ <b>Klavye:</b> Üst: <b>W A S D</b>, Alt: <b>Yön Tuşları</b>
+📱 <b>Telefon / Fare:</b> Alt yarıdaki kendi tokmağını sürükle &nbsp;|&nbsp; ⌨️ <b>Klavye:</b> <b>W A S D</b> veya <b>Yön Tuşları</b>
 </div>
 </div>
 
-<!-- İki Kişilik Süreli Bilgi Yarışı (Her Oyunda Değişen Soru Havuzu) -->
+<!-- İki Kişilik Süreli Bilgi Yarışı -->
 <div class="hockey-arena-box">
 <h3 style="color:#ffd166;font-size:1.55rem;margin-bottom:6px;">🧠 Süreli Bilgi Yarışı (Kim Daha Çok Yaparsa!)</h3>
 <p style="font-size:14.5px;color:#ffd7e6;opacity:0.9;">
@@ -2057,13 +2096,13 @@ Hedef: 5 Gol
 
 <div class="hockey-scoreboard">
 <div class="hockey-score-pill" style="color:#ff9bc8;">
-💖 İlayda Doğru: <span class="hockey-score-num" id="triviaScoreTop">0</span>
+💖 İlayda Doğru: <span class="hockey-score-num" id="triviaScorePink">0</span>
 </div>
 <div style="font-size:14px;color:#ffd166;font-weight:800;" id="triviaClockText">
 ⏱️ 02:00
 </div>
 <div class="hockey-score-pill" style="color:#a0c4ff;">
-💙 Mert Doğru: <span class="hockey-score-num" id="triviaScoreBottom">0</span>
+💙 Mert Doğru: <span class="hockey-score-num" id="triviaScoreBlue">0</span>
 </div>
 </div>
 
@@ -2113,48 +2152,45 @@ const musicBtn = document.getElementById("musicBtn");
 const musicTag = document.getElementById("musicTag");
 const isMobile = window.innerWidth <= 768;
 
-// İki telefon arasında canlı veri aktarımı için Firebase Realtime Database URL'si
+// Firebase Realtime Database URL'sini buraya yapıştır:
 // Örnek: "https://senin-proje-default-rtdb.europe-west1.firebasedatabase.app"
 const FIREBASE_DB_URL = "https://console.firebase.google.com/project/deneme-3439a/database/deneme-3439a-default-rtdb/data/~2F";
 
-// İsteğe bağlı tek satır ntfy bildirimi (boş bırakılırsa istek atmaz)
 const NTFY_TOPIC = "";
 
-let onlineRole = "top"; // "top" = İlayda, "bottom" = Mert
-let onlineRoomId = "BIZ27";
-let syncPollTimer = null;
+// "pink" = İlayda (Pembe), "blue" = Mert (Mavi)
+let myColorRole = "pink";
+let currentRoomCode = "BIZ27";
+let roomStream = null;
+let presenceHeartbeat = null;
+let fallbackPollTimer = null;
 
 function getCleanDbUrl(){
 return FIREBASE_DB_URL.trim().replace(/\/+$/, "");
 }
 
-function getRoomEndpoint(subPath){
+function getSanitizedRoomCode(){
+const raw = (document.getElementById("onlineRoomCode").value || "BIZ27").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+return raw || "BIZ27";
+}
+
+function getRoomUrl(path = ""){
 const base = getCleanDbUrl();
 if(!base) return null;
-const code = (document.getElementById("onlineRoomCode").value || "BIZ27").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "") || "BIZ27";
-onlineRoomId = code;
-return `${base}/rooms/${encodeURIComponent(code)}${subPath ? "/" + subPath : ""}.json`;
+const cleanPath = path ? "/" + path.replace(/^\/+/, "") : "";
+return `${base}/rooms/${encodeURIComponent(currentRoomCode)}${cleanPath}.json`;
 }
 
-function setOnlineRole(role){
-onlineRole = role;
-document.getElementById("roleIlaydaBtn").classList.toggle("active-role", role === "top");
-document.getElementById("roleMertBtn").classList.toggle("active-role", role === "bottom");
-if(getCleanDbUrl()){
-connectOnlineRoom();
-}
-}
-
-async function fbGet(subPath){
-const url = getRoomEndpoint(subPath);
+async function dbGet(path = ""){
+const url = getRoomUrl(path);
 if(!url) return null;
 const res = await fetch(url, { cache: "no-store" });
 if(!res.ok) throw new Error("HTTP " + res.status);
 return await res.json();
 }
 
-async function fbPut(subPath, data){
-const url = getRoomEndpoint(subPath);
+async function dbPut(path, data){
+const url = getRoomUrl(path);
 if(!url) return false;
 const res = await fetch(url, {
 method: "PUT",
@@ -2164,8 +2200,8 @@ body: JSON.stringify(data)
 return res.ok;
 }
 
-async function fbPatch(subPath, data){
-const url = getRoomEndpoint(subPath);
+async function dbPatch(path, data){
+const url = getRoomUrl(path);
 if(!url) return false;
 const res = await fetch(url, {
 method: "PATCH",
@@ -2175,51 +2211,97 @@ body: JSON.stringify(data)
 return res.ok;
 }
 
-function connectOnlineRoom(){
-const statusEl = document.getElementById("onlineSyncStatus");
-const code = (document.getElementById("onlineRoomCode").value || "BIZ27").trim().toUpperCase() || "BIZ27";
-onlineRoomId = code;
-
-if(!getCleanDbUrl()){
-statusEl.innerText = "⚠️ Yerel mod (Firebase URL girilmedi)";
-return;
+function updatePerspectiveHint(){
+const hint = document.getElementById("hockeyPerspectiveHint");
+if(myColorRole === "pink"){
+hint.innerHTML = "Senin tokmağın (<b>💖 Pembe</b>) her zaman <b>altta</b>, rakibinin tokmağı (<b>💙 Mavi</b>) <b>yukarıda</b> görünür.";
+}else{
+hint.innerHTML = "Senin tokmağın (<b>💙 Mavi</b>) her zaman <b>altta</b>, rakibinin tokmağı (<b>💖 Pembe</b>) <b>yukarıda</b> görünür.";
+}
 }
 
-statusEl.innerText = `🟢 Oda: ${code} (${onlineRole === "top" ? "İlayda" : "Mert"})`;
-fbPatch(`players/${onlineRole}`, { online: true, lastSeen: Date.now() }).catch(() => {});
-
-if(syncPollTimer) clearInterval(syncPollTimer);
-syncPollTimer = setInterval(pollRoomState, 90);
+function setOnlineRole(role){
+myColorRole = role;
+document.getElementById("rolePinkBtn").classList.toggle("active-pink", role === "pink");
+document.getElementById("roleBlueBtn").classList.toggle("active-blue", role === "blue");
+updatePerspectiveHint();
+updateHockeyScoreboard();
+renderTriviaQuestion();
+if(getCleanDbUrl()){
+sendPresencePing();
+}
 }
 
-async function pollRoomState(){
+function renderPresenceChips(presenceObj){
+const pinkChip = document.getElementById("chipPink");
+const blueChip = document.getElementById("chipBlue");
+const now = Date.now();
+
+const pinkSeen = presenceObj && presenceObj.pink ? Number(presenceObj.pink.lastSeen || 0) : 0;
+const blueSeen = presenceObj && presenceObj.blue ? Number(presenceObj.blue.lastSeen || 0) : 0;
+
+const pinkOnline = (now - pinkSeen) < 12000;
+const blueOnline = (now - blueSeen) < 12000;
+
+pinkChip.classList.toggle("online", pinkOnline);
+blueChip.classList.toggle("online", blueOnline);
+
+pinkChip.innerText = pinkOnline
+? "💖 İlayda (Pembe): Aktif"
+: "💖 İlayda (Pembe): Çevrimdışı";
+
+blueChip.innerText = blueOnline
+? "💙 Mert (Mavi): Aktif"
+: "💙 Mert (Mavi): Çevrimdışı";
+}
+
+function sendPresencePing(){
 if(!getCleanDbUrl()) return;
-try{
-const roomData = await fbGet("");
-if(!roomData) return;
+const mine = hockeyState[myColorRole];
+dbPatch(`presence/${myColorRole}`, {
+online: true,
+lastSeen: Date.now(),
+x: mine.x,
+y: mine.y
+}).catch(() => {});
+}
 
-// Karşı oyuncunun buz hokeyi tokmağını güncelle
-if(roomData.players){
-if(onlineRole === "top" && roomData.players.bottom){
-hockeyState.bottom.x = Number(roomData.players.bottom.x ?? hockeyState.bottom.x);
-hockeyState.bottom.y = Number(roomData.players.bottom.y ?? hockeyState.bottom.y);
-}else if(onlineRole === "bottom" && roomData.players.top){
-hockeyState.top.x = Number(roomData.players.top.x ?? hockeyState.top.x);
-hockeyState.top.y = Number(roomData.players.top.y ?? hockeyState.top.y);
+// Kanonik (dünya) koordinatlar:
+// y -> 0..HH (0 = Pembe kale tarafı, HH = Mavi kale tarafı)
+// Her oyuncu kendi ekranında kendi tarafını altta görür:
+// myColorRole === "pink" ise ekranY = dünyaY
+// myColorRole === "blue"  ise ekranY = HH - dünyaY
+function worldToLocalY(worldY){
+return myColorRole === "pink" ? worldY : (HH - worldY);
+}
+
+function localToWorldY(localY){
+return myColorRole === "pink" ? localY : (HH - localY);
+}
+
+function applyRemoteRoomSnapshot(room){
+if(!room || typeof room !== "object") return;
+
+if(room.presence){
+renderPresenceChips(room.presence);
+const oppRole = myColorRole === "pink" ? "blue" : "pink";
+if(room.presence[oppRole]){
+const opp = room.presence[oppRole];
+if(typeof opp.x === "number") hockeyState[oppRole].x = opp.x;
+if(typeof opp.y === "number") hockeyState[oppRole].y = opp.y;
 }
 }
 
-// Host (Üst / İlayda veya maçı başlatan taraf) maça hükmederse diğer taraf disk ve skoru alır
-if(roomData.hockey && onlineRole !== "top"){
-const h = roomData.hockey;
-hockeyState.running = Boolean(h.running);
-hockeyState.scoreTop = Number(h.scoreTop ?? 0);
-hockeyState.scoreBottom = Number(h.scoreBottom ?? 0);
+if(room.hockey){
+const h = room.hockey;
+hockeyState.scorePink = Number(h.scorePink ?? 0);
+hockeyState.scoreBlue = Number(h.scoreBlue ?? 0);
 hockeyState.timeLeft = Number(h.timeLeft ?? 0);
 hockeyState.goldenGoal = Boolean(h.goldenGoal);
-if(h.puck){
-hockeyState.puck.x = Number(h.puck.x ?? hockeyState.puck.x);
-hockeyState.puck.y = Number(h.puck.y ?? hockeyState.puck.y);
+hockeyState.running = Boolean(h.running);
+if(h.puck && typeof h.puck.x === "number" && typeof h.puck.y === "number"){
+hockeyState.puck.x = h.puck.x;
+hockeyState.puck.y = h.puck.y;
 hockeyState.puck.vx = Number(h.puck.vx ?? 0);
 hockeyState.puck.vy = Number(h.puck.vy ?? 0);
 }
@@ -2227,23 +2309,124 @@ updateHockeyScoreboard();
 if(h.statusText){
 document.getElementById("hockeyStatusText").innerText = h.statusText;
 }
+document.getElementById("hockeyStartBtn").innerText = hockeyState.running ? "🏒 Maç Sürüyor" : "🏒 Maçı Başlat";
 }
 
-// Bilgi yarışması skorlarını iki telefonda eşitle
-if(roomData.trivia){
-const t = roomData.trivia;
-triviaState.scoreTop = Number(t.scoreTop ?? 0);
-triviaState.scoreBottom = Number(t.scoreBottom ?? 0);
-document.getElementById("triviaScoreTop").innerText = triviaState.scoreTop;
-document.getElementById("triviaScoreBottom").innerText = triviaState.scoreBottom;
+if(room.trivia){
+const t = room.trivia;
+triviaState.scorePink = Number(t.scorePink ?? 0);
+triviaState.scoreBlue = Number(t.scoreBlue ?? 0);
+document.getElementById("triviaScorePink").innerText = triviaState.scorePink;
+document.getElementById("triviaScoreBlue").innerText = triviaState.scoreBlue;
 if(typeof t.timeLeft === "number" && !triviaState.running && t.timeLeft > 0){
 triviaState.timeLeft = t.timeLeft;
 document.getElementById("triviaClockText").innerText = `⏱️ ${formatClock(t.timeLeft)}`;
 }
 }
-}catch(_err){
-// Ağ kesintisinde sessizce devam et
 }
+
+async function refreshRoomOnce(){
+if(!getCleanDbUrl()) return;
+try{
+const data = await dbGet("");
+if(data) applyRemoteRoomSnapshot(data);
+document.getElementById("onlineSyncStatus").innerText = `🟢 Canlı (${currentRoomCode})`;
+}catch(_e){
+document.getElementById("onlineSyncStatus").innerText = "⚠️ Bağlantı kontrol edin";
+}
+}
+
+function startFirebaseStream(){
+const base = getCleanDbUrl();
+if(!base) return;
+if(roomStream){
+roomStream.close();
+roomStream = null;
+}
+
+const streamUrl = `${base}/rooms/${encodeURIComponent(currentRoomCode)}.json`;
+try{
+roomStream = new EventSource(streamUrl);
+roomStream.addEventListener("put", (evt) => {
+try{
+const payload = JSON.parse(evt.data);
+if(!payload) return;
+if(payload.path === "/"){
+applyRemoteRoomSnapshot(payload.data || {});
+}else if(payload.path){
+const clean = payload.path.replace(/^\/+/, "");
+const parts = clean.split("/");
+let rootPatch = {};
+let cursor = rootPatch;
+for(let i = 0; i < parts.length - 1; i++){
+cursor[parts[i]] = {};
+cursor = cursor[parts[i]];
+}
+cursor[parts[parts.length - 1]] = payload.data;
+applyRemoteRoomSnapshot(rootPatch);
+}
+document.getElementById("onlineSyncStatus").innerText = `🟢 Canlı (${currentRoomCode})`;
+}catch(_err){}
+});
+
+roomStream.addEventListener("patch", (evt) => {
+try{
+const payload = JSON.parse(evt.data);
+if(!payload) return;
+if(payload.path === "/"){
+applyRemoteRoomSnapshot(payload.data || {});
+}else if(payload.path){
+const clean = payload.path.replace(/^\/+/, "");
+const parts = clean.split("/");
+let rootPatch = {};
+let cursor = rootPatch;
+for(let i = 0; i < parts.length - 1; i++){
+cursor[parts[i]] = {};
+cursor = cursor[parts[i]];
+}
+cursor[parts[parts.length - 1]] = payload.data;
+applyRemoteRoomSnapshot(rootPatch);
+}
+document.getElementById("onlineSyncStatus").innerText = `🟢 Canlı (${currentRoomCode})`;
+}catch(_err){}
+});
+
+roomStream.onerror = () => {
+refreshRoomOnce();
+};
+}catch(_err){
+refreshRoomOnce();
+}
+}
+
+function connectOnlineRoom(){
+currentRoomCode = getSanitizedRoomCode();
+document.getElementById("onlineRoomCode").value = currentRoomCode;
+const statusEl = document.getElementById("onlineSyncStatus");
+
+if(presenceHeartbeat) clearInterval(presenceHeartbeat);
+if(fallbackPollTimer) clearInterval(fallbackPollTimer);
+
+if(!getCleanDbUrl()){
+statusEl.innerText = "⚠️ Yerel Mod (Firebase URL girilmedi)";
+renderPresenceChips({
+[myColorRole]: { online: true, lastSeen: Date.now() }
+});
+presenceHeartbeat = setInterval(() => {
+renderPresenceChips({
+[myColorRole]: { online: true, lastSeen: Date.now() }
+});
+}, 3000);
+return;
+}
+
+statusEl.innerText = `🟡 Bağlanıyor (${currentRoomCode})...`;
+sendPresencePing();
+refreshRoomOnce();
+startFirebaseStream();
+
+presenceHeartbeat = setInterval(sendPresencePing, 3500);
+fallbackPollTimer = setInterval(refreshRoomOnce, 2500);
 }
 
 function sendSimpleLoginPing(visitCount, dateText){
@@ -2377,6 +2560,7 @@ music.play().then(syncMusicUI).catch(() => {});
 handleScrollReveal();
 backToPlayerSelect();
 recordVisitAndWelcome();
+updatePerspectiveHint();
 connectOnlineRoom();
 spawnShootingStar();
 spawnConfetti(isMobile ? 14 : 25);
@@ -2546,7 +2730,7 @@ setTimeout(() => piece.remove(), 3100);
 }
 }
 
-// Oyun 1: Kalp Yakalama & Rekor Kaydı
+// Oyun 1: Kalp Yakalama
 let catchScore = 0;
 let catchBest = Number(localStorage.getItem("catchHeartBest") || 0);
 let catchTimeLeft = 15;
@@ -2617,108 +2801,28 @@ setTimeout(() => { if(h.parentNode) h.remove(); }, 1100);
 // Oyun 2: Oyuncu Seçimli Quiz
 const quizBank = {
 mert: [
-{
-soru: "1/10. İlayda ve Mert'in tanışma tarihi hangisi? ✨",
-secenekler: ["27.03.2026", "03.07.2006", "14.02.2026"],
-dogru: 0
-},
-{
-soru: "2/10. İlayda'nın doğum günü hangi tarihte? 🎂",
-secenekler: ["10.09.2005", "03.07.2006", "27.03.2026"],
-dogru: 1
-},
-{
-soru: "3/10. İlayda'nın en sevdiği renk hangisi? 💙",
-secenekler: ["Pembe", "Kırmızı", "Mavi"],
-dogru: 2
-},
-{
-soru: "4/10. İlayda'nın en sevdiği hayvan hangisi? 🐶",
-secenekler: ["Kedi", "Köpek", "Tavşan"],
-dogru: 1
-},
-{
-soru: "5/10. İlayda'nın en çok korktuğu şeylerden biri hangisi? ⚡",
-secenekler: ["Gökgürültüsü", "Karanlık", "Yükseklik"],
-dogru: 0
-},
-{
-soru: "6/10. İlayda için Mert neyi ifade ediyor? 💍",
-secenekler: ["Sadece bir arkadaş", "Kocası", "Uzaktan bir tanıdık"],
-dogru: 1
-},
-{
-soru: "7/10. İlayda ve Mert uzaktayken en keyif aldıkları şey ne? 📱",
-secenekler: ["Sesli veya görüntülü konuşmak (mesaj da olur gerçi)", "Hiç konuşmamak", "Sadece emoji atmak"],
-dogru: 0
-},
-{
-soru: "8/10. İlayda ve Mert yan yanayken en keyif aldıkları şey ne? 🤗",
-secenekler: ["Sarılmak ve öpmek", "Sıraya girip beklemek", "Telefonlara dalmak"],
-dogru: 0
-},
-{
-soru: "9/10. İlayda ve Mert'in hatıra köşesinde yer alan o ikili hangisi? 🦊",
-secenekler: ["Tilki ve Tavşan", "Ayı ve Kuş", "Aslan ve Kedi"],
-dogru: 0
-},
-{
-soru: "10/10. İlayda ve Mert'in birlikte kurduğu en önemli gelecek hayallerinden biri hangisi? 🏡",
-secenekler: ["Kendi evlerinin kapısını birlikte açmak", "Ayrı şehirlerde yaşamak", "Hiç hayal kurmamak"],
-dogru: 0
-}
+{ soru: "1/10. İlayda ve Mert'in tanışma tarihi hangisi? ✨", secenekler: ["27.03.2026", "03.07.2006", "14.02.2026"], dogru: 0 },
+{ soru: "2/10. İlayda'nın doğum günü hangi tarihte? 🎂", secenekler: ["10.09.2005", "03.07.2006", "27.03.2026"], dogru: 1 },
+{ soru: "3/10. İlayda'nın en sevdiği renk hangisi? 💙", secenekler: ["Pembe", "Kırmızı", "Mavi"], dogru: 2 },
+{ soru: "4/10. İlayda'nın en sevdiği hayvan hangisi? 🐶", secenekler: ["Kedi", "Köpek", "Tavşan"], dogru: 1 },
+{ soru: "5/10. İlayda'nın en çok korktuğu şeylerden biri hangisi? ⚡", secenekler: ["Gökgürültüsü", "Karanlık", "Yükseklik"], dogru: 0 },
+{ soru: "6/10. İlayda için Mert neyi ifade ediyor? 💍", secenekler: ["Sadece bir arkadaş", "Kocası", "Uzaktan bir tanıdık"], dogru: 1 },
+{ soru: "7/10. İlayda ve Mert uzaktayken en keyif aldıkları şey ne? 📱", secenekler: ["Sesli veya görüntülü konuşmak (mesaj da olur gerçi)", "Hiç konuşmamak", "Sadece emoji atmak"], dogru: 0 },
+{ soru: "8/10. İlayda ve Mert yan yanayken en keyif aldıkları şey ne? 🤗", secenekler: ["Sarılmak ve öpmek", "Sıraya girip beklemek", "Telefonlara dalmak"], dogru: 0 },
+{ soru: "9/10. İlayda ve Mert'in hatıra köşesinde yer alan o ikili hangisi? 🦊", secenekler: ["Tilki ve Tavşan", "Ayı ve Kuş", "Aslan ve Kedi"], dogru: 0 },
+{ soru: "10/10. İlayda ve Mert'in birlikte kurduğu en önemli gelecek hayallerinden biri hangisi? 🏡", secenekler: ["Kendi evlerinin kapısını birlikte açmak", "Ayrı şehirlerde yaşamak", "Hiç hayal kurmamak"], dogru: 0 }
 ],
 ilayda: [
-{
-soru: "1/10. Mert ve İlayda'nın tanışma tarihi hangisi? ✨",
-secenekler: ["10.09.2005", "27.03.2026", "01.05.2026"],
-dogru: 1
-},
-{
-soru: "2/10. Mert'in doğum günü hangi tarihte? 🥳",
-secenekler: ["10.09.2005", "03.07.2006", "27.03.2026"],
-dogru: 0
-},
-{
-soru: "3/10. Mert'in korktuğu şey hangisi? 🕷️",
-secenekler: ["Yükseklik", "Örümcek", "Deniz"],
-dogru: 1
-},
-{
-soru: "4/10. Mert'in en sevdiği renk hangisi? 💙",
-secenekler: ["Mavi", "Sarı", "Turuncu"],
-dogru: 0
-},
-{
-soru: "5/10. Mert'in en sevdiği hayvan hangisi? 🦜",
-secenekler: ["Köpek", "Kedi", "Papağan"],
-dogru: 2
-},
-{
-soru: "6/10. Mert için İlayda neyi ifade ediyor? 💍",
-secenekler: ["Karısı", "Sıradan bir komşu", "Uzak bir tanıdık"],
-dogru: 0
-},
-{
-soru: "7/10. Mert ve İlayda yan yanayken en keyif aldıkları şey ne? 🤗",
-secenekler: ["Sarılmak ve öpmek", "Hiç konuşmadan oturmak", "Aceleyle ayrılmak"],
-dogru: 0
-},
-{
-soru: "8/10. Mert ve İlayda uzaktayken en keyif aldıkları şey ne? 📱",
-secenekler: ["Sesli veya görüntülü konuşmak (mesaj da olur gerçi)", "İletişimi kesmek", "Sadece selam vermek"],
-dogru: 0
-},
-{
-soru: "9/10. Mert'in en sevdiği şeylerden biri hangisidir? 🎮",
-secenekler: ["Oyun oynamak ve gezmek", "Hiçbir şey yapmamak", "Sadece alarm kurmak"],
-dogru: 0
-},
-{
-soru: "10/10. Mert ve İlayda'nın birlikte kurduğu en büyük ortak hayallerinden biri hangisi? 🏡",
-secenekler: ["Birlikte kendi evlerini ve düzenlerini kurmak", "Her şeyi yarım bırakmak", "Ayrı yönlere gitmek"],
-dogru: 0
-}
+{ soru: "1/10. Mert ve İlayda'nın tanışma tarihi hangisi? ✨", secenekler: ["10.09.2005", "27.03.2026", "01.05.2026"], dogru: 1 },
+{ soru: "2/10. Mert'in doğum günü hangi tarihte? 🥳", secenekler: ["10.09.2005", "03.07.2006", "27.03.2026"], dogru: 0 },
+{ soru: "3/10. Mert'in korktuğu şey hangisi? 🕷️", secenekler: ["Yükseklik", "Örümcek", "Deniz"], dogru: 1 },
+{ soru: "4/10. Mert'in en sevdiği renk hangisi? 💙", secenekler: ["Mavi", "Sarı", "Turuncu"], dogru: 0 },
+{ soru: "5/10. Mert'in en sevdiği hayvan hangisi? 🦜", secenekler: ["Köpek", "Kedi", "Papağan"], dogru: 2 },
+{ soru: "6/10. Mert için İlayda neyi ifade ediyor? 💍", secenekler: ["Karısı", "Sıradan bir komşu", "Uzak bir tanıdık"], dogru: 0 },
+{ soru: "7/10. Mert ve İlayda yan yanayken en keyif aldıkları şey ne? 🤗", secenekler: ["Sarılmak ve öpmek", "Hiç konuşmadan oturmak", "Aceleyle ayrılmak"], dogru: 0 },
+{ soru: "8/10. Mert ve İlayda uzaktayken en keyif aldıkları şey ne? 📱", secenekler: ["Sesli veya görüntülü konuşmak (mesaj da olur gerçi)", "İletişimi kesmek", "Sadece selam vermek"], dogru: 0 },
+{ soru: "9/10. Mert'in en sevdiği şeylerden biri hangisidir? 🎮", secenekler: ["Oyun oynamak ve gezmek", "Hiçbir şey yapmamak", "Sadece alarm kurmak"], dogru: 0 },
+{ soru: "10/10. Mert ve İlayda'nın birlikte kurduğu en büyük ortak hayallerinden biri hangisi? 🏡", secenekler: ["Birlikte kendi evlerini ve düzenlerini kurmak", "Her şeyi yarım bırakmak", "Ayrı yönlere gitmek"], dogru: 0 }
 ]
 };
 
@@ -2794,7 +2898,7 @@ quizIdx++;
 setTimeout(renderQuiz, 1050);
 }
 
-// Oyun 3: İlayda İçin 10 Seçenek + Mert İçin 10 Seçenek = 20 Seçeneklik Çark
+// Oyun 3: İlayda & Mert Görev Çarkı
 const wheelOdulleri = [
 "🗺️ [İlayda] Bir sonraki buluşmada yapılacakları ve gidilecek yeri İlayda seçer.",
 "🎬 [İlayda] İlayda bir sonraki film veya dizi seçimini yapar.",
@@ -2845,33 +2949,36 @@ isSpinning = false;
 }, 3250);
 }
 
-// Oyun 4: Neon Buz Hokeyi (İki Telefon Senkron + Hedef Gol & Süre Ayarlı)
+// Oyun 4: Neon Buz Hokeyi (Dünya Koordinatı + Kendi Ekranında Her Zaman Altta!)
 const hCanvas = document.getElementById("hockeyCanvas");
 const hCtx = hCanvas.getContext("2d");
 const HW = hCanvas.width;
 const HH = hCanvas.height;
-const GOAL_W = 144;
+const GOAL_W = 148;
 const GOAL_LEFT = (HW - GOAL_W) / 2;
 const GOAL_RIGHT = (HW + GOAL_W) / 2;
 const MALLET_R = 28;
 const PUCK_R = 14;
 
+// pink: y=115 dünya koordinatında (kendi ekranında alt yarıda görünür)
+// blue:  y=HH-115 dünya koordinatında (kendi ekranında alt yarıda görünür)
 const hockeyState = {
 running: false,
 goldenGoal: false,
 winScore: 5,
 timeLeft: 120,
-scoreTop: 0,
-scoreBottom: 0,
+scorePink: 0,
+scoreBlue: 0,
 puckTrail: [],
-top: { x: HW / 2, y: 115, vx: 0, vy: 0, color: "#ff75a8" },
-bottom: { x: HW / 2, y: HH - 115, vx: 0, vy: 0, color: "#4cc9f0" },
+pink: { x: HW / 2, y: 115, vx: 0, vy: 0, color: "#ff75a8" },
+blue: { x: HW / 2, y: HH - 115, vx: 0, vy: 0, color: "#4cc9f0" },
 puck: { x: HW / 2, y: HH / 2, vx: 0, vy: 0 }
 };
 
 const keysPressed = {};
-const pointerTargets = {};
-let lastMalletPush = 0;
+let activePointerId = null;
+let activePointerLocal = null;
+let lastPositionPush = 0;
 let lastPuckPush = 0;
 
 function getHockeyGoalTarget(){
@@ -2893,25 +3000,26 @@ document.getElementById("hockeyStatusText").innerText = `Hedef: ${goal} Gol`;
 }
 }
 
-function resetHockeyPositions(serveToward){
-hockeyState.top.x = HW / 2;
-hockeyState.top.y = 115;
-hockeyState.top.vx = 0;
-hockeyState.top.vy = 0;
+function resetHockeyPositions(serveTowardRole){
+hockeyState.pink.x = HW / 2;
+hockeyState.pink.y = 115;
+hockeyState.pink.vx = 0;
+hockeyState.pink.vy = 0;
 
-hockeyState.bottom.x = HW / 2;
-hockeyState.bottom.y = HH - 115;
-hockeyState.bottom.vx = 0;
-hockeyState.bottom.vy = 0;
+hockeyState.blue.x = HW / 2;
+hockeyState.blue.y = HH - 115;
+hockeyState.blue.vx = 0;
+hockeyState.blue.vy = 0;
 
 hockeyState.puck.x = HW / 2;
 hockeyState.puck.y = HH / 2;
 hockeyState.puckTrail = [];
 
-if(serveToward){
-const angle = (Math.random() * 0.7 - 0.35);
-const speed = 5.5;
-const dirY = serveToward === "top" ? -1 : 1;
+if(serveTowardRole){
+const angle = (Math.random() * 0.65 - 0.325);
+const speed = 5.4;
+// serveTowardRole "pink" ise y=0 yönüne, "blue" ise y=HH yönüne gider
+const dirY = serveTowardRole === "pink" ? -1 : 1;
 hockeyState.puck.vx = Math.sin(angle) * speed;
 hockeyState.puck.vy = Math.cos(angle) * speed * dirY;
 }else{
@@ -2921,18 +3029,18 @@ hockeyState.puck.vy = 0;
 }
 
 function updateHockeyScoreboard(){
-document.getElementById("hockeyScoreTop").innerText = hockeyState.scoreTop;
-document.getElementById("hockeyScoreBottom").innerText = hockeyState.scoreBottom;
+document.getElementById("hockeyScorePink").innerText = hockeyState.scorePink;
+document.getElementById("hockeyScoreBlue").innerText = hockeyState.scoreBlue;
 document.getElementById("hockeyClockText").innerText =
 hockeyState.timeLeft > 0 ? `⏱️ ${formatClock(hockeyState.timeLeft)}` : (hockeyState.goldenGoal ? "⚡ ALTIN GOL" : "⏱️ Sınırsız");
 }
 
-function pushHockeyMatchSync(statusText){
+function pushHockeySnapshot(statusText){
 if(!getCleanDbUrl()) return;
-fbPut("hockey", {
+dbPut("hockey", {
 running: hockeyState.running,
-scoreTop: hockeyState.scoreTop,
-scoreBottom: hockeyState.scoreBottom,
+scorePink: hockeyState.scorePink,
+scoreBlue: hockeyState.scoreBlue,
 timeLeft: hockeyState.timeLeft,
 goldenGoal: hockeyState.goldenGoal,
 statusText: statusText || document.getElementById("hockeyStatusText").innerText,
@@ -2949,66 +3057,68 @@ updatedAt: Date.now()
 function startHockeyMatch(){
 hockeyState.winScore = getHockeyGoalTarget();
 hockeyState.timeLeft = getHockeyDurationTarget();
-hockeyState.scoreTop = 0;
-hockeyState.scoreBottom = 0;
+hockeyState.scorePink = 0;
+hockeyState.scoreBlue = 0;
 hockeyState.goldenGoal = false;
 hockeyState.running = true;
 updateHockeyScoreboard();
-const stText = `İlk ${hockeyState.winScore} Golde Biter!`;
+const st = `İlk ${hockeyState.winScore} Golde Biter!`;
 document.getElementById("hockeyStartBtn").innerText = "🏒 Maç Sürüyor";
-document.getElementById("hockeyStatusText").innerText = stText;
-resetHockeyPositions(Math.random() < 0.5 ? "top" : "bottom");
-pushHockeyMatchSync(stText);
+document.getElementById("hockeyStatusText").innerText = st;
+resetHockeyPositions(Math.random() < 0.5 ? "pink" : "blue");
+pushHockeySnapshot(st);
 }
 
 function resetHockeyMatch(){
 hockeyState.running = false;
 hockeyState.goldenGoal = false;
-hockeyState.scoreTop = 0;
-hockeyState.scoreBottom = 0;
+hockeyState.scorePink = 0;
+hockeyState.scoreBlue = 0;
 syncHockeyMatchLabel();
 updateHockeyScoreboard();
 resetHockeyPositions(null);
-const stText = `Hedef: ${hockeyState.winScore} Gol`;
+const st = `Hedef: ${hockeyState.winScore} Gol`;
 document.getElementById("hockeyStartBtn").innerText = "🏒 Maçı Başlat";
-document.getElementById("hockeyStatusText").innerText = stText;
-pushHockeyMatchSync(stText);
+document.getElementById("hockeyStatusText").innerText = st;
+pushHockeySnapshot(st);
 }
 
-function canvasPointFromEvent(canvas, e){
-const rect = canvas.getBoundingClientRect();
-const scaleX = canvas.width / rect.width;
-const scaleY = canvas.height / rect.height;
+function canvasLocalPoint(e){
+const rect = hCanvas.getBoundingClientRect();
 return {
-x: (e.clientX - rect.left) * scaleX,
-y: (e.clientY - rect.top) * scaleY
+x: ((e.clientX - rect.left) / rect.width) * HW,
+y: ((e.clientY - rect.top) / rect.height) * HH
 };
 }
 
 hCanvas.addEventListener("pointerdown", (e) => {
 e.preventDefault();
 hCanvas.setPointerCapture(e.pointerId);
-pointerTargets["h_" + e.pointerId] = canvasPointFromEvent(hCanvas, e);
+activePointerId = e.pointerId;
+activePointerLocal = canvasLocalPoint(e);
 });
 
 hCanvas.addEventListener("pointermove", (e) => {
-if(!pointerTargets["h_" + e.pointerId]) return;
-pointerTargets["h_" + e.pointerId] = canvasPointFromEvent(hCanvas, e);
+if(e.pointerId !== activePointerId) return;
+activePointerLocal = canvasLocalPoint(e);
 });
 
-function clearHockeyPointer(e){
-delete pointerTargets["h_" + e.pointerId];
+function releaseHockeyPointer(e){
+if(e.pointerId === activePointerId){
+activePointerId = null;
+activePointerLocal = null;
 }
-hCanvas.addEventListener("pointerup", clearHockeyPointer);
-hCanvas.addEventListener("pointercancel", clearHockeyPointer);
+}
+hCanvas.addEventListener("pointerup", releaseHockeyPointer);
+hCanvas.addEventListener("pointercancel", releaseHockeyPointer);
 
 window.addEventListener("keydown", (e) => {
 const k = e.key.toLowerCase();
 if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(k)){
 keysPressed[k] = true;
 if(!document.getElementById("content").classList.contains("hidden")){
-const hRect = hCanvas.getBoundingClientRect();
-if(hRect.top < window.innerHeight && hRect.bottom > 0){
+const r = hCanvas.getBoundingClientRect();
+if(r.top < window.innerHeight && r.bottom > 0){
 e.preventDefault();
 }
 }
@@ -3019,29 +3129,31 @@ window.addEventListener("keyup", (e) => {
 keysPressed[e.key.toLowerCase()] = false;
 });
 
-function clampMallet(mallet, isTop){
+function clampWorldMallet(mallet, role){
 mallet.x = Math.max(MALLET_R + 6, Math.min(HW - MALLET_R - 6, mallet.x));
-if(isTop){
+if(role === "pink"){
+// Pembe kale y=0 tarafındadır, kendi savunma alanı 0..HH/2
 mallet.y = Math.max(MALLET_R + 6, Math.min(HH / 2 - MALLET_R - 4, mallet.y));
 }else{
+// Mavi kale y=HH tarafındadır, kendi savunma alanı HH/2..HH
 mallet.y = Math.max(HH / 2 + MALLET_R + 4, Math.min(HH - MALLET_R - 6, mallet.y));
 }
 }
 
 setInterval(() => {
-if(hockeyState.running && hockeyState.timeLeft > 0 && (!getCleanDbUrl() || onlineRole === "top")){
+if(hockeyState.running && hockeyState.timeLeft > 0 && (!getCleanDbUrl() || myColorRole === "pink")){
 hockeyState.timeLeft = Math.max(0, hockeyState.timeLeft - 1);
 updateHockeyScoreboard();
 if(hockeyState.timeLeft === 0){
-if(hockeyState.scoreTop > hockeyState.scoreBottom){
+if(hockeyState.scorePink > hockeyState.scoreBlue){
 finishHockeyMatch("İlayda 💖 (Süre Sonu)");
-}else if(hockeyState.scoreBottom > hockeyState.scoreTop){
+}else if(hockeyState.scoreBlue > hockeyState.scorePink){
 finishHockeyMatch("Mert 💙 (Süre Sonu)");
 }else{
 hockeyState.goldenGoal = true;
 const st = "⚡ Eşitlik! Sıradaki gol kazanır!";
 document.getElementById("hockeyStatusText").innerText = st;
-pushHockeyMatchSync(st);
+pushHockeySnapshot(st);
 }
 }
 }
@@ -3056,60 +3168,46 @@ finishTriviaDuel();
 }, 1000);
 
 function stepHockeyPhysics(){
-const prevTopX = hockeyState.top.x;
-const prevTopY = hockeyState.top.y;
-const prevBotX = hockeyState.bottom.x;
-const prevBotY = hockeyState.bottom.y;
+const mine = hockeyState[myColorRole];
+const prevX = mine.x;
+const prevY = mine.y;
 
-const keySpeed = 6.8;
-let topMovedByPointer = false;
-let botMovedByPointer = false;
+// Kendi ekranında aşağı/yukarı basıldığında dünya koordinatına doğru çevir:
+// pink ekranında aşağı (+y) = dünya +y
+// blue ekranında aşağı (+y) = dünya -y
+const dirSign = myColorRole === "pink" ? 1 : -1;
+const speed = 6.8;
 
-Object.entries(pointerTargets).forEach(([key, pt]) => {
-if(!key.startsWith("h_")) return;
-if(pt.y < HH / 2){
-hockeyState.top.x += (pt.x - hockeyState.top.x) * 0.36;
-hockeyState.top.y += (pt.y - hockeyState.top.y) * 0.36;
-topMovedByPointer = true;
+if(activePointerLocal){
+const targetWorldX = activePointerLocal.x;
+const targetWorldY = localToWorldY(activePointerLocal.y);
+mine.x += (targetWorldX - mine.x) * 0.38;
+mine.y += (targetWorldY - mine.y) * 0.38;
 }else{
-hockeyState.bottom.x += (pt.x - hockeyState.bottom.x) * 0.36;
-hockeyState.bottom.y += (pt.y - hockeyState.bottom.y) * 0.36;
-botMovedByPointer = true;
-}
-});
-
-if(!topMovedByPointer){
-if(keysPressed["w"]) hockeyState.top.y -= keySpeed;
-if(keysPressed["s"]) hockeyState.top.y += keySpeed;
-if(keysPressed["a"]) hockeyState.top.x -= keySpeed;
-if(keysPressed["d"]) hockeyState.top.x += keySpeed;
+if(keysPressed["a"] || keysPressed["arrowleft"]) mine.x -= speed;
+if(keysPressed["d"] || keysPressed["arrowright"]) mine.x += speed;
+if(keysPressed["s"] || keysPressed["arrowdown"]) mine.y += speed * dirSign;
+if(keysPressed["w"] || keysPressed["arrowup"]) mine.y -= speed * dirSign;
 }
 
-if(!botMovedByPointer){
-if(keysPressed["arrowup"]) hockeyState.bottom.y -= keySpeed;
-if(keysPressed["arrowdown"]) hockeyState.bottom.y += keySpeed;
-if(keysPressed["arrowleft"]) hockeyState.bottom.x -= keySpeed;
-if(keysPressed["arrowright"]) hockeyState.bottom.x += keySpeed;
-}
-
-clampMallet(hockeyState.top, true);
-clampMallet(hockeyState.bottom, false);
-
-hockeyState.top.vx = hockeyState.top.x - prevTopX;
-hockeyState.top.vy = hockeyState.top.y - prevTopY;
-hockeyState.bottom.vx = hockeyState.bottom.x - prevBotX;
-hockeyState.bottom.vy = hockeyState.bottom.y - prevBotY;
+clampWorldMallet(mine, myColorRole);
+mine.vx = mine.x - prevX;
+mine.vy = mine.y - prevY;
 
 const nowMs = Date.now();
-if(getCleanDbUrl() && nowMs - lastMalletPush > 95){
-lastMalletPush = nowMs;
-const mine = onlineRole === "top" ? hockeyState.top : hockeyState.bottom;
-fbPatch(`players/${onlineRole}`, { x: mine.x, y: mine.y, online: true, lastSeen: nowMs }).catch(() => {});
+if(getCleanDbUrl() && nowMs - lastPositionPush > 85){
+lastPositionPush = nowMs;
+dbPatch(`presence/${myColorRole}`, {
+x: mine.x,
+y: mine.y,
+online: true,
+lastSeen: nowMs
+}).catch(() => {});
 }
 
-// Çok oyunculu modda disk fiziğini üst oyuncu (veya yerel tek cihazda) yönetir
-const isAuthoritative = !getCleanDbUrl() || onlineRole === "top";
-if(!hockeyState.running || !isAuthoritative) return;
+// Çok oyunculu modda disk fiziğini pink tarafı (veya yerel modda) yürütür
+const isHost = !getCleanDbUrl() || myColorRole === "pink";
+if(!hockeyState.running || !isHost) return;
 
 const puck = hockeyState.puck;
 hockeyState.puckTrail.push({ x: puck.x, y: puck.y });
@@ -3131,18 +3229,19 @@ puck.vx = -Math.abs(puck.vx);
 
 const inGoalX = puck.x > GOAL_LEFT + PUCK_R * 0.4 && puck.x < GOAL_RIGHT - PUCK_R * 0.4;
 
+// Üst kale (y = 0, Pembe kale): disk buraya girerse Mavi (Mert) gol atar
 if(puck.y - PUCK_R < 4){
 if(inGoalX){
-hockeyState.scoreBottom++;
+hockeyState.scoreBlue++;
 updateHockeyScoreboard();
-if(hockeyState.goldenGoal || hockeyState.scoreBottom >= hockeyState.winScore){
+if(hockeyState.goldenGoal || hockeyState.scoreBlue >= hockeyState.winScore){
 finishHockeyMatch("Mert 💙");
 return;
 }
 const st = "GOL! Mert sayı aldı 💙";
 document.getElementById("hockeyStatusText").innerText = st;
-resetHockeyPositions("top");
-pushHockeyMatchSync(st);
+resetHockeyPositions("pink");
+pushHockeySnapshot(st);
 return;
 }else{
 puck.y = PUCK_R + 4;
@@ -3150,18 +3249,19 @@ puck.vy = Math.abs(puck.vy);
 }
 }
 
+// Alt kale (y = HH, Mavi kale): disk buraya girerse Pembe (İlayda) gol atar
 if(puck.y + PUCK_R > HH - 4){
 if(inGoalX){
-hockeyState.scoreTop++;
+hockeyState.scorePink++;
 updateHockeyScoreboard();
-if(hockeyState.goldenGoal || hockeyState.scoreTop >= hockeyState.winScore){
+if(hockeyState.goldenGoal || hockeyState.scorePink >= hockeyState.winScore){
 finishHockeyMatch("İlayda 💖");
 return;
 }
 const st = "GOL! İlayda sayı aldı 💖";
 document.getElementById("hockeyStatusText").innerText = st;
-resetHockeyPositions("bottom");
-pushHockeyMatchSync(st);
+resetHockeyPositions("blue");
+pushHockeySnapshot(st);
 return;
 }else{
 puck.y = HH - PUCK_R - 4;
@@ -3169,7 +3269,7 @@ puck.vy = -Math.abs(puck.vy);
 }
 }
 
-[hockeyState.top, hockeyState.bottom].forEach((m) => {
+[hockeyState.pink, hockeyState.blue].forEach((m) => {
 const dx = puck.x - m.x;
 const dy = puck.y - m.y;
 const dist = Math.hypot(dx, dy);
@@ -3199,9 +3299,9 @@ puck.vy = (puck.vy / spd) * maxSpd;
 }
 });
 
-if(getCleanDbUrl() && nowMs - lastPuckPush > 95){
+if(getCleanDbUrl() && nowMs - lastPuckPush > 85){
 lastPuckPush = nowMs;
-pushHockeyMatchSync();
+pushHockeySnapshot();
 }
 }
 
@@ -3212,7 +3312,7 @@ resetHockeyPositions(null);
 const st = `🏆 Kazanan: ${winnerName}!`;
 document.getElementById("hockeyStartBtn").innerText = "🏒 Yeni Maç";
 document.getElementById("hockeyStatusText").innerText = st;
-pushHockeyMatchSync(st);
+pushHockeySnapshot(st);
 spawnConfetti(isMobile ? 18 : 30);
 spawnBurst(window.innerWidth / 2, window.innerHeight * 0.65);
 }
@@ -3232,47 +3332,62 @@ hCtx.beginPath();
 hCtx.arc(HW / 2, HH / 2, 56, 0, Math.PI * 2);
 hCtx.stroke();
 
-hCtx.strokeStyle = "#ff75a8";
+// Kendi kalen her zaman altta görünür
+const myRole = myColorRole;
+const oppRole = myColorRole === "pink" ? "blue" : "pink";
+
+const myColor = myRole === "pink" ? "#ff75a8" : "#4cc9f0";
+const oppColor = oppRole === "pink" ? "#ff75a8" : "#4cc9f0";
+
+// Üst kale çizgisi (rakibin kalesi)
+hCtx.strokeStyle = oppColor;
 hCtx.lineWidth = 4;
 hCtx.beginPath();
 hCtx.moveTo(GOAL_LEFT, 4);
 hCtx.lineTo(GOAL_RIGHT, 4);
 hCtx.stroke();
 
-hCtx.strokeStyle = "#4cc9f0";
+// Alt kale çizgisi (senin kalen)
+hCtx.strokeStyle = myColor;
 hCtx.beginPath();
 hCtx.moveTo(GOAL_LEFT, HH - 4);
 hCtx.lineTo(GOAL_RIGHT, HH - 4);
 hCtx.stroke();
 
+// Disk izi (kendi ekranına göre aynalı)
 hockeyState.puckTrail.forEach((pt, idx) => {
 const alpha = ((idx + 1) / hockeyState.puckTrail.length) * 0.25;
 hCtx.fillStyle = `rgba(255, 209, 102, ${alpha})`;
 hCtx.beginPath();
-hCtx.arc(pt.x, pt.y, PUCK_R * 0.75, 0, Math.PI * 2);
+hCtx.arc(pt.x, worldToLocalY(pt.y), PUCK_R * 0.75, 0, Math.PI * 2);
 hCtx.fill();
 });
 
+// Disk
 hCtx.fillStyle = "#ffd166";
 hCtx.shadowColor = "#ffd166";
 hCtx.shadowBlur = 12;
 hCtx.beginPath();
-hCtx.arc(hockeyState.puck.x, hockeyState.puck.y, PUCK_R, 0, Math.PI * 2);
+hCtx.arc(hockeyState.puck.x, worldToLocalY(hockeyState.puck.y), PUCK_R, 0, Math.PI * 2);
 hCtx.fill();
 hCtx.shadowBlur = 0;
 
-[hockeyState.top, hockeyState.bottom].forEach((m) => {
-hCtx.fillStyle = m.color;
-hCtx.shadowColor = m.color;
+// Rakip tokmak (yukarıda) ve senin tokmağın (altta)
+[
+{ m: hockeyState[oppRole], col: oppColor },
+{ m: hockeyState[myRole], col: myColor }
+].forEach(({ m, col }) => {
+hCtx.fillStyle = col;
+hCtx.shadowColor = col;
 hCtx.shadowBlur = 14;
 hCtx.beginPath();
-hCtx.arc(m.x, m.y, MALLET_R, 0, Math.PI * 2);
+hCtx.arc(m.x, worldToLocalY(m.y), MALLET_R, 0, Math.PI * 2);
 hCtx.fill();
 
 hCtx.shadowBlur = 0;
 hCtx.fillStyle = "#081229";
 hCtx.beginPath();
-hCtx.arc(m.x, m.y, MALLET_R * 0.45, 0, Math.PI * 2);
+hCtx.arc(m.x, worldToLocalY(m.y), MALLET_R * 0.45, 0, Math.PI * 2);
 hCtx.fill();
 });
 
@@ -3286,7 +3401,7 @@ requestAnimationFrame(hockeyLoop);
 }
 hockeyLoop();
 
-// Oyun 5: Süreli Bilgi Yarışı (Geniş Havuz · Her Oyunda Değişen Sorular · En Çok Doğru Yapan Kazanır)
+// Oyun 5: Süreli Bilgi Yarışı
 const triviaQuestionPool = [
 { q: "Türkiye'nin en kalabalık şehri hangisidir?", opts: ["İstanbul", "Ankara", "İzmir", "Bursa"], ans: 0 },
 { q: "Dünyanın en büyük okyanusu hangisidir?", opts: ["Hint Okyanusu", "Atlas Okyanusu", "Büyük (Pasifik) Okyanus", "Arktik Okyanusu"], ans: 2 },
@@ -3302,7 +3417,7 @@ const triviaQuestionPool = [
 { q: "Altının kimyasal sembolü nedir?", opts: ["Ag", "Au", "Fe", "Pb"], ans: 1 },
 { q: "Kızıl Gezegen olarak bilinen gezegen hangisidir?", opts: ["Venüs", "Mars", "Merkür", "Uranüs"], ans: 1 },
 { q: "Dünyanın en yüksek dağı hangisidir?", opts: ["K2", "Everest", "Kilimanjaro", "Mont Blanc"], ans: 1 },
-{ q: "Türkiye'nin başkentidir?", opts: ["İstanbul", "Ankara", "Konya", "Adana"], ans: 1 },
+{ q: "Türkiye'nin başkenti neresidir?", opts: ["İstanbul", "Ankara", "Konya", "Adana"], ans: 1 },
 { q: "Bir üçgenin iç açıları toplamı kaç derecedir?", opts: ["90°", "180°", "270°", "360°"], ans: 1 },
 { q: "Hangi element doğada en hafif gazdır?", opts: ["Helyum", "Hidrojen", "Azot", "Oksijen"], ans: 1 },
 { q: "Karadeniz Bölgesi'nin en kalabalık ili hangisidir?", opts: ["Trabzon", "Samsun", "Ordu", "Rize"], ans: 1 },
@@ -3317,8 +3432,8 @@ const triviaQuestionPool = [
 const triviaState = {
 running: false,
 timeLeft: 120,
-scoreTop: 0,
-scoreBottom: 0,
+scorePink: 0,
+scoreBlue: 0,
 deck: [],
 index: 0,
 locked: false
@@ -3351,22 +3466,22 @@ return copy;
 function startTriviaDuel(){
 triviaState.running = true;
 triviaState.timeLeft = getTriviaDuration();
-triviaState.scoreTop = 0;
-triviaState.scoreBottom = 0;
+triviaState.scorePink = 0;
+triviaState.scoreBlue = 0;
 triviaState.deck = buildShuffledTriviaDeck();
 triviaState.index = 0;
 triviaState.locked = false;
 
-document.getElementById("triviaScoreTop").innerText = "0";
-document.getElementById("triviaScoreBottom").innerText = "0";
+document.getElementById("triviaScorePink").innerText = "0";
+document.getElementById("triviaScoreBlue").innerText = "0";
 document.getElementById("triviaClockText").innerText = `⏱️ ${formatClock(triviaState.timeLeft)}`;
 document.getElementById("triviaStartBtn").innerText = "🚀 Yarış Sürüyor";
 document.getElementById("triviaStatusMsg").innerText = "";
 
 if(getCleanDbUrl()){
-fbPut("trivia", {
-scoreTop: 0,
-scoreBottom: 0,
+dbPut("trivia", {
+scorePink: 0,
+scoreBlue: 0,
 timeLeft: triviaState.timeLeft,
 updatedAt: Date.now()
 }).catch(() => {});
@@ -3378,11 +3493,11 @@ renderTriviaQuestion();
 function resetTriviaDuel(){
 triviaState.running = false;
 triviaState.locked = false;
-triviaState.scoreTop = 0;
-triviaState.scoreBottom = 0;
+triviaState.scorePink = 0;
+triviaState.scoreBlue = 0;
 syncTriviaLabel();
-document.getElementById("triviaScoreTop").innerText = "0";
-document.getElementById("triviaScoreBottom").innerText = "0";
+document.getElementById("triviaScorePink").innerText = "0";
+document.getElementById("triviaScoreBlue").innerText = "0";
 document.getElementById("triviaStartBtn").innerText = "🚀 Yarışı Başlat";
 document.getElementById("triviaMetaText").innerText = "Yeni soru seti her oyunda karıştırılır · Hazır olduğunuzda başlatın";
 document.getElementById("triviaQuestionText").innerText = '"Yarışı Başlat" butonuna basınca sorular ekrana gelecek!';
@@ -3399,7 +3514,7 @@ triviaState.index = 0;
 
 triviaState.locked = false;
 const item = triviaState.deck[triviaState.index];
-const whoLabel = onlineRole === "top" ? "İlayda" : "Mert";
+const whoLabel = myColorRole === "pink" ? "İlayda (Pembe)" : "Mert (Mavi)";
 
 document.getElementById("triviaMetaText").innerText =
 `Soru ${triviaState.index + 1} · Cevaplayan: ${whoLabel}`;
@@ -3427,19 +3542,19 @@ const statusEl = document.getElementById("triviaStatusMsg");
 const isCorrect = choiceIdx === item.ans;
 
 if(isCorrect){
-if(onlineRole === "top"){
-triviaState.scoreTop++;
-document.getElementById("triviaScoreTop").innerText = triviaState.scoreTop;
+if(myColorRole === "pink"){
+triviaState.scorePink++;
+document.getElementById("triviaScorePink").innerText = triviaState.scorePink;
 }else{
-triviaState.scoreBottom++;
-document.getElementById("triviaScoreBottom").innerText = triviaState.scoreBottom;
+triviaState.scoreBlue++;
+document.getElementById("triviaScoreBlue").innerText = triviaState.scoreBlue;
 }
 statusEl.style.color = "#80ed99";
 statusEl.innerText = "✅ Doğru! +1 puan";
 if(getCleanDbUrl()){
-fbPatch("trivia", {
-scoreTop: triviaState.scoreTop,
-scoreBottom: triviaState.scoreBottom,
+dbPatch("trivia", {
+scorePink: triviaState.scorePink,
+scoreBlue: triviaState.scoreBlue,
 updatedAt: Date.now()
 }).catch(() => {});
 }
@@ -3463,15 +3578,15 @@ triviaState.locked = false;
 document.getElementById("triviaStartBtn").innerText = "🚀 Yeni Yarış";
 document.getElementById("triviaOptionsGrid").innerHTML = "";
 
-const t = triviaState.scoreTop;
-const b = triviaState.scoreBottom;
+const p = triviaState.scorePink;
+const b = triviaState.scoreBlue;
 let resultText = "";
-if(t > b){
-resultText = `🏆 Süre bitti! Kazanan: İlayda 💖 (${t} - ${b})`;
-}else if(b > t){
-resultText = `🏆 Süre bitti! Kazanan: Mert 💙 (${b} - ${t})`;
+if(p > b){
+resultText = `🏆 Süre bitti! Kazanan: İlayda 💖 (${p} - ${b})`;
+}else if(b > p){
+resultText = `🏆 Süre bitti! Kazanan: Mert 💙 (${b} - ${p})`;
 }else{
-resultText = `🤝 Süre bitti! Berabere (${t} - ${b}) — İkiniz de harikaydınız!`;
+resultText = `🤝 Süre bitti! Berabere (${p} - ${b}) — İkiniz de harikaydınız!`;
 }
 
 document.getElementById("triviaQuestionText").innerText = resultText;
