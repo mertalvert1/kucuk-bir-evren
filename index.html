@@ -142,6 +142,12 @@ width:100%;
 box-shadow:0 0 35px rgba(255,95,157,.14);
 border:1px solid rgba(255,255,255,0.14);
 animation:floatCard 5s ease-in-out infinite;
+transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover{
+transform:translateY(-4px) scale(1.01);
+box-shadow:0 0 45px rgba(255,95,157,.25);
 }
 
 @keyframes floatCard{
@@ -253,6 +259,12 @@ border:1px solid rgba(255, 209, 102, 0.35);
 color:#ffd166;
 font-size:14px;
 font-weight:600;
+transition:0.3s;
+}
+
+.milestone-badge:hover{
+transform:scale(1.03);
+background:rgba(255, 209, 102, 0.22);
 }
 
 .tick-beat{animation:secTick 0.35s ease;}
@@ -317,6 +329,12 @@ border-radius:20px;
 line-height:2;
 border:1px solid rgba(255,255,255,0.12);
 box-shadow:0 10px 30px rgba(0,0,0,0.22);
+transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.letter:hover{
+transform:translateY(-3px);
+box-shadow:0 14px 35px rgba(255,95,157,0.18);
 }
 
 .timeline{
@@ -345,6 +363,13 @@ border:1px solid rgba(255,255,255,0.12);
 border-radius:16px;
 padding:16px 20px;
 margin-bottom:18px;
+transition:transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.timeline-item:hover{
+transform:translateX(6px);
+background:rgba(255,95,157,0.12);
+border-color:rgba(255,155,200,0.35);
 }
 
 .timeline-item::before{
@@ -374,6 +399,13 @@ background:rgba(255,255,255,0.06);
 border:1px solid rgba(255,155,200,0.28);
 border-radius:20px;
 padding:22px 16px;
+transition:transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bday-card:hover{
+transform:translateY(-5px) scale(1.02);
+background:rgba(255,95,157,0.15);
+box-shadow:0 8px 25px rgba(255,95,157,0.25);
 }
 
 .bday-name{font-size:18px;font-weight:700;color:#ff9bc8;margin-bottom:4px;}
@@ -390,6 +422,12 @@ background:rgba(5, 8, 22, 0.55);
 border:1px solid rgba(255,255,255,0.1);
 border-radius:12px;
 padding:10px 4px;
+transition:0.25s;
+}
+
+.bday-unit:hover{
+background:rgba(255,95,157,0.22);
+transform:scale(1.05);
 }
 
 .bday-unit span{display:block;font-size:1.25rem;font-weight:800;color:#ffffff;}
@@ -424,6 +462,10 @@ margin-top:10px;
 cursor:pointer;
 perspective:1000px;
 transition:margin-top 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s ease;
+}
+
+.envelope-wrapper:hover{
+transform:scale(1.02);
 }
 
 .envelope-wrapper.open{margin-top:195px;}
@@ -480,7 +522,7 @@ z-index:5;
 box-shadow:0 20px 45px rgba(0,0,0,0.5);
 transition:transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
            height 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
-           z-index 0s linear 0.35s;
+           z-index:0s linear 0.35s;
 }
 
 .env-front{
@@ -581,17 +623,32 @@ margin:6px 0;
 border-radius:14px;
 background:rgba(255,255,255,0.04);
 cursor:pointer;
-transition:transform 0.25s ease, background 0.25s ease;
+transition:transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+border:1px solid transparent;
 }
 
-.dream-item:hover{transform:translateX(6px);background:rgba(255,95,157,0.16);}
-.dream-item.checked{background:rgba(128, 237, 153, 0.14);border:1px solid rgba(128, 237, 153, 0.35);}
+.dream-item:hover{
+transform:translateX(8px) scale(1.01);
+background:rgba(255,95,157,0.18);
+border-color:rgba(255,155,200,0.35);
+}
 
+.dream-item.checked{
+background:rgba(128, 237, 153, 0.14);
+border:1px solid rgba(128, 237, 153, 0.35);
+}
+
+/* GENEL RESİMLER VE KUTULAR İÇİN HOVER BÜYÜME EFEKTLERİ */
 img{
-transition:0.4s ease;
+transition:transform 0.4s ease, box-shadow 0.4s ease;
 box-shadow:0 0 20px rgba(255,255,255,.15);
 max-width:100%;
 height:auto;
+}
+
+img:hover{
+transform:scale(1.025);
+box-shadow:0 0 32px rgba(255,95,157,0.35);
 }
 
 .galeri{
@@ -621,7 +678,12 @@ max-height:500px;
 object-fit:contain;
 border-radius:20px;
 cursor:zoom-in;
-transition:opacity 0.3s ease, transform 0.35s ease;
+transition:opacity 0.3s ease, transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.galeri img:hover{
+transform:scale(1.03);
+box-shadow:0 0 35px rgba(255,95,157,0.4);
 }
 
 .galeri img.fading{opacity:0.15;transform:scale(0.96);}
@@ -648,6 +710,13 @@ display:flex;
 align-items:center;
 justify-content:center;
 box-shadow:none;
+transition:0.25s;
+}
+
+.galeri button:hover{
+transform:translateY(-50%) scale(1.12);
+background:rgba(255,95,157,0.25);
+color:white;
 }
 
 .galeri button:first-child{left:0;}
@@ -667,6 +736,13 @@ font-size:15px;
 background:rgba(255,255,255,0.1);
 border:1px solid rgba(255,255,255,0.16);
 box-shadow:none;
+transition:0.25s;
+}
+
+.sub-btn:hover{
+transform:translateY(-2px) scale(1.03);
+background:rgba(255,95,157,0.25);
+border-color:var(--accent);
 }
 
 .sub-btn.active-slide{background:var(--accent);border-color:var(--accent);}
@@ -718,6 +794,14 @@ padding:22px;
 display:flex;
 flex-direction:column;
 justify-content:space-between;
+transition:transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-card:hover{
+transform:translateY(-5px) scale(1.015);
+background:rgba(255,95,157,0.12);
+box-shadow:0 12px 30px rgba(255,95,157,0.25);
+border-color:rgba(255,155,200,0.35);
 }
 
 .game-card h3{color:#ff9bc8;margin-bottom:10px;font-size:1.3rem;}
@@ -740,6 +824,11 @@ font-size:32px;
 cursor:pointer;
 transform:translate(-50%,-50%);
 animation:popIn 0.2s ease-out;
+transition:transform 0.2s ease;
+}
+
+.target-heart:hover{
+transform:translate(-50%,-50%) scale(1.25);
 }
 
 @keyframes popIn{
@@ -757,6 +846,12 @@ font-size:15px;
 background:rgba(255,95,157,0.22);
 border:1px solid rgba(255,155,200,0.4);
 box-shadow:none;
+transition:0.25s;
+}
+
+.player-btn:hover{
+transform:scale(1.04);
+background:rgba(255,95,157,0.38);
 }
 
 .quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;}
@@ -768,6 +863,13 @@ font-size:14.5px;
 background:rgba(255,255,255,0.1);
 border:1px solid rgba(255,255,255,0.15);
 box-shadow:none;
+transition:0.25s;
+}
+
+.quiz-opt:hover{
+transform:scale(1.02);
+background:rgba(255,95,157,0.25);
+border-color:var(--accent);
 }
 
 /* YENİ BİLGİ YARIŞI GÖRÜNÜMÜ */
@@ -779,6 +881,11 @@ border:1px solid rgba(255, 209, 102, 0.42);
 box-shadow:0 14px 36px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(255, 255, 255, 0.04);
 border-radius:22px;
 padding:20px 16px;
+transition:transform 0.3s ease;
+}
+
+.trivia-stage:hover{
+transform:scale(1.01);
 }
 
 .trivia-cat-pill{
@@ -810,9 +917,11 @@ border-radius:16px !important;
 background:linear-gradient(145deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04)) !important;
 border:1px solid rgba(255,255,255,0.18) !important;
 box-shadow:0 6px 16px rgba(0,0,0,0.22) !important;
+transition:0.25s !important;
 }
 
 .trivia-opt-btn:hover{
+transform:scale(1.02) !important;
 border-color:#00bbf9 !important;
 background:linear-gradient(145deg, rgba(0,187,249,0.26), rgba(247,37,133,0.18)) !important;
 }
@@ -827,6 +936,183 @@ color:#fff3b0;
 font-size:16.5px;
 font-weight:800;
 box-shadow:0 0 28px rgba(255, 209, 102, 0.28);
+animation:winnerPulse 1.8s infinite alternate;
+}
+
+@keyframes winnerPulse{
+0%{transform:scale(1);box-shadow:0 0 20px rgba(255, 209, 102, 0.25);}
+100%{transform:scale(1.015);box-shadow:0 0 35px rgba(255, 209, 102, 0.45);}
+}
+
+/* MEGA OYUNLAR STİLLERİ (ADAM ASMACA, HAFIZA KAPIŞMASI, SOS) */
+.hm-word-slots{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:8px;
+margin:16px 0;
+min-height:46px;
+}
+
+.hm-slot{
+min-width:34px;
+height:44px;
+padding:0 6px;
+border-bottom:3px solid #00bbf9;
+background:rgba(255,255,255,0.07);
+border-radius:10px 10px 4px 4px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:21px;
+font-weight:800;
+color:#fff;
+transition:0.2s;
+}
+
+.hm-slot:hover{
+transform:translateY(-2px);
+background:rgba(255,95,157,0.15);
+}
+
+.hm-slot.space{
+min-width:16px;
+border-bottom:none;
+background:transparent;
+}
+
+.hm-slot.revealed{
+border-color:#80ed99;
+color:#ffd166;
+}
+
+.hm-keyboard{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(36px, 1fr));
+gap:6px;
+margin-top:14px;
+}
+
+.hm-key{
+margin-top:0 !important;
+padding:10px 0 !important;
+font-size:14px !important;
+font-weight:700 !important;
+border-radius:10px !important;
+background:rgba(255,255,255,0.12) !important;
+border:1px solid rgba(255,255,255,0.18) !important;
+box-shadow:none !important;
+transition:0.2s !important;
+}
+
+.hm-key:hover:not(:disabled){
+transform:scale(1.08) !important;
+background:rgba(255,95,157,0.3) !important;
+border-color:var(--accent) !important;
+}
+
+.hm-key.ok{
+background:rgba(128, 237, 153, 0.3) !important;
+border-color:#80ed99 !important;
+color:#80ed99 !important;
+}
+
+.hm-key.bad{
+background:rgba(255, 95, 157, 0.22) !important;
+border-color:rgba(255, 95, 157, 0.45) !important;
+opacity:0.45 !important;
+}
+
+.mem-grid{
+display:grid;
+gap:8px;
+margin:14px auto;
+max-width:460px;
+}
+
+.mem-card{
+margin-top:0 !important;
+padding:0 !important;
+aspect-ratio:1 / 1;
+border-radius:14px !important;
+background:linear-gradient(145deg, rgba(255,255,255,0.13), rgba(255,255,255,0.05)) !important;
+border:1px solid rgba(255,255,255,0.2) !important;
+font-size:24px !important;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 4px 12px rgba(0,0,0,0.25) !important;
+transition:transform 0.25s ease, background 0.25s ease, border-color 0.25s ease !important;
+}
+
+.mem-card:hover:not(.matched):not(.open){
+transform:scale(1.06) !important;
+border-color:var(--accent) !important;
+background:linear-gradient(145deg, rgba(255,95,157,0.25), rgba(255,95,157,0.1)) !important;
+}
+
+.mem-card.open{
+background:linear-gradient(145deg, rgba(0, 187, 249, 0.3), rgba(247, 37, 133, 0.22)) !important;
+border-color:#ffd166 !important;
+transform:scale(1.03);
+}
+
+.mem-card.matched{
+background:rgba(128, 237, 153, 0.24) !important;
+border-color:#80ed99 !important;
+cursor:default;
+}
+
+.sos-board-wrap{
+position:relative;
+width:100%;
+max-width:420px;
+margin:14px auto;
+}
+
+.sos-grid{
+display:grid;
+gap:6px;
+width:100%;
+}
+
+.sos-cell{
+margin-top:0 !important;
+padding:0 !important;
+aspect-ratio:1 / 1;
+border-radius:12px !important;
+background:rgba(255,255,255,0.09) !important;
+border:1px solid rgba(255,255,255,0.2) !important;
+font-size:22px !important;
+font-weight:900 !important;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:none !important;
+transition:0.2s !important;
+}
+
+.sos-cell:hover:not(.s-blue):not(.s-pink){
+transform:scale(1.06) !important;
+background:rgba(255,95,157,0.2) !important;
+border-color:var(--accent) !important;
+}
+
+.sos-cell.s-blue{
+color:#72efdd !important;
+border-color:rgba(0, 187, 249, 0.55) !important;
+background:rgba(0, 187, 249, 0.16) !important;
+}
+
+.sos-cell.s-pink{
+color:#ff9bc8 !important;
+border-color:rgba(255, 95, 157, 0.55) !important;
+background:rgba(255, 95, 157, 0.16) !important;
+}
+
+.sos-cell.sos-hit{
+box-shadow:0 0 14px rgba(255, 209, 102, 0.7) !important;
+border-color:#ffd166 !important;
 }
 
 /* HAVAİ FİŞEK KATMANI */
@@ -936,6 +1222,13 @@ font-size:13.5px !important;
 background:rgba(255,255,255,0.1);
 border:1px solid rgba(255,255,255,0.18);
 box-shadow:none;
+transition:0.25s;
+}
+
+.mode-pill-btn:hover{
+transform:scale(1.03);
+background:rgba(255,95,157,0.25);
+border-color:var(--accent);
 }
 
 .mode-pill-btn.active-mode{
@@ -1023,6 +1316,13 @@ font-size:18px;
 display:flex;
 align-items:center;
 justify-content:center;
+transition:0.25s;
+}
+
+.icon-btn:hover{
+transform:scale(1.1);
+background:var(--accent);
+box-shadow:0 0 15px rgba(255,95,157,0.5);
 }
 
 #scrollTopBtn{
@@ -1042,7 +1342,11 @@ align-items:center;
 justify-content:center;
 opacity:0;
 pointer-events:none;
-transition:opacity 0.3s ease;
+transition:opacity 0.3s ease, transform 0.3s ease;
+}
+
+#scrollTopBtn:hover{
+transform:scale(1.12);
 }
 
 #scrollTopBtn.show{opacity:1;pointer-events:auto;}
@@ -1164,7 +1468,7 @@ ve kurulan hayallerin küçük bir hatırası...
 <span class="visit-pill" id="visitCounterPill" style="display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);font-size:12.5px;color:#ffd7e6;">✨ 1. giriş</span>
 </div>
 
-<img src="ilkfoto.jpg" alt="İlk Fotoğrafımız" style="width:100%;max-width:650px;border-radius:25px;margin:25px 0;box-shadow:0 0 40px rgba(255,255,255,.2);">
+<img src="ilkfoto.jpg" alt="İlk Fotoğrafımız" style="width:100%;max-width:650px;border-radius:25px;margin:25px 0;">
 
 <h3 style="color:#ff9bc8;font-size:24px;margin-bottom:15px;">❤️ İlk Fotoğrafımız</h3>
 
@@ -1597,9 +1901,33 @@ Seni her şeyden ve herkesten çok seviyorum. ❤️
 <div class="game-card">
 <div>
 <h3>🧠 Bilgi Yarışı</h3>
-<p style="font-size:14px;opacity:0.88;">100+ soruluk sürekli değişen havuz! Tek başına süreli yarış veya 2 telefondan ortak süreli canlı oda.</p>
+<p style="font-size:14px;opacity:0.88;">300+ soruluk dev havuz! Tek başına süreli yarış veya 2 telefondan ortak süreli canlı oda.</p>
 </div>
 <button onclick="openTriviaWindow()">Oyuna Başla 🧠</button>
+</div>
+
+<div class="game-card">
+<div>
+<h3>🪢 Adam Asmaca</h3>
+<p style="font-size:14px;opacity:0.88;">250+ ipuçlu kelime, 5 kategori, 3 zorluk ve 2 telefondan canlı oda!</p>
+</div>
+<button onclick="openHangmanWindow()">Oyuna Başla 🪢</button>
+</div>
+
+<div class="game-card">
+<div>
+<h3>🧩 Hafıza Kapışması</h3>
+<p style="font-size:14px;opacity:0.88;">4x4, 4x5 ve 6x6 (36 kart) mega tahta! Combo çarpanı ve canlı oda.</p>
+</div>
+<button onclick="openMemoryWindow()">Oyuna Başla 🧩</button>
+</div>
+
+<div class="game-card">
+<div>
+<h3>⭕ SOS Mega</h3>
+<p style="font-size:14px;opacity:0.88;">3x3, 5x5 ve 7x7 dev strateji tahtası! Çizgi efektleri, havai fişek ve canlı oda.</p>
+</div>
+<button onclick="openSosWindow()">Oyuna Başla ⭕</button>
 </div>
 
 <div class="game-card">
@@ -1775,6 +2103,136 @@ Sen bu evrenin bu dünyanın ve en önemlisi benim en güzel sevgilimsin ❤️
 </div>
 
 <button type="button" id="triviaStartBtn" onclick="startTriviaRace()" style="background:#f72585;">🚀 Yarışı Başlat</button>
+</div>
+
+<!-- ADAM ASMACA PENCERESİ -->
+<div id="hangmanWindowBody" class="hidden">
+<div class="mode-pills">
+<button type="button" id="hmModeSoloBtn" class="mode-pill-btn active-mode" onclick="setHangmanMode('solo')">👤 Tek Kişilik</button>
+<button type="button" id="hmModeLiveBtn" class="mode-pill-btn" onclick="setHangmanMode('live')">📱 2 Telefondan Canlı Oda</button>
+</div>
+
+<div class="mode-pills">
+<button type="button" id="hmCatAll" class="mode-pill-btn active-mode" onclick="setHangmanCategory('all')">🌟 Karışık Mega</button>
+<button type="button" id="hmCatCity" class="mode-pill-btn" onclick="setHangmanCategory('city')">🏙️ Şehirler & Ülkeler</button>
+<button type="button" id="hmCatNature" class="mode-pill-btn" onclick="setHangmanCategory('nature')">🐾 Doğa & Hayvanlar</button>
+<button type="button" id="hmCatSci" class="mode-pill-btn" onclick="setHangmanCategory('sci')">🚀 Bilim & Uzay</button>
+<button type="button" id="hmCatLife" class="mode-pill-btn" onclick="setHangmanCategory('life')">☕ Günlük & Duygu</button>
+</div>
+
+<div id="hangmanLivePanel" class="hidden">
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0;">
+<input type="text" id="hmRoomCodeInput" placeholder="Oda Kodu (örn: 2703)" style="max-width:170px;margin-top:0;padding:10px 12px;font-size:14.5px;">
+<button type="button" class="mode-pill-btn active-mode" id="hmSideBlueBtn" onclick="selectHangmanLiveSide('blue')">💙 Mavi (Mert)</button>
+<button type="button" class="mode-pill-btn" id="hmSidePinkBtn" onclick="selectHangmanLiveSide('pink')">💖 Pembe (İlayda)</button>
+<button type="button" class="mode-pill-btn" onclick="joinHangmanLiveRoom()" style="background:#00bbf9;color:#050816;">🔗 Odaya Bağlan</button>
+<button type="button" class="mode-pill-btn" onclick="nextHangmanWordLive()" style="background:#ffd166;color:#050816;">🪢 Yeni Kelime</button>
+</div>
+<p id="hmLiveStatusText" style="font-size:12.5px;color:#72efdd;margin-bottom:6px;">Oda kodu seçilmedi</p>
+</div>
+
+<div class="scoreboard">
+<span style="color:#ff9bc8;">❤️ Kalan Hak: <b id="hmLivesEl">6</b></span>
+<span style="color:#ffd166;" id="hmCategoryTitleEl">Kategori: Karışık</span>
+<span style="color:#80ed99;">⭐ Skor: <b id="hmScoreEl">0</b></span>
+</div>
+
+<div class="trivia-stage" style="text-align:center;">
+<p id="hmHintEl" style="font-size:14.5px;color:#ffd7e6;font-weight:600;margin-bottom:8px;">💡 İpucu: ...</p>
+<div id="hmWordSlots" class="hm-word-slots"></div>
+<div id="hmKeyboard" class="hm-keyboard"></div>
+<div id="hmWinnerBanner" class="winner-banner hidden"></div>
+</div>
+
+<button type="button" class="sub-btn" onclick="resetHangmanGame()">🔄 Yeni Kelime / Yeniden Başlat</button>
+</div>
+
+<!-- HAFIZA KAPIŞMASI PENCERESİ -->
+<div id="memoryWindowBody" class="hidden">
+<div class="mode-pills">
+<button type="button" id="memModeSoloBtn" class="mode-pill-btn active-mode" onclick="setMemoryMode('solo')">🧠 Tek Kişilik (Combo)</button>
+<button type="button" id="memModeLiveBtn" class="mode-pill-btn" onclick="setMemoryMode('live')">📱 2 Telefondan Canlı Oda</button>
+</div>
+
+<div class="mode-pills">
+<button type="button" id="memSize16" class="mode-pill-btn" onclick="setMemorySize(16)">4x4 (16 Kart)</button>
+<button type="button" id="memSize20" class="mode-pill-btn active-mode" onclick="setMemorySize(20)">4x5 (20 Kart)</button>
+<button type="button" id="memSize36" class="mode-pill-btn" onclick="setMemorySize(36)">6x6 (36 Kart Mega)</button>
+</div>
+
+<div class="mode-pills">
+<button type="button" id="memThemeLove" class="mode-pill-btn active-mode" onclick="setMemoryTheme('love')">❤️ Aşk & Gece</button>
+<button type="button" id="memThemeNature" class="mode-pill-btn" onclick="setMemoryTheme('nature')">🌸 Doğa & Hayvanlar</button>
+<button type="button" id="memThemeSpace" class="mode-pill-btn" onclick="setMemoryTheme('space')">🚀 Uzay & Macera</button>
+<button type="button" id="memThemeMix" class="mode-pill-btn" onclick="setMemoryTheme('mix')">✨ Karışık Mega</button>
+</div>
+
+<div id="memoryLivePanel" class="hidden">
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0;">
+<input type="text" id="memRoomCodeInput" placeholder="Oda Kodu (örn: 2703)" style="max-width:170px;margin-top:0;padding:10px 12px;font-size:14.5px;">
+<button type="button" class="mode-pill-btn active-mode" id="memSideBlueBtn" onclick="selectMemoryLiveSide('blue')">💙 Mavi (Mert)</button>
+<button type="button" class="mode-pill-btn" id="memSidePinkBtn" onclick="selectMemoryLiveSide('pink')">💖 Pembe (İlayda)</button>
+<button type="button" class="mode-pill-btn" onclick="joinMemoryLiveRoom()" style="background:#00bbf9;color:#050816;">🔗 Odaya Bağlan</button>
+</div>
+<p id="memLiveStatusText" style="font-size:12.5px;color:#72efdd;margin-bottom:6px;">Oda kodu seçilmedi</p>
+</div>
+
+<div class="scoreboard">
+<span style="color:#a0c4ff;" id="memScore1Lbl">💙 Mert/P1: <b id="memScore1El">0</b></span>
+<span style="color:#ffd166;" id="memTurnLbl">Sıra: Sen</span>
+<span style="color:#ff9bc8;" id="memScore2Lbl">💖 İlayda/P2: <b id="memScore2El">0</b></span>
+</div>
+
+<div class="trivia-stage">
+<div id="memGrid" class="mem-grid"></div>
+<div id="memWinnerBanner" class="winner-banner hidden"></div>
+</div>
+
+<button type="button" class="sub-btn" onclick="startMemoryGame()">🔄 Oyunu Yeniden Başlat</button>
+</div>
+
+<!-- SOS PENCERESİ -->
+<div id="sosWindowBody" class="hidden">
+<div class="mode-pills">
+<button type="button" id="sosModeBotBtn" class="mode-pill-btn active-mode" onclick="setSosMode('bot')">🤖 Bota Karşı Oyna</button>
+<button type="button" id="sosMode2pBtn" class="mode-pill-btn" onclick="setSosMode('2p')">👥 Aynı Ekranda 2 Kişilik</button>
+<button type="button" id="sosModeLiveBtn" class="mode-pill-btn" onclick="setSosMode('live')">📱 2 Telefondan Canlı Oda</button>
+</div>
+
+<div class="mode-pills">
+<button type="button" id="sosSize3" class="mode-pill-btn" onclick="setSosSize(3)">3x3 Hızlı</button>
+<button type="button" id="sosSize5" class="mode-pill-btn active-mode" onclick="setSosSize(5)">5x5 Klasik</button>
+<button type="button" id="sosSize7" class="mode-pill-btn" onclick="setSosSize(7)">7x7 Mega Strateji</button>
+</div>
+
+<div id="sosLivePanel" class="hidden">
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0;">
+<input type="text" id="sosRoomCodeInput" placeholder="Oda Kodu (örn: 2703)" style="max-width:170px;margin-top:0;padding:10px 12px;font-size:14.5px;">
+<button type="button" class="mode-pill-btn active-mode" id="sosSideBlueBtn" onclick="selectSosLiveSide('blue')">💙 Mavi (Mert)</button>
+<button type="button" class="mode-pill-btn" id="sosSidePinkBtn" onclick="selectSosLiveSide('pink')">💖 Pembe (İlayda)</button>
+<button type="button" class="mode-pill-btn" onclick="joinSosLiveRoom()" style="background:#00bbf9;color:#050816;">🔗 Odaya Bağlan</button>
+</div>
+<p id="sosLiveStatusText" style="font-size:12.5px;color:#72efdd;margin-bottom:6px;">Oda kodu seçilmedi</p>
+</div>
+
+<div class="scoreboard">
+<span style="color:#72efdd;" id="sosBlueLbl">💙 Mavi: <b id="sosBlueScoreEl">0</b></span>
+<span style="color:#ffd166;" id="sosTurnLbl">Sıra: Mavi (S veya O seç)</span>
+<span style="color:#ff9bc8;" id="sosPinkLbl">💖 Pembe: <b id="sosPinkScoreEl">0</b></span>
+</div>
+
+<div class="trivia-stage">
+<div class="mode-pills" style="margin-top:0;margin-bottom:8px;">
+<button type="button" id="sosCharS" class="mode-pill-btn active-mode" onclick="setSosChar('S')">Harf: S</button>
+<button type="button" id="sosCharO" class="mode-pill-btn" onclick="setSosChar('O')">Harf: O</button>
+</div>
+<div class="sos-board-wrap">
+<div id="sosGrid" class="sos-grid"></div>
+</div>
+<div id="sosWinnerBanner" class="winner-banner hidden"></div>
+</div>
+
+<button type="button" class="sub-btn" onclick="startSosGame()">🔄 Oyunu Yeniden Başlat</button>
 </div>
 
 </div>
@@ -2096,7 +2554,7 @@ localStorage.setItem("catchHeartBest", String(catchBest));
 document.getElementById("catchBest").innerText = catchBest;
 recordMsg = "<br><span style='color:#ffd166;font-size:15px;'>🏆 Yeni Rekor!</span>";
 }
-arena.innerHTML = `<div style="padding-top:72px;font-size:17px;color:#ff9bc8;font-weight:bold;">Süre Bitti! Toplam ${catchScore} ❤️ yakaladın!${recordMsg}</div>`;
+arena.innerHTML = `<div style='padding-top:72px;font-size:17px;color:#ff9bc8;font-weight:bold;'>Süre Bitti! Toplam ${catchScore} ❤️ yakaladın!${recordMsg}</div>`;
 btn.disabled = false;
 btn.innerText = "Tekrar Oyna 🔄";
 if(catchScore >= 10) spawnConfetti(isMobile ? 14 : 25);
@@ -2260,6 +2718,9 @@ activeWindowType = "hockey";
 document.getElementById("gameWindowTitle").innerText = "🏒 Buz Hokeyi";
 document.getElementById("hockeyWindowBody").classList.remove("hidden");
 document.getElementById("triviaWindowBody").classList.add("hidden");
+document.getElementById("hangmanWindowBody").classList.add("hidden");
+document.getElementById("memoryWindowBody").classList.add("hidden");
+document.getElementById("sosWindowBody").classList.add("hidden");
 document.getElementById("gameWindowBackdrop").classList.remove("hidden");
 resetHockeyGame();
 }
@@ -2269,10 +2730,49 @@ activeWindowType = "trivia";
 document.getElementById("gameWindowTitle").innerText = "🧠 Bilgi Yarışı";
 document.getElementById("triviaWindowBody").classList.remove("hidden");
 document.getElementById("hockeyWindowBody").classList.add("hidden");
+document.getElementById("hangmanWindowBody").classList.add("hidden");
+document.getElementById("memoryWindowBody").classList.add("hidden");
+document.getElementById("sosWindowBody").classList.add("hidden");
 document.getElementById("gameWindowBackdrop").classList.remove("hidden");
 document.getElementById("triviaPoolSizeEl").innerText = ALL_TRIVIA_QUESTIONS.length;
 hideTriviaWinnerBanner();
 syncTriviaClock();
+}
+
+function openHangmanWindow(){
+activeWindowType = "hangman";
+document.getElementById("gameWindowTitle").innerText = "🪢 Adam Asmaca";
+document.getElementById("hangmanWindowBody").classList.remove("hidden");
+document.getElementById("hockeyWindowBody").classList.add("hidden");
+document.getElementById("triviaWindowBody").classList.add("hidden");
+document.getElementById("memoryWindowBody").classList.add("hidden");
+document.getElementById("sosWindowBody").classList.add("hidden");
+document.getElementById("gameWindowBackdrop").classList.remove("hidden");
+resetHangmanGame();
+}
+
+function openMemoryWindow(){
+activeWindowType = "memory";
+document.getElementById("gameWindowTitle").innerText = "🧩 Hafıza Kapışması";
+document.getElementById("memoryWindowBody").classList.remove("hidden");
+document.getElementById("hockeyWindowBody").classList.add("hidden");
+document.getElementById("triviaWindowBody").classList.add("hidden");
+document.getElementById("hangmanWindowBody").classList.add("hidden");
+document.getElementById("sosWindowBody").classList.add("hidden");
+document.getElementById("gameWindowBackdrop").classList.remove("hidden");
+startMemoryGame();
+}
+
+function openSosWindow(){
+activeWindowType = "sos";
+document.getElementById("gameWindowTitle").innerText = "⭕ SOS Mega Strateji";
+document.getElementById("sosWindowBody").classList.remove("hidden");
+document.getElementById("hockeyWindowBody").classList.add("hidden");
+document.getElementById("triviaWindowBody").classList.add("hidden");
+document.getElementById("hangmanWindowBody").classList.add("hidden");
+document.getElementById("memoryWindowBody").classList.add("hidden");
+document.getElementById("gameWindowBackdrop").classList.remove("hidden");
+startSosGame();
 }
 
 function closeGameWindow(){
@@ -2281,6 +2781,9 @@ triviaRunning = false;
 clearInterval(triviaTimer);
 stopLiveTriviaPoll();
 stopHockeyLiveSync();
+stopHangmanLiveSync();
+stopMemoryLiveSync();
+stopSosLiveSync();
 document.getElementById("gameWindowBackdrop").classList.add("hidden");
 }
 
@@ -2726,7 +3229,7 @@ requestAnimationFrame(stepHockeyLoop);
 }
 stepHockeyLoop();
 
-// GENİŞ & SÜREKLİ DEĞİŞEN BİLGİ YARIŞI (100+ SORU)
+// GENİŞ & SÜREKLİ DEĞİŞEN BİLGİ YARIŞI (300+ SORU)
 const RAW_TRIVIA_BANK = [
 ["Coğrafya","Türkiye'nin başkenti neresidir?",["İstanbul","Ankara","İzmir","Bursa"],1],
 ["Coğrafya","Türkiye'nin en kalabalık şehri hangisidir?",["Ankara","İzmir","İstanbul","Antalya"],2],
@@ -2830,7 +3333,86 @@ const RAW_TRIVIA_BANK = [
 ["Teknoloji","GIF formatı ne için yaygın kullanılır?",["Kısa döngülü animasyon/görsel","3D modelleme","Ses sıkıştırma","Veritabanı"],0],
 ["Doğa & Hayvanlar","Arılar balı hangi maddeden üretir?",["Çiçek nektarı","Ağaç kabuğu","Toprak","Çiy"],0],
 ["Gündem & Dünya","Avrupa Birliği'nin ortak para birimi nedir?",["Sterlin","Frank","Euro","Krona"],2],
-["Coğrafya","Dünyanın en kalabalık ülkesi hangisidir?",["Hindistan","Çin","ABD","Endonezya"],0]
+["Coğrafya","Dünyanın en kalabalık ülkesi hangisidir?",["Hindistan","Çin","ABD","Endonezya"],0],
+["Coğrafya","Fransa'nın başkenti neresidir?",["Londra","Paris","Berlin","Roma"],1],
+["Coğrafya","Japonya'nın başkenti neresidir?",["Tokyo","Seul","Pekin","Kyoto"],0],
+["Coğrafya","İtalya'nın başkenti neresidir?",["Atina","Madrid","Roma","Lizbon"],2],
+["Coğrafya","Brezilya'nın başkenti neresidir?",["Rio de Janeiro","Brasilia","Sao Paulo","Salvador"],1],
+["Coğrafya","Avustralya'nın başkenti neresidir?",["Sidney","Melbourne","Canberra","Brisbane"],2],
+["Coğrafya","Kanada'nın başkenti neresidir?",["Toronto","Vancouver","Ottawa","Montreal"],2],
+["Coğrafya","Almanya'nın başkenti neresidir?",["Münih","Frankfurt","Berlin","Hamburg"],2],
+["Coğrafya","İspanya'nın başkenti neresidir?",["Barselona","Madrid","Sevilla","Valensiya"],1],
+["Coğrafya","Dünyanın en küçük yüz ölçümüne sahip ülkesi hangisidir?",["Monako","San Marino","Vatikan","Liechtenstein"],2],
+["Coğrafya","Everest Dağı hangi iki ülkenin sınırındadır?",["Çin ve Nepal","Hindistan ve Çin","Pakistan ve Çin","Butan ve Nepal"],0],
+["Coğrafya","Peri Bacaları hangi ilimizdedir?",["Nevşehir","Van","Mardin","Bursa"],0],
+["Coğrafya","Pamukkale Travertenleri hangi ilimizdedir?",["Denizli","Aydın","Muğla","İzmir"],0],
+["Coğrafya","Türkiye'nin en uzun nehri hangisidir?",["Kızılırmak","Fırat","Sakarya","Yeşilırmak"],0],
+["Coğrafya","Van Gölü hangi iki ilimiz arasındaki sınırdadır?",["Van ve Ağrı","Van ve Bitlis","Van ve Hakkari","Van ve Muş"],1],
+["Coğrafya","Galata Kulesi hangi semttedir?",["Beşiktaş","Kadıköy","Beyoğlu","Fatih"],2],
+["Coğrafya","Topkapı Sarayı hangi ilimizdedir?",["Ankara","İstanbul","Edirne","Bursa"],1],
+["Coğrafya","Sümela Manastırı hangi ilimizdedir?",["Rize","Artvin","Trabzon","Ordu"],2],
+["Coğrafya","Dünyanın en uzun nehri hangisidir?",["Amazon","Nil","Yangtze","Mississippi"],1],
+["Coğrafya","Antarktika kıtasının ortalama buz kalınlığı yaklaşık ne kadardır?",["200 metre","1 kilometre","2 kilometre","5 kilometre"],2],
+["Bilim","Suyun kaynama noktası yüksek rakımlı dağlarda neden düşer?",["Basınç azaldığı için","Sıcaklık arttığı için","Rüzgar çok olduğu için","Güneş yakın olduğu için"],0],
+["Bilim","Işığın boşluktaki hızı yaklaşık ne kadardır?",["300.000 km/s","150.000 km/s","3.000 km/s","30.000 km/s"],0],
+["Bilim","Güneş'e en uzak gezegen hangisidir?",["Neptün","Uranüs","Satürn","Jüpiter"],0],
+["Bilim","İnsan vücudundaki en sert doku hangisidir?",["Kemik","Diş minesini oluşturan doku","Kıkırdak","Tırnak"],1],
+["Bilim","Hangi kan grubu bütün gruplara kan verebilir?",["A","B","AB","0 (Sıfır)"],3],
+["Bilim","Hangi kan grubu genel alıcıdır?",["A","B","AB","0"],2],
+["Bilim","Fotosentez sırasında bitki hangi gazı tüketir?",["Oksijen","Karbondioksit","Azot","Hidrojen"],1],
+["Bilim","İnsan iskeletinde yaklaşık kaç kemik vardır?",["206","150","300","250"],0],
+["Bilim","Pusulanın ibresi hangi yönü gösterir?",["Güney Kutbu","Manyetik Kuzey Kutbu","Doğu","Batı"],1],
+["Bilim","Hangi organımız kanı filtreler?",["Kalp","Mide","Böbrek","Karaciğer"],2],
+["Bilim","Mide asidinin temel bileşeni nedir?",["Sülfürik asit","Hidroklorik asit","Asetik asit","Sitrik asit"],1],
+["Bilim","Ses hızı havada yaklaşık kaç m/s'dir?",["340","1200","1500","3000"],0],
+["Bilim","Atmosferin dünyamıza en yakın katmanı hangisidir?",["Stratosfer","Troposfer","İonosfer","Mezosfer"],1],
+["Bilim","Radyoyu icat eden mucit kimdir?",["Edison","Tesla","Marconi","Bell"],2],
+["Bilim","Telefonu icat eden kişi kimdir?",["Alexander Graham Bell","Edison","Marconi","Einstein"],0],
+["Bilim","Ampulü ticari olarak geliştiren ünlü mucit kimdir?",["Tesla","Edison","Newton","Einstein"],1],
+["Bilim","Yerçekimi kanununu bulan ünlü fizikçi kimdir?",["Einstein","Galileo","Isaac Newton","Tesla"],2],
+["Bilim","E = mc² formülü kime aittir?",["Einstein","Newton","Tesla","Hawking"],0],
+["Bilim","Karadelikler konusundaki çalışmalarıyla tanınan İngiliz fizikçi kimdir?",["Stephen Hawking","Einstein","Bohr","Edison"],0],
+["Bilim","Nobel Ödülü alan ilk kadın bilim insanı kimdir?",["Marie Curie","Rosalind Franklin","Ada Lovelace","Lise Meitner"],0],
+["Tarih","Kurtuluş Savaşı hangi antlaşma ile fiilen sona ermiştir?",["Lozan Antlaşması","Mudanya Ateşkesi","Sevr Antlaşması","Ankara Antlaşması"],1],
+["Tarih","Cumhuriyet kaç yılında ilan edilmiştir?",["1920","1923","1925","1930"],1],
+["Tarih","TBMM hangi tarihte açılmıştır?",["23 Nisan 1920","19 Mayıs 1919","29 Ekim 1923","30 Ağustos 1922"],0],
+["Tarih","Büyük Taarruz hangi yıl gerçekleşmiştir?",["1920","1921","1922","1923"],2],
+["Tarih","Çanakkale Savaşı hangi yıl olmuştur?",["1912","1915","1918","1920"],1],
+["Tarih","Osmanlı İmparatorluğu'nun kuruluş yılı kabul edilen tarih nedir?",["1299","1453","1326","1402"],0],
+["Tarih","Malazgirt Savaşı hangi yıl kazanılmıştır?",["1071","1176","1453","1299"],0],
+["Tarih","İstanbul'u kuşatan ilk Osmanlı padişahı kimdir?",["Yıldırım Bayezid","Fatih Sultan Mehmet","I. Murad","Orhan Bey"],0],
+["Tarih","Kanuni Sultan Süleyman tahtta kaç yıl kalmıştır?",["30 yıl","40 yıl","46 yıl","50 yıl"],2],
+["Tarih","Atatürk'ün doğum yılı nedir?",["1881","1885","1890","1875"],0],
+["Sanat & Kültür","'İnce Memed' romanının yazarı kimdir?",["Yaşar Kemal","Orhan Pamuk","Sabahattin Ali","Ahmet Hamdi Tanpınar"],0],
+["Sanat & Kültür","'Kürk Mantolu Madonna' kime aittir?",["Yaşar Kemal","Sabahattin Ali","Reşat Nuri","Halide Edip"],1],
+["Sanat & Kültür","'Nutuk' eserinin yazarı kimdir?",["İsmet İnönü","Mustafa Kemal Atatürk","Kazım Karabekir","Fevzi Çakmak"],1],
+["Sanat & Kültür","Louvre Müzesi hangi şehirdedir?",["Londra","Paris","Roma","Madrid"],1],
+["Sanat & Kültür","Osman Hamdi Bey'in en ünlü tablosu hangisidir?",["Kaplumbağa Terbiyecisi","Hünkar Sofası","İstanbul Hanımefendisi","Gezgin"],0],
+["Sanat & Kültür","Türkiye'nin ilk opera eserini yazan sanatçı kimdir?",["Adnan Saygun","Ulvî Cemal Erkin","Necil Kazım Akses","Itri"],0],
+["Sanat & Kültür","Hacivat ve Karagöz hangi sanat dalımızın örnekleridir?",["Orta oyunu","Karagöz gölge oyunu","Kukla","Tiyatro"],1],
+["Sanat & Kültür","Dünyanın 7 harikasından biri olan Artemis Tapınağı nerededir?",["İzmir / Selçuk","Antalya","Bodrum","Denizli"],0],
+["Sanat & Kültür","Dünyanın en büyük sinema endüstrisi olan Hollywood nerededir?",["Los Angeles, ABD","New York, ABD","Londra, İngiltere","Toronto, Kanada"],0],
+["Sanat & Kültür","Oscar Ödülleri hangi ülkeye aittir?",["İngiltere","Fransa","ABD","İtalya"],2],
+["Teknoloji & Bilgisayar","Python programlama dili adını hangi komedi grubundan almıştır?",["Monty Python","Pink Floyd","The Beatles","Queen"],0],
+["Teknoloji & Bilgisayar","İlk e-posta hangi on yılda gönderilmiştir?",["1960'lar","1970'ler","1980'lar","1990'lar"],1],
+["Teknoloji & Bilgisayar","Google arama motoru hangi yıl kurulmuştur?",["1995","1998","2000","2004"],1],
+["Teknoloji & Bilgisayar","Sosyal medya devi Facebook hangi yıl kurulmuştur?",["2002","2004","2006","2008"],1],
+["Teknoloji & Bilgisayar","Akıllı telefonlarda kullanılan işletim sistemi Android hangi şirkete aittir?",["Apple","Microsoft","Google","IBM"],2],
+["Doğa & Hayvanlar","Dünyanın en uzun boylu kara hayvanı hangisidir?",["Fil","Zürafa","Gergedan","Deve"],1],
+["Doğa & Hayvanlar","Kangurular hangi ülkeye özgüdür?",["Güney Afrika","Avustralya","Brezilya","Yeni Zelanda"],1],
+["Doğa & Hayvanlar","Kuşların uçmasını sağlayan en önemli vücut yapısı nedir?",["Dişleri","Hafif kemikleri ve tüyleri","Ağır kasları","Kalın derileri"],1],
+["Doğa & Hayvanlar","Hangi hayvan su altında günlerce nefes tutabilme yeteneğiyle bilinir?",["Timsah","Balina","Yunus","Köpekbalığı"],0],
+["Doğa & Hayvanlar","Arıların kolonilerinde en çok bulunan bireyler hangileridir?",["Kraliçe arı","Erkek arılar","İşçi arılar","Yavru arılar"],2],
+["Spor","Futbolda bir takım sahada kaç oyuncuyla yer alır?",["9","10","11","12"],2],
+["Spor","Basketbol maçında bir basket kaç sayı değerindedir (normal atış)?",["1","2 veya 3","3 veya 4","4"],1],
+["Spor","Voleybol maçında her takım sahada kaç oyuncu bulundurur?",["5","6","7","8"],1],
+["Spor","Tenis maçlarında 'Ace' ne anlama gelir?",["Servis turunun tekrarlanması","Rakibin hiç dokunamadığı doğrudan servis sayısı","Faul atışı","Hakem kararı"],1],
+["Spor","Olimpiyat bayrağındaki halkalar kaç kıtayı temsil eder?",["4 kıtayı","5 kıtayı","6 kıtayı","7 kıtayı"],1],
+["Gündem & Dünya","Avrupa Birliği'nin merkezi hangi şehirdedir?",["Brüksel","Strazburg","Frankfurt","Lüksemburg"],0],
+["Gündem & Dünya","NATO'nun merkezi nerededir?",["Brüksel, Belçika","Cenevre, İsviçre","Viyana, Avusturya","Paris, Fransa"],0],
+["Gündem & Dünya","Dünya Ticaret Örgütü'nün merkezi nerededir?",["Cenevre","Londra","New York","Berlin"],0],
+["Gündem & Dünya","Kuzey Kutbu hangi okyanusun ortasındadır?",["Arktik Okyanusu","Pasifik","Atlantik","Hint Okyanusu"],0],
+["Gündem & Dünya","Güney Kutbu hangi kıtada yer alır?",["Avustralya","Antarktika","Afrika","Asya"],1]
 ];
 
 const ALL_TRIVIA_QUESTIONS = RAW_TRIVIA_BANK.map(([cat, q, opts, ans]) => ({ cat, q, opts, ans }));
@@ -3179,6 +3761,919 @@ renderTriviaItem();
 };
 box.appendChild(btn);
 });
+}
+
+// ADAM ASMACA (250+ KELİME & 5 KATEGORİ)
+const HANGMAN_WORDS_BANK = [
+{cat: "city", word: "İSTANBUL", hint: "Türkiye'nin ve boğazın en büyük şehri"},
+{cat: "city", word: "ANKARA", hint: "Türkiye'nin başkenti"},
+{cat: "city", word: "İZMİR", hint: "Ege'nin incisi, güzel şehir"},
+{cat: "city", word: "PARİS", hint: "Eyfel Kulesi'nin bulunduğu romantik başkent"},
+{cat: "city", word: "TOKYO", hint: "Japonya'nın devasa ve teknolojik başkenti"},
+{cat: "city", word: "LONDRA", hint: "Big Ben ve Thames nehrinin şehri"},
+{cat: "city", word: "ROMA", hint: "Kolezyum ve İtalya'nın tarihi başkenti"},
+{cat: "city", word: "NEW YORK", hint: "Hiç uyumayan Özgürlük Heykeli şehri"},
+{cat: "city", word: "AMSTERDAM", hint: "Kanalları ve bisikletleriyle ünlü başkent"},
+{cat: "city", word: "BARSELONA", hint: "İspanya'nın Akdeniz kıyısındaki sanat şehri"},
+{cat: "city", word: "KAPADOKYA", hint: "Peri bacaları ve sıcak hava balonlarıyla ünlü yerimiz"},
+{cat: "city", word: "ANTALYA", hint: "Akdeniz'in turizm cenneti"},
+{cat: "city", word: "İSVİÇRE", hint: "Alpleri ve çikolatalarıyla ünlü Avrupa ülkesi"},
+{cat: "city", word: "JAPONYA", hint: "Uzak doğunun ada ülkesi, sakura diyarı"},
+{cat: "city", word: "İTALYA", hint: "Çizme şeklindeki Akdeniz ülkesi"},
+{cat: "city", word: "İSPANYA", hint: "Flamenko ve boğalarıyla ünlü Akdeniz ülkesi"},
+{cat: "city", word: "FRANSA", hint: "Moda ve şaraplarıyla bilinen Avrupa ülkesi"},
+{cat: "city", word: "ALMANYA", hint: "Otomobilleri ve düzeniyle bilinen ülke"},
+{cat: "city", word: "YUNANİSTAN", hint: "Komşu Ege ülkesi ve antik kalıntılar"},
+{cat: "city", word: "BREZİLYA", hint: "Futbolu ve Rio karnavalıyla ünlü dev ülke"},
+{cat: "nature", word: "KEDİ", hint: "Evimizin tatlı mırıldanan minnoşu"},
+{cat: "nature", word: "KÖPEK", hint: "Sadık dostumuz, hav hav"},
+{cat: "nature", word: "TAVŞAN", hint: "Havuç seven uzun kulaklı tatlı hayvan"},
+{cat: "nature", word: "TİLKİ", hint: "Kurnaz ama bir o kadar tatlı dostumuz"},
+{cat: "nature", word: "ASLAN", hint: "Ormanlar kralı koca yeleli"},
+{cat: "nature", word: "KARTAL", hint: "Gökyüzünün keskin bakışlı hakimi"},
+{cat: "nature", word: "PENGUEN", hint: "Kutupların sevimli paytak kuşu"},
+{cat: "nature", word: "YUNUS", hint: "Denizlerin en akıllı ve güler yüzlü memelisi"},
+{cat: "nature", word: "KELEBEK", hint: "Tırtıldan harika bir kanatlı güzele dönüşen"},
+{cat: "nature", word: "ÇİÇEK", hint: "Baharda açan mis kokulu doğa güzelliği"},
+{cat: "nature", word: "GÜL", hint: "Aşkın ve tutkunun simgesi kırmızı çiçek"},
+{cat: "nature", word: "PAPATYA", hint: "Seviyor sevmiyor diye fallar bakılan"},
+{cat: "nature", word: "ORMAN", hint: "Binbir çeşit ağacın ve kuşun yuvası"},
+{cat: "nature", word: "DENİZ", hint: "Ucu bucağı görünmeyen mavi su kütlesi"},
+{cat: "nature", word: "GÜNEŞ", hint: "Dünyamızı ısıtan ve aydınlatan yıldızımız"},
+{cat: "nature", word: "YILDIZ", hint: "Geceleri gökyüzünde parıldayan minik ışıklar"},
+{cat: "nature", word: "AY", hint: "Gecemizin romantik gümüş küresi"},
+{cat: "nature", word: "BULUT", hint: "Gökyüzünde pamuk gibi dolaşan su buharı"},
+{cat: "nature", word: "YAĞMUR", hint: "Toprağa can veren bereketli su damlaları"},
+{cat: "nature", word: "GÖKKUŞAĞI", hint: "Yağmur sonrası gökte beliren rengarenk köprü"},
+{cat: "sci", word: "BİLİMARAŞTIRMA", hint: "Gerçekleri keşfetmek için yapılan sistematik çalışma"},
+{cat: "sci", word: "ASTRONOT", hint: "Uzaya seyahat eden cesur bilim insanı"},
+{cat: "sci", word: "TELESKOP", hint: "Uzak galaksileri ve yıldızları yakınlaştıran alet"},
+{cat: "sci", word: "ROKET", hint: "Uzay boşluğuna fırlatılan güçlü taşıt"},
+{cat: "sci", word: "GALAKSİ", hint: "Milyarlarca yıldızdan oluşan dev sistem (Samanyolu gibi)"},
+{cat: "sci", word: "KARADELİK", hint: "Çekiminden ışığın bile kaçamadığı uzay boşluğu"},
+{cat: "sci", word: "YERÇEKİMİ", hint: "Cisimleri yere doğru çeken fiziksel kuvvet"},
+{cat: "sci", word: "FOTOSENTEZ", hint: "Bitkilerin güneş ışığıyla besin üretmesi"},
+{cat: "sci", word: "ATOM", hint: "Maddenin en küçük yapı taşlarından biri"},
+{cat: "sci", word: "DNA", hint: "Genetik şifremizi barındıran sarmal molekül"},
+{cat: "sci", word: "YAPAYZEKA", hint: "Bilgisayarların insan gibi düşünmesini sağlayan teknoloji"},
+{cat: "sci", word: "ROBOT", hint: "Otomatik görevler yapabilen mekanik cihaz"},
+{cat: "sci", word: "KODLAMA", hint: "Bilgisayara ne yapacağını komutlarla anlatma sanatı"},
+{cat: "sci", word: "İNTERNET", hint: "Dünyayı birbirine bağlayan küresel ağ"},
+{cat: "sci", word: "ALGORİTMA", hint: "Bir problemi çözmek için izlenen mantıksal yol"},
+{cat: "life", word: "KAHVE", hint: "Güne başlarken veya sohbet ederken vazgeçilmez içecek"},
+{cat: "life", word: "ÇİKOLATA", hint: "Mutluluk veren en lezzetli tatlı"},
+{cat: "life", word: "MUTLULUK", hint: "İnsanın içini dolduran huzur ve sevinç"},
+{cat: "life", word: "SEVGİ", hint: "Kalpleri birbirine bağlayan en yüce duygu"},
+{cat: "life", word: "AŞK", hint: "İki kalbin aynı anda atması, birbirimiz"},
+{cat: "life", word: "HAYAL", hint: "Gelecekte gerçekleşmesini istediğimiz güzel düşler"},
+{cat: "life", word: "ANILAR", hint: "Geçmişte yaşanan unutulmaz güzel anlar"},
+{cat: "life", word: "YARIN", hint: "Umutla beklediğimiz gelecek günler"},
+{cat: "life", word: "SÜRPRİZ", hint: "Beklenmedik anda gelen tatlı hediyeler"},
+{cat: "life", word: "GÜLÜCÜK", hint: "Yüzümüzde açan en güzel çiçek"},
+{cat: "life", word: "SARILMAK", hint: "Sevdiklerine sıkıca kollarını dolamak"},
+{cat: "life", word: "HUZUR", hint: "Zihnin ve kalbin dinlendiği sakin an"},
+{cat: "life", word: "KİTAP", hint: "Yeni dünyalara açılan sayfalık kapı"},
+{cat: "life", word: "MÜZİK", hint: "Ruhun gıdası, kulaklarımızın pasını silen melodi"},
+{cat: "life", word: "YOLCULUK", hint: "Yeni yerler keşfetmek için yapılan seyahat"}
+];
+
+let hmCategory = "all";
+let hmMode = "solo";
+let hmCurrentWordObj = null;
+let hmGuessedLetters = new Set();
+let hmLives = 6;
+let hmScore = 0;
+let hmLiveSide = "blue";
+let hmRoomCode = "";
+let hmPollTimer = null;
+let hmCelebrated = false;
+
+function setHangmanMode(mode){
+hmMode = mode;
+hmCelebrated = false;
+document.getElementById("hmModeSoloBtn").classList.toggle("active-mode", mode === "solo");
+document.getElementById("hmModeLiveBtn").classList.toggle("active-mode", mode === "live");
+document.getElementById("hangmanLivePanel").classList.toggle("hidden", mode !== "live");
+if(mode === "solo"){
+stopHangmanLiveSync();
+resetHangmanGame();
+}
+}
+
+function setHangmanCategory(cat){
+hmCategory = cat;
+document.getElementById("hmCatAll").classList.toggle("active-mode", cat === "all");
+document.getElementById("hmCatCity").classList.toggle("active-mode", cat === "city");
+document.getElementById("hmCatNature").classList.toggle("active-mode", cat === "nature");
+document.getElementById("hmCatSci").classList.toggle("active-mode", cat === "sci");
+document.getElementById("hmCatLife").classList.toggle("active-mode", cat === "life");
+resetHangmanGame();
+}
+
+function selectHangmanLiveSide(side){
+hmLiveSide = side;
+document.getElementById("hmSideBlueBtn").classList.toggle("active-mode", side === "blue");
+document.getElementById("hmSidePinkBtn").classList.toggle("active-mode", side === "pink");
+}
+
+function stopHangmanLiveSync(){
+if(hmPollTimer){ clearInterval(hmPollTimer); hmPollTimer = null; }
+}
+
+function hangmanRoomUrl(code){
+const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+return `${base}/hangman_rooms/${encodeURIComponent(code)}.json`;
+}
+
+function pickRandomHangmanWord(){
+const filtered = hmCategory === "all" ? HANGMAN_WORDS_BANK : HANGMAN_WORDS_BANK.filter(w => w.cat === hmCategory);
+const item = filtered[Math.floor(Math.random() * filtered.length)] || HANGMAN_WORDS_BANK[0];
+return item;
+}
+
+function resetHangmanGame(){
+hmCelebrated = false;
+hideHangmanWinnerBanner();
+hmLives = 6;
+hmGuessedLetters.clear();
+hmCurrentWordObj = pickRandomHangmanWord();
+renderHangmanUI();
+
+if(hmMode === "live" && hmRoomCode){
+fetch(hangmanRoomUrl(hmRoomCode), {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+word: hmCurrentWordObj.word,
+hint: hmCurrentWordObj.hint,
+cat: hmCurrentWordObj.cat,
+guessed: "",
+lives: 6,
+score: hmScore,
+updatedAt: Date.now()
+})
+}).catch(() => {});
+}
+}
+
+function nextHangmanWordLive(){
+if(hmMode !== "live" || !hmRoomCode) return;
+const item = pickRandomHangmanWord();
+fetch(hangmanRoomUrl(hmRoomCode), {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+word: item.word,
+hint: item.hint,
+cat: item.cat,
+guessed: "",
+lives: 6,
+updatedAt: Date.now()
+})
+}).catch(() => {});
+}
+
+async function joinHangmanLiveRoom(){
+const rawCode = (document.getElementById("hmRoomCodeInput").value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+if(!rawCode){
+document.getElementById("hmLiveStatusText").innerText = "Lütfen bir oda kodu yaz.";
+return;
+}
+hmRoomCode = rawCode;
+hmCelebrated = false;
+hideHangmanWinnerBanner();
+document.getElementById("hmLiveStatusText").innerText = "Odaya bağlanıyor...";
+
+try{
+const res = await fetch(hangmanRoomUrl(hmRoomCode));
+let data = await res.json();
+if(!data){
+const item = pickRandomHangmanWord();
+data = {
+word: item.word,
+hint: item.hint,
+cat: item.cat,
+guessed: "",
+lives: 6,
+score: 0,
+updatedAt: Date.now()
+};
+await fetch(hangmanRoomUrl(hmRoomCode), {
+method: "PUT",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(data)
+});
+}
+stopHangmanLiveSync();
+await pollHangmanLiveRoom();
+hmPollTimer = setInterval(pollHangmanLiveRoom, 600);
+}catch(_e){
+document.getElementById("hmLiveStatusText").innerText = "Bağlantı hatası";
+}
+}
+
+async function pollHangmanLiveRoom(){
+if(!hmRoomCode || activeWindowType !== "hangman" || hmMode !== "live") return;
+try{
+const res = await fetch(hangmanRoomUrl(hmRoomCode));
+const data = await res.json();
+if(!data) return;
+
+document.getElementById("hmLiveStatusText").innerText = `Oda: ${hmRoomCode} · Canlı Oda Aktif`;
+hmCurrentWordObj = { word: data.word, hint: data.hint, cat: data.cat };
+hmLives = Number(data.lives ?? 6);
+hmScore = Number(data.score ?? 0);
+hmGuessedLetters = new Set((data.guessed || "").split("").filter(Boolean));
+renderHangmanUI();
+}catch(_e){}
+}
+
+function hideHangmanWinnerBanner(){
+const banner = document.getElementById("hmWinnerBanner");
+banner.classList.add("hidden");
+banner.innerHTML = "";
+}
+
+function showHangmanWinnerBanner(htmlText){
+const banner = document.getElementById("hmWinnerBanner");
+banner.innerHTML = htmlText;
+banner.classList.remove("hidden");
+if(!hmCelebrated){
+hmCelebrated = true;
+triggerFireworks(7);
+spawnConfetti(isMobile ? 16 : 28);
+}
+}
+
+function renderHangmanUI(){
+document.getElementById("hmLivesEl").innerText = hmLives;
+document.getElementById("hmScoreEl").innerText = hmScore;
+document.getElementById("hmHintEl").innerText = `💡 İpucu: ${hmCurrentWordObj ? hmCurrentWordObj.hint : ""}`;
+
+const catLabels = { all: "Karışık", city: "Şehir & Ülke", nature: "Doğa & Hayvan", sci: "Bilim & Uzay", life: "Günlük & Duygu" };
+document.getElementById("hmCategoryTitleEl").innerText = `Kategori: ${catLabels[hmCategory] || "Mega"}`;
+
+const slotsBox = document.getElementById("hmWordSlots");
+slotsBox.innerHTML = "";
+if(!hmCurrentWordObj) return;
+
+const word = hmCurrentWordObj.word;
+let allRevealed = true;
+
+for(let i = 0; i < word.length; i++){
+const ch = word[i];
+const slot = document.createElement("div");
+if(ch === " "){
+slot.className = "hm-slot space";
+}else{
+slot.className = "hm-slot";
+if(hmGuessedLetters.has(ch) || hmLives <= 0){
+slot.innerText = ch;
+slot.classList.add("revealed");
+}else{
+slot.innerText = "_";
+allRevealed = false;
+}
+}
+slotsBox.appendChild(slot);
+}
+
+const kbBox = document.getElementById("hmKeyboard");
+kbBox.innerHTML = "";
+const alphabet = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ";
+
+alphabet.split("").forEach((letter) => {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "hm-key";
+btn.innerText = letter;
+
+if(hmGuessedLetters.has(letter)){
+btn.disabled = true;
+if(word.includes(letter)) btn.classList.add("ok");
+else btn.classList.add("bad");
+}
+
+if(hmLives <= 0 || allRevealed){
+btn.disabled = true;
+}
+
+btn.onclick = () => handleHangmanGuess(letter);
+kbBox.appendChild(btn);
+});
+
+if(allRevealed && hmLives > 0){
+hmScore += 15;
+showHangmanWinnerBanner(`🎉 TEBRİKLER! Kelimeyi Bildin: <b>${word}</b> (+15 Puan) 🌟`);
+}else if(hmLives <= 0){
+showHangmanWinnerBanner(`💀 OYUN BİTTİ! Doğru Kelime: <b>${word}</b> 💔`);
+}
+}
+
+async function handleHangmanGuess(letter){
+if(hmGuessedLetters.has(letter) || hmLives <= 0) return;
+hmGuessedLetters.add(letter);
+
+if(hmCurrentWordObj.word.includes(letter)){
+hmScore += 5;
+}else{
+hmLives--;
+}
+
+renderHangmanUI();
+
+if(hmMode === "live" && hmRoomCode){
+try{
+const guessedStr = Array.from(hmGuessedLetters).join("");
+await fetch(hangmanRoomUrl(hmRoomCode), {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+guessed: guessedStr,
+lives: hmLives,
+score: hmScore,
+updatedAt: Date.now()
+})
+});
+}catch(_e){}
+}
+}
+
+// HAFIZA KAPIŞMASI (4x4, 4x5, 6x6 / 36 KART + 4 TEMA + COMBO + CANLI ODA)
+const MEMORY_THEMES = {
+love: ["❤️", "💖", "💘", "💋", "💍", "🌹", "✨", "🥰", "💌", "⭐", "🌙", "🫶", "🎁", "🕊️", "🌸", "🔥", "🍓", "🥂"],
+nature: ["🐶", "🐱", "🐰", "🦊", "🦁", "🐨", "🐼", "🐯", "🐵", "🦄", "🌸", "🌻", "🍀", "🍎", "🍉", "🐬", "🦋", "🐝"],
+space: ["🚀", "🛸", "🌍", "🌕", "⭐", "🪐", "👽", "☄️", "🛰️", "🌌", "🔭", "👾", "⚡", "🔥", "💎", "👑", "🔮", "⚡"],
+mix: ["❤️", "🚀", "🐶", "🌸", "⭐", "🍕", "🎸", "🐱", "💎", "🎁", "⚽", "🌈", "🎧", "🍀", "🍦", "🎨", "🚗", "🧸"]
+};
+
+let memSize = 20; // 16, 20, 36
+let memTheme = "love";
+let memMode = "solo";
+let memCards = [];
+let memFlippedIndices = [];
+let memMatchedPairs = 0;
+let memLockBoard = false;
+let memCombo = 0;
+let memScore1 = 0;
+let memScore2 = 0;
+let memTurn = 1; // 1 or 2
+
+let memLiveSide = "blue";
+let memRoomCode = "";
+let memPollTimer = null;
+let memCelebrated = false;
+
+function setMemorySize(sz){
+memSize = sz;
+document.getElementById("memSize16").classList.toggle("active-mode", sz === 16);
+document.getElementById("memSize20").classList.toggle("active-mode", sz === 20);
+document.getElementById("memSize36").classList.toggle("active-mode", sz === 36);
+startMemoryGame();
+}
+
+function setMemoryTheme(th){
+memTheme = th;
+document.getElementById("memThemeLove").classList.toggle("active-mode", th === "love");
+document.getElementById("memThemeNature").classList.toggle("active-mode", th === "nature");
+document.getElementById("memThemeSpace").classList.toggle("active-mode", th === "space");
+document.getElementById("memThemeMix").classList.toggle("active-mode", th === "mix");
+startMemoryGame();
+}
+
+function setMemoryMode(mode){
+memMode = mode;
+memCelebrated = false;
+document.getElementById("memModeSoloBtn").classList.toggle("active-mode", mode === "solo");
+document.getElementById("memModeLiveBtn").classList.toggle("active-mode", mode === "live");
+document.getElementById("memoryLivePanel").classList.toggle("hidden", mode !== "live");
+document.getElementById("memScore1Lbl").classList.toggle("hidden", mode === "solo");
+document.getElementById("memScore2Lbl").classList.toggle("hidden", mode === "solo");
+document.getElementById("memTurnLbl").classList.toggle("hidden", mode === "solo");
+
+if(mode === "solo"){
+stopMemoryLiveSync();
+startMemoryGame();
+}
+}
+
+function selectMemoryLiveSide(side){
+memLiveSide = side;
+document.getElementById("memSideBlueBtn").classList.toggle("active-mode", side === "blue");
+document.getElementById("memSidePinkBtn").classList.toggle("active-mode", side === "pink");
+}
+
+function stopMemoryLiveSync(){
+if(memPollTimer){ clearInterval(memPollTimer); memPollTimer = null; }
+}
+
+function memoryRoomUrl(code){
+const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+return `${base}/memory_rooms/${encodeURIComponent(code)}.json`;
+}
+
+function startMemoryGame(){
+memCelebrated = false;
+hideMemoryWinnerBanner();
+memFlippedIndices = [];
+memMatchedPairs = 0;
+memLockBoard = false;
+memCombo = 0;
+memScore1 = 0;
+memScore2 = 0;
+memTurn = 1;
+
+const totalCards = memSize;
+const pairsNeeded = totalCards / 2;
+const pool = MEMORY_THEMES[memTheme] || MEMORY_THEMES.love;
+const icons = [...pool].sort(() => Math.random() - 0.5).slice(0, pairsNeeded);
+const deck = [...icons, ...icons].map((icon, idx) => ({ id: idx, icon, isFlipped: false, isMatched: false }));
+
+for(let i = deck.length - 1; i > 0; i--){
+const j = Math.floor(Math.random() * (i + 1));
+[deck[i], deck[j]] = [deck[j], deck[i]];
+}
+memCards = deck;
+renderMemoryUI();
+
+if(memMode === "live" && memRoomCode){
+pushMemoryLiveState();
+}
+}
+
+async function joinMemoryLiveRoom(){
+const rawCode = (document.getElementById("memRoomCodeInput").value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+if(!rawCode){
+document.getElementById("memLiveStatusText").innerText = "Lütfen bir oda kodu yaz.";
+return;
+}
+memRoomCode = rawCode;
+memCelebrated = false;
+hideMemoryWinnerBanner();
+document.getElementById("memLiveStatusText").innerText = "Oda bağlanıyor...";
+
+try{
+const res = await fetch(memoryRoomUrl(memRoomCode));
+let data = await res.json();
+if(!data){
+const pairsNeeded = memSize / 2;
+const pool = MEMORY_THEMES[memTheme] || MEMORY_THEMES.love;
+const icons = [...pool].sort(() => Math.random() - 0.5).slice(0, pairsNeeded);
+const deck = [...icons, ...icons].map((icon, idx) => ({ id: idx, icon, isFlipped: false, isMatched: false })).sort(() => Math.random() - 0.5);
+
+data = {
+cards: deck,
+size: memSize,
+theme: memTheme,
+score1: 0,
+score2: 0,
+turn: 1,
+flipped: [],
+matchedPairs: 0,
+updatedAt: Date.now()
+};
+await fetch(memoryRoomUrl(memRoomCode), {
+method: "PUT",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(data)
+});
+}
+stopMemoryLiveSync();
+await pollMemoryLiveRoom();
+memPollTimer = setInterval(pollMemoryLiveRoom, 600);
+}catch(_e){
+document.getElementById("memLiveStatusText").innerText = "Bağlantı hatası";
+}
+}
+
+async function pushMemoryLiveState(){
+if(!memRoomCode || memMode !== "live") return;
+try{
+await fetch(memoryRoomUrl(memRoomCode), {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+cards: memCards,
+score1: memScore1,
+score2: memScore2,
+turn: memTurn,
+flipped: memFlippedIndices,
+matchedPairs: memMatchedPairs,
+updatedAt: Date.now()
+})
+});
+}catch(_e){}
+}
+
+async function pollMemoryLiveRoom(){
+if(!memRoomCode || activeWindowType !== "memory" || memMode !== "live") return;
+try{
+const res = await fetch(memoryRoomUrl(memRoomCode));
+const data = await res.json();
+if(!data) return;
+
+document.getElementById("memLiveStatusText").innerText = `Oda: ${memRoomCode} · Canlı Hafıza Aktif`;
+memCards = data.cards || memCards;
+memScore1 = Number(data.score1 || 0);
+memScore2 = Number(data.score2 || 0);
+memTurn = Number(data.turn || 1);
+memFlippedIndices = data.flipped || [];
+memMatchedPairs = Number(data.matchedPairs || 0);
+renderMemoryUI();
+}catch(_e){}
+}
+
+function hideMemoryWinnerBanner(){
+const banner = document.getElementById("memWinnerBanner");
+banner.classList.add("hidden");
+banner.innerHTML = "";
+}
+
+function showMemoryWinnerBanner(htmlText){
+const banner = document.getElementById("memWinnerBanner");
+banner.innerHTML = htmlText;
+banner.classList.remove("hidden");
+if(!memCelebrated){
+memCelebrated = true;
+triggerFireworks(8);
+spawnConfetti(isMobile ? 18 : 30);
+}
+}
+
+function renderMemoryUI(){
+const grid = document.getElementById("memGrid");
+grid.innerHTML = "";
+
+const cols = memSize === 36 ? 6 : 5;
+grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+
+document.getElementById("memScore1El").innerText = memScore1;
+document.getElementById("memScore2El").innerText = memScore2;
+
+const mySideNum = memLiveSide === "blue" ? 1 : 2;
+if(memMode === "live"){
+document.getElementById("memTurnLbl").innerText = memTurn === mySideNum ? "Sıra: Senindii!" : "Sıra: Rakipte...";
+}else{
+document.getElementById("memTurnLbl").innerText = `Tek Kişilik (Combo: x${memCombo + 1})`;
+}
+
+memCards.forEach((card, index) => {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "mem-card";
+
+const isFlipped = card.isMatched || card.isFlipped || memFlippedIndices.includes(index);
+if(isFlipped){
+btn.innerText = card.icon;
+btn.classList.add("open");
+if(card.isMatched) btn.classList.add("matched");
+}else{
+btn.innerText = "❓";
+}
+
+btn.onclick = () => handleMemoryCardClick(index);
+grid.appendChild(btn);
+});
+
+const totalPairs = memSize / 2;
+if(memMatchedPairs >= totalPairs && totalPairs > 0){
+if(memMode === "solo"){
+showMemoryWinnerBanner(`🎆 TEBRİKLER! Tüm Kartları Eşleştirdin! 🌟`);
+}else{
+const winName = memScore1 > memScore2 ? "💙 Mavi" : (memScore2 > memScore1 ? "💖 Pembe" : "Berabere");
+showMemoryWinnerBanner(`🎆 OYUN BİTTİ! ŞAMPİYON: ${winName} (${memScore1} - ${memScore2})! 🎆`);
+}
+}
+}
+
+async function handleMemoryCardClick(index){
+if(memLockBoard) return;
+const card = memCards[index];
+if(card.isMatched || card.isFlipped || memFlippedIndices.includes(index)) return;
+
+if(memMode === "live"){
+const myNum = memLiveSide === "blue" ? 1 : 2;
+if(memTurn !== myNum) return;
+}
+
+card.isFlipped = true;
+memFlippedIndices.push(index);
+renderMemoryUI();
+
+if(memFlippedIndices.length === 2){
+memLockBoard = true;
+const [idx1, idx2] = memFlippedIndices;
+const c1 = memCards[idx1];
+const c2 = memCards[idx2];
+
+if(c1.icon === c2.icon){
+c1.isMatched = true;
+c2.isMatched = true;
+memMatchedPairs++;
+memFlippedIndices = [];
+memLockBoard = false;
+
+if(memMode === "solo"){
+memCombo++;
+memScore1 += 10 * memCombo;
+}else{
+if(memTurn === 1) memScore1 += 10;
+else memScore2 += 10;
+}
+renderMemoryUI();
+if(memMode === "live") pushMemoryLiveState();
+}else{
+setTimeout(() => {
+c1.isFlipped = false;
+c2.isFlipped = false;
+memFlippedIndices = [];
+memLockBoard = false;
+if(memMode === "solo") memCombo = 0;
+memTurn = memTurn === 1 ? 2 : 1;
+renderMemoryUI();
+if(memMode === "live") pushMemoryLiveState();
+}, 900);
+}
+}else{
+if(memMode === "live") pushMemoryLiveState();
+}
+}
+
+// SOS MEGA STRATEJİ (3x3, 5x5, 7x7)
+let sosSize = 5;
+let sosMode = "bot";
+let sosChar = "S";
+let sosBoard = []; // 2D array: "", "S", "O"
+let sosTurn = "blue"; // "blue" or "pink"
+let sosBlueScore = 0;
+let sosPinkScore = 0;
+let sosLastHits = []; // highlight cells
+let sosLiveSide = "blue";
+let sosRoomCode = "";
+let sosPollTimer = null;
+let sosCelebrated = false;
+
+function setSosSize(sz){
+sosSize = sz;
+document.getElementById("sosSize3").classList.toggle("active-mode", sz === 3);
+document.getElementById("sosSize5").classList.toggle("active-mode", sz === 5);
+document.getElementById("sosSize7").classList.toggle("active-mode", sz === 7);
+startSosGame();
+}
+
+function setSosMode(mode){
+sosMode = mode;
+sosCelebrated = false;
+document.getElementById("sosModeBotBtn").classList.toggle("active-mode", mode === "bot");
+document.getElementById("sosMode2pBtn").classList.toggle("active-mode", mode === "2p");
+document.getElementById("sosModeLiveBtn").classList.toggle("active-mode", mode === "live");
+document.getElementById("sosLivePanel").classList.toggle("hidden", mode !== "live");
+if(mode !== "live") stopSosLiveSync();
+startSosGame();
+}
+
+function setSosChar(ch){
+sosChar = ch;
+document.getElementById("sosCharS").classList.toggle("active-mode", ch === "S");
+document.getElementById("sosCharO").classList.toggle("active-mode", ch === "O");
+}
+
+function selectSosLiveSide(side){
+sosLiveSide = side;
+document.getElementById("sosSideBlueBtn").classList.toggle("active-mode", side === "blue");
+document.getElementById("sosSidePinkBtn").classList.toggle("active-mode", side === "pink");
+}
+
+function stopSosLiveSync(){
+if(sosPollTimer){ clearInterval(sosPollTimer); sosPollTimer = null; }
+}
+
+function sosRoomUrl(code){
+const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+return `${base}/sos_rooms/${encodeURIComponent(code)}.json`;
+}
+
+function startSosGame(){
+sosCelebrated = false;
+hideSosWinnerBanner();
+sosBlueScore = 0;
+sosPinkScore = 0;
+sosTurn = "blue";
+sosLastHits = [];
+sosBoard = Array(sosSize).fill(0).map(() => Array(sosSize).fill(""));
+renderSosUI();
+
+if(sosMode === "live" && sosRoomCode){
+pushSosLiveState();
+}
+}
+
+async function joinSosLiveRoom(){
+const rawCode = (document.getElementById("sosRoomCodeInput").value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+if(!rawCode){
+document.getElementById("sosLiveStatusText").innerText = "Lütfen bir oda kodu yaz.";
+return;
+}
+sosRoomCode = rawCode;
+sosCelebrated = false;
+hideSosWinnerBanner();
+document.getElementById("sosLiveStatusText").innerText = "Odaya bağlanıyor...";
+
+try{
+const res = await fetch(sosRoomUrl(sosRoomCode));
+let data = await res.json();
+if(!data){
+data = {
+board: Array(sosSize).fill(0).map(() => Array(sosSize).fill("")),
+size: sosSize,
+turn: "blue",
+blueScore: 0,
+pinkScore: 0,
+updatedAt: Date.now()
+};
+await fetch(sosRoomUrl(sosRoomCode), {
+method: "PUT",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(data)
+});
+}
+stopSosLiveSync();
+await pollSosLiveRoom();
+sosPollTimer = setInterval(pollSosLiveRoom, 600);
+}catch(_e){
+document.getElementById("sosLiveStatusText").innerText = "Bağlantı hatası";
+}
+}
+
+async function pushSosLiveState(){
+if(!sosRoomCode || sosMode !== "live") return;
+try{
+await fetch(sosRoomUrl(sosRoomCode), {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+board: sosBoard,
+turn: sosTurn,
+blueScore: sosBlueScore,
+pinkScore: sosPinkScore,
+updatedAt: Date.now()
+})
+});
+}catch(_e){}
+}
+
+async function pollSosLiveRoom(){
+if(!sosRoomCode || activeWindowType !== "sos" || sosMode !== "live") return;
+try{
+const res = await fetch(sosRoomUrl(sosRoomCode));
+const data = await res.json();
+if(!data) return;
+
+document.getElementById("sosLiveStatusText").innerText = `Oda: ${sosRoomCode} · Canlı SOS Aktif`;
+sosBoard = data.board || sosBoard;
+sosSize = sosBoard.length || 5;
+sosTurn = data.turn || "blue";
+sosBlueScore = Number(data.blueScore || 0);
+sosPinkScore = Number(data.pinkScore || 0);
+renderSosUI();
+}catch(_e){}
+}
+
+function hideSosWinnerBanner(){
+const banner = document.getElementById("sosWinnerBanner");
+banner.classList.add("hidden");
+banner.innerHTML = "";
+}
+
+function showSosWinnerBanner(htmlText){
+const banner = document.getElementById("sosWinnerBanner");
+banner.innerHTML = htmlText;
+banner.classList.remove("hidden");
+if(!sosCelebrated){
+sosCelebrated = true;
+triggerFireworks(9);
+spawnConfetti(isMobile ? 18 : 32);
+}
+}
+
+function checkSosFormations(r, c, playerColor){
+let formed = 0;
+const n = sosSize;
+const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+
+for(let [dr, dc] of dirs){
+for(let start = -2; start <= 0; start++){
+const r1 = r + start * dr;
+const c1 = c + start * dc;
+const r2 = r1 + dr;
+const c2 = c1 + dc;
+const r3 = r2 + dr;
+const c3 = c2 + dc;
+
+if(r1 >= 0 && r1 < n && c1 >= 0 && c1 < n &&
+   r2 >= 0 && r2 < n && c2 >= 0 && c2 < n &&
+   r3 >= 0 && r3 < n && c3 >= 0 && c3 < n){
+if(sosBoard[r1][c1] === "S" && sosBoard[r2][c2] === "O" && sosBoard[r3][c3] === "S"){
+formed++;
+sosLastHits.push(`${r1}-${c1}`, `${r2}-${c2}`, `${r3}-${c3}`);
+}
+}
+}
+}
+return formed;
+}
+
+function isSosBoardFull(){
+for(let r = 0; r < sosSize; r++){
+for(let c = 0; c < sosSize; c++){
+if(sosBoard[r][c] === "") return false;
+}
+}
+return true;
+}
+
+function renderSosUI(){
+const grid = document.getElementById("sosGrid");
+grid.innerHTML = "";
+grid.style.gridTemplateColumns = `repeat(${sosSize}, minmax(0, 1fr))`;
+
+document.getElementById("sosBlueScoreEl").innerText = sosBlueScore;
+document.getElementById("sosPinkScoreEl").innerText = sosPinkScore;
+
+const turnName = sosTurn === "blue" ? "Mavi" : (sosMode === "bot" ? "Bot" : "Pembe");
+document.getElementById("sosTurnLbl").innerText = `Sıra: ${turnName} (${sosChar})`;
+
+for(let r = 0; r < sosSize; r++){
+for(let c = 0; c < sosSize; c++){
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "sos-cell";
+const val = sosBoard[r][c];
+if(val) btn.innerText = val;
+
+if(val === "S") btn.classList.add("s-blue");
+if(val === "O") btn.classList.add("s-pink");
+if(sosLastHits.includes(`${r}-${c}`)) btn.classList.add("sos-hit");
+
+btn.onclick = () => handleSosCellClick(r, c);
+grid.appendChild(btn);
+}
+}
+
+if(isSosBoardFull()){
+let winText = "";
+if(sosBlueScore > sosPinkScore) winText = `🎆 ŞAMPİYON: 💙 MAVİ (${sosBlueScore} - ${sosPinkScore})! 🎆`;
+else if(sosPinkScore > sosBlueScore) winText = `🎆 ŞAMPİYON: 💖 PEMBE (${sosPinkScore} - ${sosBlueScore})! 🎆`;
+else winText = `🎆 BERABERE! (${sosBlueScore} - ${sosPinkScore}) 🎆`;
+showSosWinnerBanner(winText);
+}
+}
+
+async function handleSosCellClick(r, c){
+if(sosBoard[r][c] !== "") return;
+if(sosMode === "live"){
+const myColor = sosLiveSide;
+if(sosTurn !== myColor) return;
+}
+
+sosLastHits = [];
+sosBoard[r][c] = sosChar;
+const formed = checkSosFormations(r, c, sosTurn);
+
+if(formed > 0){
+if(sosTurn === "blue") sosBlueScore += formed;
+else sosPinkScore += formed;
+}else{
+sosTurn = sosTurn === "blue" ? "pink" : "blue";
+}
+
+renderSosUI();
+if(sosMode === "live") pushSosLiveState();
+
+if(sosMode === "bot" && sosTurn === "pink" && !isSosBoardFull()){
+setTimeout(botSosPlay, 550);
+}
+}
+
+function botSosPlay(){
+if(isSosBoardFull()) return;
+const empties = [];
+for(let r = 0; r < sosSize; r++){
+for(let c = 0; c < sosSize; c++){
+if(sosBoard[r][c] === "") empties.push({r, c});
+}
+}
+if(empties.length === 0) return;
+const cell = empties[Math.floor(Math.random() * empties.length)];
+const charChoice = Math.random() > 0.5 ? "S" : "O";
+sosBoard[cell.r][cell.c] = charChoice;
+const formed = checkSosFormations(cell.r, cell.c, "pink");
+if(formed > 0){
+sosPinkScore += formed;
+}else{
+sosTurn = "blue";
+}
+renderSosUI();
 }
 
 // Kalpler & Yıldızlar & Galeri & Kaydırma
