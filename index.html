@@ -6176,7 +6176,7 @@ input.value = "";
 const timeStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
 const newMsg = {
 id: "msg_" + Math.random().toString(36).substring(2, 8),
-author: selectedNoteAuthor || "Mert",
+author: "Anonim 💌",
 text,
 time: timeStr
 };
@@ -6207,19 +6207,19 @@ if(!data) return;
 const feed = document.getElementById("liveChatFeed");
 feed.innerHTML = "";
 (data.messages || []).forEach(msg => {
-const isMert = msg.author === "Mert";
 const bubble = document.createElement("div");
 bubble.style.padding = "7px 11px";
 bubble.style.borderRadius = "10px";
-bubble.style.background = isMret = isMert ? "rgba(0,187,249,0.14)" : "rgba(255,95,157,0.16)";
+bubble.style.background = "rgba(255, 95, 157, 0.16)";
 bubble.style.fontSize = "13px";
 bubble.style.lineHeight = "1.45";
-bubble.innerHTML = `<span style="font-weight:700;color:${isMert ? "#00bbf9" : "#ff5f9d"};">${msg.author}</span> <span style="opacity:0.6;font-size:11px;">(${msg.time})</span><br>${msg.text}`;
+bubble.innerHTML = `<span style="font-weight:700;color:#ff5f9d;">Anonim 💌</span> <span style="opacity:0.6;font-size:11px;">(${msg.time})</span><br>${msg.text}`;
 feed.appendChild(bubble);
 });
 feed.scrollTop = feed.scrollHeight;
 }catch(_e){}
 }
+
 </script>
 
 <div style="text-align:center; padding: 30px 20px; margin-top: 40px; background: rgba(0,0,0,0.1); border-top: 1px solid rgba(255,255,255,0.1);">
