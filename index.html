@@ -1618,6 +1618,37 @@ h2{font-size:1.65rem !important;}
 .galeri button{width:40px;height:40px;font-size:22px;background:rgba(12, 18, 44, 0.72);}
 .quiz-options{grid-template-columns:1fr;}
 }
+
+.profile-card{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.15);
+border-radius:25px;
+padding:20px;
+margin:20px auto;
+max-width:300px;
+backdrop-filter:blur(12px);
+}
+
+.profile-card img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid #ff5f9d;
+margin-bottom:12px;
+}
+
+.profile-card h2{
+font-size:24px;
+color:#ff9bc8;
+margin-bottom:8px;
+}
+
+.profile-card p{
+font-size:14px;
+color:#ffd7e6;
+}
+
 </style>
 </head>
 
@@ -1648,11 +1679,15 @@ h2{font-size:1.65rem !important;}
 
 <!-- Açılır Şık Kontrol Menüsü -->
 <div class="menu-dropdown-box hidden-menu" id="controlMenuDropdown">
+<span style="font-size: 11px; color: #ffd7e6; font-weight: 700; padding: 2px 4px;">💌 ANILAR & NOTLAR</span>
+<button type="button" class="menu-item-btn" onclick="openLiveChatModal()">💬 Canlı Sohbet Odası</button>
 <button type="button" class="menu-item-btn" onclick="openNotesModal()">💌 Ortak Not Panosu</button>
 <button type="button" class="menu-item-btn" onclick="openCloudGalleryModal()">🖼️ Bulut Foto Galeri</button>
-<!-- YENİ EKLENEN ÖZELLİKLER: SAĞ ÜST MENÜ -->
+<div class="menu-divider"></div>
+<span style="font-size: 11px; color: #ffd7e6; font-weight: 700; padding: 2px 4px;">🎬 MEDYA & MÜZİK</span>
 <button type="button" class="menu-item-btn" onclick="openMovieModal()">🎬 Dizi & Film Takibi</button>
 <button type="button" class="menu-item-btn" onclick="openMusicUploadModal()">📱 Telefondan Müzik Ekle</button>
+
 <div class="menu-divider"></div>
 <span style="font-size: 11px; color: #ffd7e6; font-weight: 700; padding: 2px 4px;">🎮 EĞLENCE & OYUNLAR</span>
 <button type="button" class="menu-item-btn" onclick="openHockeyWindow()">🏒 Buz Hokeyi</button>
@@ -1704,6 +1739,16 @@ ve kurulan hayallerin küçük bir hatırası...
 <section class="screen" id="sec-biz" style="opacity:1;transform:none;scroll-margin-top:60px;">
 <div class="card">
 <h1 id="welcomeTitle">Hoş Geldin Sevgilim ❤️</h1>
+
+<div class="profile-card">
+  <img src="bebeklik.jpg" alt="Profil">
+  <h2>Mert ❤️ İlayda</h2>
+  <p>27.03.2026'dan beri birlikte ✨</p>
+</div>
+
+
+
+
 <p class="welcome-sub" id="welcomeSub">✨ Her geldiğinde seni aynı sevgiyle karşılıyor.</p>
 
 <div style="margin-top:10px;">
@@ -2019,7 +2064,7 @@ benim için çok değerli. ❤️
 <div class="section-divider"><span>✨ 📸 ✨</span></div>
 
 <section class="section" id="sec-galeri">
-<h2>📸 Bir Özlemin Başlangıcı ❤️ </h2>
+<h2>📸 Hayatımı Güzelleştirdiğin Kareler ❤️ </h2>
 <div class="letter">
 Bazı fotoğraflar sadece fotoğraf değildir.
 
@@ -2131,7 +2176,7 @@ Seni her şeyden ve herkesten çok seviyorum. ❤️
 <p id="currentMoodDisplay" style="margin-top:14px;font-size:18px;font-weight:bold;color:#ff9bc8;min-height:26px;"></p>
 </div>
 
-<p style="font-size:18px;opacity:.8;text-align:center;margin-top:40px;">✨ 27.03.2026'dan sonsuzluğa... ❤️✨</p>
+
 
 <div style="margin-top:20px;">
 <p style="font-size:14px;color:#ffd7e6;margin-bottom:8px;">✨ Görsel Efekt & Tema Kontrolü:</p>
@@ -2314,6 +2359,9 @@ Telefondan seçtiğiniz fotoğrafları buraya atın; ikiniz de istediğiniz zama
 <option value="90">90 Saniye</option>
 <option value="120" selected>120 Saniye</option>
 <option value="180">180 Saniye</option>
+<option value="300">300 Saniye</option>
+<option value="600">600 Saniye</option>
+<option value="9999">Sonsuz Mod</option>
 </select>
 
 <div class="scoreboard">
@@ -3170,6 +3218,7 @@ const card = document.getElementById("loginCard");
 
 if(pass === "031027"){
 document.getElementById("loginScreen").style.display = "none";
+document.getElementById("floatingLiveChatWidget").style.display = "block";
 document.getElementById("content").classList.remove("hidden");
 document.getElementById("catNav").classList.remove("hidden");
 document.getElementById("menuToggleBtn").classList.remove("hidden");
@@ -4088,40 +4137,306 @@ requestAnimationFrame(stepHockeyLoop);
 
 // BİLGİ YARIŞI
 const RAW_TRIVIA_BANK = [
-["Coğrafya","Türkiye'nin başkenti neresidir?",["İstanbul","Ankara","İzmir","Bursa"],1],
-["Coğrafya","Türkiye'nin en kalabalık şehri hangisidir?",["Ankara","İzmir","İstanbul","Antalya"],2],
-["Coğrafya","Dünyanın en büyük okyanusu hangisidir?",["Atlas Okyanusu","Hint Okyanusu","Büyük (Pasifik) Okyanus","Arktik Okyanusu"],2],
-["Coğrafya","Türkiye'de kaç coğrafi bölge bulunur?",["5","6","7","8"],2],
-["Coğrafya","Dünyanın en yüksek dağı hangisidir?",["K2","Everest","Kilimanjaro","Mont Blanc"],1],
-["Coğrafya","Kapadokya hangi bölgemizde yer alır?",["Ege","Akdeniz","İç Anadolu","Karadeniz"],2],
-["Coğrafya","Nil Nehri hangi kıtadadır?",["Asya","Afrika","Güney Amerika","Avrupa"],1],
-["Coğrafya","Türkiye'nin en büyük gölü hangisidir?",["Tuz Gölü","Van Gölü","Sapanca Gölü","Beyşehir Gölü"],1],
-["Coğrafya","Asya ile Avrupa'yı ayıran boğazlarımızdan biri hangisidir?",["Macellan","Hürmüz","İstanbul Boğazı","Cebelitarık"],2],
-["Coğrafya","En küçük kıta hangisidir?",["Avustralya","Avrupa","Antarktika","Güney Amerika"],0],
-["Bilim","Güneş sistemindeki en büyük gezegen hangisidir?",["Mars","Satürn","Jüpiter","Neptün"],2],
-["Bilim","Kızıl Gezegen olarak bilinen gezegen hangisidir?",["Venüs","Mars","Merkür","Uranüs"],1],
-["Bilim","Su normal basınçta kaç derecede kaynar?",["90°C","100°C","110°C","80°C"],1],
-["Bilim","Altının kimyasal sembolü nedir?",["Ag","Au","Fe","Cu"],1],
-["Bilim","Gümüşün kimyasal sembolü nedir?",["Ag","Au","Hg","Sn"],0],
-["Bilim","Demirin kimyasal sembolü nedir?",["Ir","Fe","Mg","Zn"],1],
-["Bilim","İnsan vücudundaki en büyük organ hangisidir?",["Karaciğer","Deri","Akciğer","Kalp"],1],
-["Bilim","Suyun kimyasal formülü nedir?",["CO2","H2O","NaCl","O2"],1],
-["Bilim","Bitkilerin güneş ışığıyla besin üretmesine ne ad verilir?",["Solunum","Fotosentez","Fermantasyon","Buharlaşma"],1],
-["Tarih","Ay'a ilk ayak basan astronot kimdir?",["Yuri Gagarin","Neil Armstrong","Buzz Aldrin","Michael Collins"],1],
-["Tarih","Uzaya çıkan ilk insan kimdir?",["Yuri Gagarin","Alan Shepard","Valentina Tereşkova","John Glenn"],0],
-["Tarih","Mona Lisa tablosunun ressamı kimdir?",["Michelangelo","Raphael","Leonardo da Vinci","Donatello"],2],
-["Tarih","Yazıyı bulan uygarlık hangisidir?",["Mısırlılar","Sümerler","Fenikeliler","Hititler"],1],
-["Tarih","İstanbul'un fethi hangi yıldadır?",["1453","1071","1299","1923"],0],
-["Tarih","Türkiye Cumhuriyeti hangi yıl ilan edilmiştir?",["1919","1920","1923","1938"],2],
-["Sanat & Kültür","İstiklal Marşı'nın şairi kimdir?",["Yahya Kemal","Mehmet Akif Ersoy","Namık Kemal","Ziya Gökalp"],1],
-["Sanat & Kültür","Küçük Prens eserinin yazarı kimdir?",["Jules Verne","Antoine de Saint-Exupéry","Victor Hugo","Albert Camus"],1],
-["Sanat & Kültür","Yıldızlı Gece tablosu kime aittir?",["Claude Monet","Vincent van Gogh","Salvador Dali","Pablo Picasso"],1],
-["Matematik & Genel","Bir günde kaç saniye vardır?",["43.200","86.400","24.000","144.000"],1],
-["Matematik & Genel","Bir üçgenin iç açıları toplamı kaç derecedir?",["90°","180°","270°","360°"],1],
-["Teknoloji","HTML neyin kısaltmasıdır?",["HyperText Markup Language","High Transfer Machine Logic","Home Tool Markup Link","Hyperlink Text Mode List"],0],
-["Doğa & Hayvanlar","En hızlı kara hayvanı hangisidir?",["Aslan","Çita","At","Geyik"],1],
-["Doğa & Hayvanlar","Uçabilen tek memeli hangisidir?",["Sincap","Yarasa","Baykuş","Penguen"],1],
-["Spor","Futbolda bir maç normal sürede kaç dakikadır?",["60","80","90","100"],2]
+["Coğrafya","Dünyanın en derin okyanus çukuru olan Mariana Çukuru hangi okyanusta yer alır?",["Atlas Okyanusu", "Hint Okyanusu", "Büyük Okyanus (Pasifik)", "Arktik Okyanusu"],2],
+["Coğrafya","Karasal iklimin en belirgin özellikleri arasında yer alan ve yıllık sıcaklık farkının en fazla olduğu şehir hangisidir?",["Ankara", "Erzurum", "Kars", "Sivas"],1],
+["Coğrafya","Hangi iki kıtayı birbirinden ayıran Ural Dağları, Rusya coğrafyasında doğal bir sınır oluşturur?",["Asya - Avrupa", "Afrika - Asya", "Kuzey Amerika - Güney Amerika", "Avrupa - Afrika"],0],
+["Coğrafya","Dünyanın en yüksek şelalesi olan Angel Şelalesi hangi ülkede yer alır?",["Brezilya", "Venezuela", "Arjantin", "Kanada"],1],
+["Coğrafya","Yüzölçümü bakımından dünyanın en küçük bağımsız devleti hangisidir?",["Monako", "San Marino", "Vatikan", "Liechtenstein"],2],
+["Coğrafya","Büyük İskender'in kurduğu ve antik dünyanın en önemli ticaret ve kültür merkezi olan İskenderiye kenti hangi ülkededir?",["Yunanistan", "Mısır", "Irak", "İran"],1],
+["Coğrafya","Orta Asya'da bulunan ve yanlış tarımsal sulama politikaları nedeniyle büyük ölçüde kuruyan kapalı havza gölü hangisidir?",["Van Gölü", "Hazar Denizi", "Aral Gölü", "Baykal Gölü"],2],
+["Coğrafya","Dünyanın en uzun sıradağları olan And Dağları hangi kıtada uzanmaktadır?",["Kuzey Amerika", "Güney Amerika", "Asya", "Afrika"],1],
+["Coğrafya","Hangi ülkenin kıyısı hem Karadeniz'e hem de Akdeniz'e (çeşitli boğazlar yoluyla) doğrudan bağlantılı değildir?",["Romanya", "Bulgaristan", "Macaristan", "Gürcistan"],2],
+["Coğrafya","Dünyanın en büyük ada ülkesi ve aynı zamanda en büyük adası hangisidir? (Ada olarak tek parça)",["Madagaskar", "Grönland", "İzlanda", "Sumatra"],1],
+["Coğrafya","Afrika kıtasının en yüksek dağı olan Kilimanjaro hangi ülkededir?",["Kenya", "Tanzanya", "Güney Afrika", "Etiyopya"],1],
+["Coğrafya","Dünyanın en tuzlu su kütlelerinden biri olan ve 'Ölü Deniz' (Lut Gölü) hangi iki ülke arasında yer alır?",["Mısır - İsrail", "Ürdün - İsrail", "Lübnan - Suriye", "Suudi Arabistan - Mısır"],1],
+["Coğrafya","Avrupa'nın en uzun nehri olan Volga Nehri hangi denize dökülür?",["Karadeniz", "Baltık Denizi", "Hazar Denizi", "Kuzey Denizi"],2],
+["Coğrafya","Bering Boğazı hangi iki ülkeyi ve kıtayı birbirinden ayırır?",["Rusya - ABD (Asya - Kuzey Amerika)", "Kanada - Grönland", "İngiltere - Fransa", "Japonya - Güney Kore"],0],
+["Coğrafya","Brezilya'nın başkenti Brasília şehrinden önce ülkenin en ünlü kenti ve eski başkenti hangisiydi?",["São Paulo", "Rio de Janeiro", "Salvador", "Belo Horizonte"],1],
+["Coğrafya","Dünyanın en kalabalık adası konumunda olan ve Endonezya'nın başkenti Cakarta'yı da barındıran ada hangisidir?",["Sumatra", "Cava (Java)", "Bali", "Sulawesi"],1],
+["Coğrafya","Avustralya'nın başkenti Sidney veya Melbourne değil, hangi şehirdir?",["Brisbane", "Perth", "Canberra", "Adelaide"],2],
+["Coğrafya","Dünyanın en büyük mercan resifi sistemi olan Büyük Bariyer Resifi hangi ülkenin açıklarındadır?",["Endonezya", "Filipinler", "Avustralya", "Meksika"],2],
+["Coğrafya","Magellan Boğazı hangi kıtanın güney ucunda yer alır?",["Afrika", "Güney Amerika", "Avustralya", "Asya"],1],
+["Coğrafya","Dünyanın en büyük çölü olan Antarktika hangi iklim sınıfına girer?",["Sıcak çöl", "Soğuk çöl / Kutup çölü", "Ilıman çöl", "Yarı kurak çöl"],1],
+["Coğrafya","Fransa ile İspanya sınırını oluşturan dağ silsilesi hangisidir?",["Alpler", "Pirene Dağları", "Apennin Dağları", "Karpat Dağları"],1],
+["Coğrafya","Kanada'nın en büyük eyaleti ve frankofon (Fransızca konuşulan) nüfusun çoğunlukta olduğu bölge hangisidir?",["Ontario", "British Columbia", "Quebec", "Alberta"],2],
+["Coğrafya","İskandinav Yarımadası'nda yer almayan ülke hangisidir?",["İsveç", "Norveç", "Finlandiya", "Danimarka"],3],
+["Coğrafya","Güneydoğu Asya'da yer alan ve topraklarının tamamı şehir devleti statüsünde olan gelişmiş ülke hangisidir?",["Singapur", "Tayland", "Malezya", "Brunei"],0],
+["Coğrafya","Dünyanın en derin tatlı su gölü olan ve dünya yüzeyindeki sıvı tatlı suyun yaklaşık yüzde 20'sini barındıran göl hangisidir?",["Superior Gölü", "Victoria Gölü", "Baykal Gölü", "Huron Gölü"],2],
+["Coğrafya","İtalya'nın ortasında yer alan ve dünyanın en eski cumhuriyetlerinden biri kabul edilen mikro devlet hangisidir?",["San Marino", "Andorra", "Liechtenstein", "Monako"],0],
+["Coğrafya","Uzak Doğu'da 'Yükselen Güneşin Ülkesi' olarak bilinen ülke hangisidir?",["Çin", "Güney Kore", "Japonya", "Vietnam"],2],
+["Coğrafya","Amazon Ormanları en çok hangi ülkede toprak bulundurur?",["Kolombiya", "Peru", "Brezilya", "Venezuela"],2],
+["Coğrafya","İran'ın başkenti Tahran'ın hemen kuzeyinde uzanan ve ülkenin en yüksek zirvesini (Demavend Dağı) barındıran dağ silsilesi hangisidir?",["Zagros Dağları", "Elburz Dağları", "Kafkas Dağları", "Pamir Dağları"],1],
+["Coğrafya","Atlas Okyanusu'nu Büyük Okyanus'a bağlayan yapay su yolu hangisidir?",["Süveyş Kanalı", "Panama Kanalı", "Kiel Kanalı", "Corinth Kanalı"],1],
+["Bilim","Genetik kodun temel yapı taşı olan DNA'nın ikili sarmal yapısını 1953 yılında çözen bilim insanları kimlerdir?",["Albert Einstein ve Max Planck", "James Watson ve Francis Crick", "Marie Curie ve Pierre Curie", "Charles Darwin ve Alfred Wallace"],1],
+["Bilim","Mutlak sıfır noktası sıcaklık ölçeğinde Celsius cinsinden kabaca hangi değere karşılık gelir?",["-273.15 °C", "-100 °C", "0 °C", "-459.67 °C"],0],
+["Bilim","Kuantum mekaniğinde belirsizlik ilkesini ortaya koyan ünlü fizikçi kimdir?",["Niels Bohr", "Erwin Schrödinger", "Werner Heisenberg", "Max Born"],2],
+["Bilim","Işığın uzaydaki boşlukta hızı yaklaşık olarak saniyede kaç kilometredir?",["150.000 km", "300.000 km", "450.000 km", "1.000.000 km"],1],
+["Bilim","Hücrenin enerji santrieli olarak bilinen organel hangisidir?",["Ribozom", "Mitokondri", "Golgi aygıtı", "Endoplazmik retikulum"],1],
+["Bilim","Periyodik tablonun babası olarak bilinen ve elementleri atom ağırlıklarına göre düzenleyen Rus kimyager kimdir?",["Antoine Lavoisier", "Dmitri Mendeleyev", "John Dalton", "Robert Boyle"],1],
+["Bilim","Evrenin genişlediğini gözlemleriyle kanıtlayan ve adını uzay teleskobuna veren astronom kimdir?",["Galileo Galilei", "Johannes Kepler", "Edwin Hubble", "Isaac Newton"],2],
+["Bilim","Radyaktiviteyi keşfeden ve iki farklı alanda Nobel Ödülü kazanan ilk kadın bilim insanı kimdir?",["Rosalind Franklin", "Marie Curie", "Lise Meitner", "Ada Lovelace"],1],
+["Bilim","İzafiyet (Görecelilik) teorisini öne süren fizik dâhisi kimdir?",["Nikola Tesla", "Albert Einstein", "Stephen Hawking", "Michael Faraday"],1],
+["Bilim","İnsan vücudunda en çok bulunan element kütle oranı bakımından hangisidir?",["Karbon", "Azot", "Oksijen", "Kalsiyum"],2],
+["Bilim","Su molekülünün kimyasal formülü nedir?",["CO2", "H2O", "NaCl", "NH3"],1],
+["Bilim","Fotosentez olayında bitkilerin güneş enerjisini emmesini sağlayan temel pigment hangisidir?",["Karoten", "Klorofil", "Ksantofil", "Antosiyanin"],1],
+["Bilim","Evrim teorisini 'Türlerin Kökeni' adlı eseriyle doğal seçilim yoluyla açıklayan doğa bilimci kimdir?",["Gregor Mendel", "Charles Darwin", "Jean-Baptiste Lamarck", "Louis Pasteur"],1],
+["Bilim","Atom çekirdeğinde bulunan pozitif yüklü alt atomik parçacık hangisidir?",["Elektron", "Nötron", "Proton", "Foton"],2],
+["Bilim","Kardiyovasküler sistemde temiz kanı kalpten vücuda taşıyan ana damar hangisidir?",["Toplardamar (Ven)", "Kılcal damar", "Aort (Atardamar)", "Lenf damarı"],2],
+["Bilim","Bakterileri ve mikroorganizmaları öldürmek için kullanılan ilk antibiyotik olan penisilini keşfeden bilim insanı kimdir?",["Alexander Fleming", "Louis Pasteur", "Edward Jenner", "Robert Koch"],0],
+["Bilim","Güneş sistemindeki en sıcak gezegen hangisidir?",["Merkür", "Venüs", "Mars", "Jüpiter"],1],
+["Bilim","Karadeliklerin etrafında ışığın dahi kaçamayacağı sınır bölgeye ne ad verilir?",["Tekillik", "Olay Ufku", "Akresyon Diski", "Kozmik Duvar"],1],
+["Bilim","Hangi kan grubu tüm kan gruplarına plazma veya alyuvar bağışında 'genel alıcı veya genel verici' olarak dikkat çeker (özellikle 0 Rh negatif)?",["0 Rh negatif", "AB Rh pozitif", "A Rh pozitif", "B Rh negatif"],0],
+["Bilim","Ses dalgalarının havadaki yayılma hızı 20 °C sıcaklıkta yaklaşık saniyede kaç metreciktir?",["343 metre", "1500 metre", "300.000 metre", "30 metre"],0],
+["Bilim","Hangi organımız vücuttaki zehirli maddeleri filtreleyerek üreye dönüştürür ve safra üretir?",["Böbrek", "Karaciğer", "Pankreas", "Dalak"],1],
+["Bilim","Evrende en bol bulunan element hangisidir?",["Helyum", "Hidrojen", "Oksijen", "Karbon"],1],
+["Bilim","Elektromanyetik indüksiyon yasasını bularak modern elektrik motorlarının temelini atan İngiliz fizikçi kimdir?",["James Clerk Maxwell", "Michael Faraday", "Alessandro Volta", "Andre-Marie Ampere"],1],
+["Bilim","Yerkürenin en iç katmanında yer alan ve katı demir-nikelden oluşan merkeze ne ad verilir?",["Manto", "Yer Kabuğu", "Çekirdek (Core)", "Astenosfer"],2],
+["Bilim","Biyolojide kalıtımın temel kanunlarını bezelyelerle yaptığı deneylerle keşfeden rahip/bilim insanı kimdir?",["Gregor Mendel", "Louis Pasteur", "Thomas Hunt Morgan", "Rosalind Franklin"],0],
+["Bilim","Yıldızların parlaklıklarını ve kadirlerini sınıflandıran ilk antik gökbilimci kimdir?",["Batlamyus", "Hipparkhos", "Ömer Hayyam", "El-Biruni"],1],
+["Bilim","Nörolojide beynin elektriksel aktivitelerini kaydetmeye yarayan tıbbi cihazın adı nedir?",["EKG", "EEG", "MR", "Röntgen"],1],
+["Bilim","Karasal ekosistemlerde azot döngüsünde temel rol oynayan bakteriler çoğunlukla hangi bitkilerin köklerinde bulunur?",["Baklagiller", "İğne yapraklılar", "Sulu meyveler", "Kaktüsler"],0],
+["Bilim","Işığın dalga teorisini savunan ve Huygens ilkesini geliştiren ünlü Hollandalı fizikçi ve matematikçi kimdir?",["Christiaan Huygens", "Blaise Pascal", "René Descartes", "Gottfried Wilhelm Leibniz"],0],
+["Bilim","Güneş'in enerji üretim mekanizmasının temelini oluşturan fiziksel süreç hangisidir?",["Nükleer Fisyon (Bölünme)", "Nükleer Füzyon (Kaynaşma)", "Kimyasal Yanma", "Radyoaktif Bozunma"],1],
+["Tarih","Osmanlı İmparatorluğu'nun kuruluş dönemi başkenti olan ve Bursa'dan önceki ilk idari merkezi hangisidir?",["İznik", "Söğüt / Bilecik", "Edirne", "İstanbul"],1],
+["Tarih","Fransız İhtilali hangi yıl gerçekleşmiştir?",["1683", "1789", "1848", "1914"],1],
+["Tarih","Anadolu'da kurulan ilk Türk beyliklerinden biri olan ve Malazgirt Savaşı sonrasında Erzurum civarında hüküm süren beylik hangisidir?",["Saltuklular", "Danişmendliler", "Artuklular", "Mengiüçlüler"],0],
+["Tarih","Antik Mısır medeniyetinde firavunlar için inşa edilen anıtsal mezarlara ne ad verilir?",["Ziggurat", "Piramit", "Kolezyum", "Obelisk"],1],
+["Tarih","Birinci Dünya Savaşı'nı resmi olarak sona erdiren ve Almanya'ya ağır şartlar dayatan antlaşma hangisidir?",["Lozan Antlaşması", "Versay Antlaşması", "Sevr Antlaşması", "Paris Antlaşması"],1],
+["Tarih","Roma İmparatorluğu'nu ikiye bölen 395 yılındaki paylaşımdan sonra Doğu Roma'nın (Bizans) başkenti neresiydi?",["Roma", "Atina", "Konstantinopolis (İstanbul)", "İskenderiye"],2],
+["Tarih","Mustafa Kemal Atatürk'ün Samsun'a çıkarak Kurtuluş Savaşı'nı başlattığı yıl hangisidir?",["1919", "1920", "1922", "1923"],0],
+["Tarih","Tarihte çivi yazısını bularak yazılı tarihi başlatan ilk uygarlık hangisidir?",["Sümerler", "Asurlular", "Babilliler", "Hititler"],0],
+["Tarih","Yavuz Sultan Selim'in Mısır Seferi sonucunda Osmanlı'ya geçen ve halifelik makamının sembolü olan kutsal emanetler hangi antlaşma veya olayla İstanbul'a getirilmiştir?",["Mercidabık Savaşı", "Ridaniye Savaşı ve Memluklülerin Yıkılışı", "Çaldıran Savaşı", "Amasya Görüşmeleri"],1],
+["Tarih","Orta Çağ'da Avrupa'da kilisenin ve derebeylerin baskısına karşı bilimin ve sanatın yeniden doğduğu döneme ne ad verilir?",["Reform", "Skolastik Dönem", "Rönesans", "Aydınlanma Çağı"],2],
+["Tarih","Türkiye Cumhuriyeti'nin ilk muhalefet partisi olan ve Kazım Karabekir, Rauf Orbay gibi isimlerce kurulan parti hangisidir?",["Cumhuriyet Halk Fıkrası", "Terakkiperver Cumhuriyet Fıkrası", "Serbest Cumhuriyet Fıkrası", "Amele Fırkası"],1],
+["Tarih","Babil Kralı Hammurabi tarafından hazırlanan ünlü kanunlar bütünü hangi prensibe dayanır?",["Mutlak eşitlik", "Kısas (göze göz, dişe diş)", "Yargı bağımsızlığı", "Sosyal devlet anlayışı"],1],
+["Tarih","1071 Malazgirt Savaşı'nda Bizans İmparatoru Romanos Diogenes'i mağlup eden Büyük Selçuklu hükümdarı kimdir?",["Tuğrul Bey", "Alparslan", "Melikşah", "Kılıçarslan"],1],
+["Tarih","Magna Carta Libertatum (Büyük Sözleşme) hangi İngiltere kralı döneminde imzalanmıştır?",["I. Elizabeth", "Kral John (Yurtsuz John)", "VIII. Henry", "Aslan Yürekli Richard"],1],
+["Tarih","Trablusgarp Savaşı'nda Mustafa Kemal hangi takma adla ve gazeteci kimliğiyle gizlice bölgeye giderek direnişi örgütlemiştir?",["Şerif Bey", "Mustafa Efendi", "Hamdi Bey", "Ahmet Cemal"],0],
+["Tarih","İstanbul'un Fethi (1453) hangi Osmanlı padişahının önderliğinde gerçekleştirilmiştir?",["I. Bayezid", "II. Murad", "Fatih Sultan Mehmet (II. Mehmed)", "Yavuz Sultan Selim"],2],
+["Tarih","Kurtuluş Savaşı'nda Batı Cephesi Komutanlığı yaparak büyük zaferler kazanan ve daha sonra cumhuriyetin ikinci cumhurbaşkanı olan devlet adamı kimdir?",["İsmet İnönü", "Fevzi Çakmak", "Kazım Karabekir", "Celal Bayar"],0],
+["Tarih","Mezopotamya'da 'tarihin ilk yazılı kanunlarını' çıkaran Sümer kralı kimdir?",["Urgakina", "Hammurabi", "Gılgamış", "Sargon"],0],
+["Tarih","II. Dünya Savaşı sırasında Normandiya Çıkarması hangi yıl gerçekleşmiştir?",["1941", "1943", "1944", "1945"],2],
+["Tarih","Anadolu Selçuklu Devleti'nin başkenti olan ve Haçlı Seferleri sırasında bir süre geçici başkentlik yapan şehir hangisidir?",["Konya", "İznik", "Sivas", "Kayseri"],1],
+["Tarih","1923 yılında ilan edilen İzmir İktisat Kongresi'nde kabul edilen ekonomik kararların temel belgesi ne olarak adlandırılır?",["Misak-ı Millî", "Misak-ı İktisadî (Ekonomi Antı)", "Teşkilat-ı Esasiye", "Takrir-i Sükûn"],1],
+["Tarih","Roma Cumhuriyeti'nin son döneminde diktatör ilan edilen ve suikasta kurban giden ünlü lider kimdir?",["Julius Caesar (Sezar)", "Augustus", "Marcus Antonius", "Neron"],0],
+["Tarih","Türk tarihinin ilk yazılı belgeleri olan Orhun Yazıtları (Kitabeleri) hangi devlet adına dikilmiştir?",["Uygur Kağanlığı", "Göktürk Kağanlığı", "Avar Kağanlığı", "Hun İmparatorluğu"],1],
+["Tarih","1912-1913 yıllarında gerçekleşen Balkan Savaşları sonucunda kaybedilen ve Osmanlı'nın Batı sınırının çekildiği nehir hangisidir?",["Tunus Nehri", "Meriç Nehri", "Karasu", "Aras Nehri"],1],
+["Tarih","Yunan mitolojisinden esinlenerek Truva Savaşı'nın anıldığı antik destanları yazan ozan kimdir?",["Homeros", "Hesiodos", "Virgilius", "Sofokles"],0],
+["Tarih","Osmanlı Devleti'nde'Lale Devri'ni sona erdiren ve Patrona Halil'in liderlik ettiği ayaklanma hangi yıldır?",["1730", "1703", "1750", "1807"],0],
+["Tarih","ABD'nin bağımsızlık bildirgesinin kaleme alındığı ve kolonilerin İngiltere'den ayrıldığını ilan ettiği yıl hangisidir?",["1776", "1789", "1812", "1865"],0],
+["Tarih","Hitit İmparatorluğu ile Mısır arasında imzalanan ve tarihin bilinen ilk yazılı antlaşması olan metin hangisidir?",["Kadeş Antlaşması", "Zugba Antlaşması", "Apameia Antlaşması", "Passarowitz Antlaşması"],0],
+["Tarih","Mustafa Kemal Atatürk'ün 'Geldikleri gibi giderler' sözünü söylediği İstanbul'daki demir atma yeri/semt hangisidir?",["Haydarpaşa Garı", "Sirkeci Garı", "Galata Rıhtımı / Salacak", "Dolmabahçe önleri"],2],
+["Tarih","Bizans İmparatorluğu'nun en parlak dönemini yaşatan ve Ayasofya'yı inşa ettiren imparator kimdir?",["Konstantin", "Justinianus (I. Justinianus)", "Herakleios", "Theodosius"],1],
+["Edebiyat ve Sanat","Leonardo da Vinci'nin ünlü eseri Mona Lisa tablosu hangi müzede sergilenmektedir?",["British Museum", "Louvre Müzesi", "Uffizi Galerisi", "Prado Müzesi"],1],
+["Edebiyat ve Sanat","Türk edebiyatında ilk psikolojik roman denemesi olan 'Eylül' adlı eserin yazarı kimdir?",["Halit Ziya Uşaklıgil", "Mehmet Rauf", "Namık Kemal", "Yakup Kadri Karaosmanoğlu"],1],
+["Edebiyat ve Sanat","Vincent van Gogh'un çalkantılı gökyüzünü ve gece manzarasını tasvir ettiği ünlü tablosunun adı nedir?",["Yıldızlı Gece", "Çığlık", "Guernica", "Belleğin Azmi"],0],
+["Edebiyat ve Sanat","Dünya edebiyatının en önemli eserlerinden biri olan 'Suç ve Ceza' romanının yazarı Rus yazar kimdir?",["Lev Tolstoy", "Fyodor Dostoyevski", "Anton Çehov", "Maksim Gorki"],1],
+["Edebiyat ve Sanat","Heykel sanatında 'Musa' ve 'Davut' heykelleri ile Vatikan'daki Sistina Şapeli tavan fresklerini yapan Rönesans dâhisi kimdir?",["Michelangelo Buonarroti", "Donatello", "Rafael Sanzio", "Giotto"],0],
+["Edebiyat ve Sanat","Türk tiyatrosunun ilk yazılı oyunu olan ve Şinasi tarafından kaleme alınan eser hangisidir?",["Vatan yahut Silistre", "Şair Evlenmesi", "Cezmi", "Telli Saçlı"],1],
+["Edebiyat ve Sanat","Pablo Picasso'nun İspanya İç Savaşı sırasındaki Guernica katliamını anlattığı sanat akımı hangisidir?",["Empresyonizm", "Kübizm", "Sürrealizm", "Romantizm"],1],
+["Edebiyat ve Sanat","Victor Hugo'nun kaleme aldığı, Jean Valjean karakterinin ömrünü anlatan ünlü roman hangisidir?",["Notre Dame'ın Kamburu", "Sefiller", "Monte Kristo Kontu", "Kırmızı ve Siyah"],1],
+["Edebiyat ve Sanat","İtalyan şair Dante Alighieri'nin İlahi Komedya adlı eserinde cehennem, araf ve cennet yolculuğunda ona rehberlik eden antik ozan kimdir?",["Homeros", "Virgilius", "Ovidius", "Horatius"],1],
+["Edebiyat ve Sanat","Türk edebiyatında 'Saatleri Ayarlama Enstitüsü' romanıyla modernizmin öncülerinden olan usta yazar kimdir?",["Ahmet Hamdi Tanpınar", "Oğuz Atay", "Peyami Safa", "Orhan Pamuk"],0],
+["Edebiyat ve Sanat","Salvador Dalí'nin eriyen saatleri resmettiği ve sürrealizmin başyapıtlarından sayılan tablosunun adı nedir?",["Belleğin Azmi (Eriyen Saatler)", "İnci Küpeli Kız", "Büyük Mastürbatör", "Avignonlu Kızlar"],0],
+["Edebiyat ve Sanat","Franz Kafka'nın sabah uyandığında kendini dev bir böceğe dönüşmüş bulan Gregor Samsa'yı anlattığı eseri hangisidir?",["Dava", "Şato", "Dönüşüm", "Milena'ya Mektuplar"],2],
+["Edebiyat ve Sanat","Türk halk edebiyatının en önemli ozanlarından biri olan, 'Benim Sadık Yarim Kara Topraktır' dizelerinin sahibi halk ozanı kimdir?",["Pir Sultan Abdal", "Köroğlu", "Aşık Veysel", "Karacaoğlan"],2],
+["Edebiyat ve Sanat","Müzik tarihinde dokuz senfoni yazdıktan sonra sağır olmasına rağmen başyapıtlar üreten Alman besteci kimdir?",["Johann Sebastian Bach", "Wolfgang Amadeus Mozart", "Ludwig van Beethoven", "Frédéric Chopin"],2],
+["Edebiyat ve Sanat","Yakup Kadri Karaosmanoğlu'nun Osmanlı'dan Cumhuriyet'e geçiş sürecindeki aydın-halk çatışmasını işlediği ünlü romanı hangisidir?",["Yaban", "Kiralık Konak", "Sokak", "Ankara"],0],
+["Edebiyat ve Sanat","Johannes Vermeer'in simgeleşmiş tablosu olan ve genç bir kızı resmeden eser hangisidir?",["İnci Küpeli Kız", "Sütçü Kadın", "Mavi Elbiseli Kız", "Gecenin Bekçisi"],0],
+["Edebiyat ve Sanat","William Shakespeare'in 'Olmak ya da olmamak, işte bütün mesele bu' repliği hangi oyununda yer alır?",["Macbeth", "Othello", "Hamlet", "Kral Lear"],2],
+["Edebiyat ve Sanat","Orhan Pamuk'un Nobel Edebiyat Ödülü almasında büyük pay sahibi olan, İstanbul'daki eski bir dükkanı ve aşkı anlatan romanı hangisidir?",["Kara Kitap", "Benim Adım Kırmızı", "Masumiyet Müzesi", "Cevdet Bey ve Oğulları"],2],
+["Edebiyat ve Sanat","Barok müziğin en büyük ustalarından biri olan ve 'Brandenburg Konçertoları'nı bestelemiş Alman müzisyen kimdir?",["Antonio Vivaldi", "Johann Sebastian Bach", "George Frideric Handel", "Joseph Haydn"],1],
+["Edebiyat ve Sanat","Türk resim sanatının en önemli eserlerinden biri olan ve bir kaplumbağayı izleyen dervişi betimleyen 'Kaplumbağa Terbiyecisi' tablosunun ressamı kimdir?",["Osman Hamdi Bey", "Şeker Ahmet Paşa", "Hoca Ali Rıza", "İbrahim Çallı"],0],
+["Edebiyat ve Sanat","Gabriel García Márquez'in büyücü gerçekçilik akımının başyapıtı kabul edilen ve Buendía ailesini anlatan romanı hangisidir?",["Kolera Günlerinde Aşk", "Yüzyıllık Yalnızlık", "Kırmızı Pazartesi", "Albaya Mektup Yok"],1],
+["Edebiyat ve Sanat","Heykel sanatında mermere adeta can veren, Roma'daki 'Azize Teresa'nın Vecdi' eserinin barok dönem sanatçısı kimdir?",["Bernini", "Donatello", "Rodin", "Canova"],0],
+["Edebiyat ve Sanat","Oğuz Atay'ın Türk edebiyatında postmodern romanın miladı sayılan, Selim Işık ve Turgut Özben'i merkeze alan dev eseri hangisidir?",["Tehlikeli Oyunlar", "Tutunamayanlar", "Bir Bilim Adamının Romanı", "Korkuyu Beklerken"],1],
+["Edebiyat ve Sanat","Claude Monet'nin empresyonizm akımına adını veren ünlü tablosunun tam adı nedir?",["İzlenim, Gün Doğumu", "Nilüferler", "Rouen Katedrali", "Gelincikler"],0],
+["Edebiyat ve Sanat","Cengiz Aytmatov'un insani değerleri, dostluğu ve bir lokomotifçinin dramını anlattığı ünlü romanı hangisidir?",["Selvi Boylum Al Yazmalım", "Gün Olur Asra Bedel", "Toprak Ana", "Cemile"],1],
+["Edebiyat ve Sanat","İtalyan Rönesansının dev mimar ve ressamlarından olan, Atina Okulu freskinin yaratıcısı kimdir?",["Rafael Sanzio", "Leonardo da Vinci", "Michelangelo", "Titian"],0],
+["Edebiyat ve Sanat","Reşat Nuri Güntekin'in Anadolu'nun çeşitli yerlerinde öğretmenlik yapan idealist Feride'nin hayatını anlattığı ünlü romanı hangisidir?",["Yaprak Dökümü", "Çalıkuşu", "Yeşil Gece", "Acımak"],1],
+["Edebiyat ve Sanat","Bale repertuarının en ünlü eserlerinden biri olan, Çaykovski'nin bestelediği ve bir prensesin kuğuya dönüştürüldüğü bale eseri hangisidir?",["Fındıkkıran", "Kuğu Gölü", "Uyuyan Güzel", "Giselle"],1],
+["Edebiyat ve Sanat","Homer'in İlyada destanında adı geçen ve Truva Savaşı'nda Akhilleus'un en büyük rakibi olan Truvalı kahraman kimdir?",["Hektor", "Paris", "Agamemnon", "Odysseus"],0],
+["Edebiyat ve Sanat","Ahmet Hamdi Tanpınar'ın rüya, zaman ve musiki temalarını işlediği, başrolünde İhsan ve Mümtaz'ın olduğu roman hangisidir?",["Huzur", "Sahnenin Dışındakiler", "Mahur Beste", "Aydaki Kadın"],0],
+["Felsefe","Felsefe tarihinde 'Düşünüyorum, o halde varım' (Cogito, ergo sum) sözüyle bilinen rasyonalist filozof kimdir?",["İmmanuel Kant", "René Descartes", "John Locke", "David Hume"],1],
+["Felsefe","Antik Yunan'da 'Mağara Alegorisi'ni öne sürerek gerçeklik ve algı kavramlarını irdeleyen filozof kimdir?",["Sokrat", "Platon (Eflatun)", "Aristoteles", "Epikuros"],1],
+["Felsefe","Ahlak felsefesinde 'Kesin Buyruk' (Kategorik Imperatif) kavramını geliştiren Alman Aydınlanma filozofu kimdir?",["Friedrich Nietzsche", "İmmanuel Kant", "Arthur Schopenhauer", "Karl Marx"],1],
+["Felsefe","Bireyin kendi özünü ve varoluşunu kendi seçimleriyle kendisinin yarattığını savunan akım hangisidir?",["Pozitivizm", "Varoluşçuluk (Egzistansiyalizm)", "Rasyonalizm", "Empirizm"],1],
+["Felsefe","Siyaset felsefesinde 'İnsan insanın kurdudur' (Homo homini lupus) diyerek toplumsal sözleşme teorisini savunan filozof kimdir?",["John Locke", "Jean-Jacques Rousseau", "Thomas Hobbes", "Montesquieu"],2],
+["Felsefe","Bilginin deneyden geldiğini savunan deneyci (empirist) filozoflar arasında aşağıdakilerden hangisi yer alır?",["René Descartes", "John Locke", "Platon", "Spinoza"],1],
+["Felsefe","Buda'nın (Siddhartha Gautama) öğretisinde acı ve ıstırabın sona erdirilmesi için takip edilmesi gereken yola ne ad verilir?",["Sekiz Aşamalı Asil Yol", "Nirvana Çemberi", "Karma Yasası", "Dharma Kanunu"],0],
+["Felsefe","Friedrich Nietzsche'nin eserlerinde bahsettiği, geleneksel ahlakı aşarak kendi değerlerini yaratan insan modeline ne ad verilir?",["Übermensch (Üstün İnsan)", "Rasyonel Birey", "Stoacı Bilge", "Yabancılaşmış Öz"],0],
+["Felsefe","Antik Yunan'da çileciliği, toplumsal normları reddetmeyi ve doğaya uygun yaşamayı savunan Diyojen'in akımı hangisidir?",["Stoacılık", "Kinikçilik (Sinisizm)", "Epikürcülük", "Şüphecilik (Skeptisizm)"],1],
+["Felsefe","Karl Marx'ın tarih ve toplum anlayışının temelini oluşturan felsefi yöntem hangisidir?",["Diyalektik İdealizm", "Tarihsel Materyalizm", "Fenomenoloji", "Pragmatizm"],1],
+["Felsefe","Bütün bilgilerin kuşkulu olduğunu ve mutlak bilgiye ulaşılamayacağını savunan felsefi akım hangisidir?",["Dogmatizm", "Skeptisizm (Şüphecilik)", "Realizm", "Kritisizm"],1],
+["Felsefe","Ahlaki erdemin aşırılıklar ile eksiklikler arasındaki 'orta yol' (Golden Mean) olduğunu savunan antik filozof kimdir?",["Platon", "Aristoteles", "Sokrates", "Epikuros"],1],
+["Felsefe","Felsefede 'Görüngübilim' (Fenomenoloji) akımının kurucusu kabul edilen Alman filozof kimdir?",["Martin Heidegger", "Edmund Husserl", "Jean-Paul Sartre", "Karl Jaspers"],1],
+["Felsefe","Faydacılık (Utilitarizm) akımının öncülerinden olan, 'En büyük mutluluk en çok sayıda insan içindir' ilkesini savunan filozof kimdir?",["Jeremy Bentham", "Thomas Hobbes", "David Hume", "Baruch Spinoza"],0],
+["Felsefe","Doğal haklar doktriniyle mülkiyet, yaşam ve özgürlük haklarını savunan, liberalizmin babası kabul edilen İngiliz filozof kimdir?",["Thomas Hobbes", "John Locke", "Adam Smith", "Edmund Burke"],1],
+["Felsefe","Stoacılık felsefesinin en önemli Romalı temsilcilerinden biri olan, aynı zamanda imparatorluk yapmıştır?",["Marcus Aurelius", "Nero", "Augustus", "Caligula"],0],
+["Felsefe","Baruch Spinoza'nın tanrı ile doğayı bir tuttuğu panteist felsefi yaklaşımı ifade eden terim hangisidir?",["Düalist Panteizm", "Deizm", "Panteizm (Cosmotheism / Deus sive Natura)", "Agnostisizm"],2],
+["Felsefe","Orta Çağ felsefesinde inanç ile akımı uzlaştırmaya çalışan, kilise okullarında gelişen felsefi akım hangisidir?",["Skolastik", "Hümanizm", "Rönesans Felsefesi", "Aydınlanma"],0],
+["Felsefe","Jean-Paul Sartre'ın varoluşçuluk felsefesini özetleyen temel önermesi nedir?",["Varoluş özden önce gelir", "Öz varoluştan önce gelir", "Tanrı öldü", "Bilgi güçtür"],0],
+["Felsefe","Bilimsel teorilerin yanlışlanabilir olması gerektiğini öven modern bilim felsefecisi kimdir?",["Thomas Kuhn", "Karl Popper", "Paul Feyerabend", "Imre Lakatos"],1],
+["Felsefe","Geniş anlamda 'pratik olanın doğru olduğu' fikrini savunan Amerikan felsefi akımı hangisidir?",["Pragmatizm", "Varoluşçuluk", "Pozitivizm", "Egzistansiyalizm"],0],
+["Felsefe","Antik Çin'de doğayla uyum, dengenin ve 'Yin-Yang' ilkesinin temel alındığı felsefi/dini gelenek hangisidir?",["Konfüçyüsçülük", "Taoizm", "Budizm", "Şintoizm"],1],
+["Felsefe","Arthur Schopenhauer'in felsefesinde evreni yöneten kör, akılsız ve tatminsiz temel ilke olarak tanımladığı kavram nedir?",["Akıl", "İrade (İstek)", "Madde", "Ruh"],1],
+["Felsefe","Grekçe 'hiçlik' anlamına gelen ve hiçbir ahlaki veya toplumsal kuralın geçerli olmadığını savuran felsefi yaklaşım hangisidir?",["Nihilizm", "Anarşizm", "Absürdizm", "Solipsizm"],0],
+["Felsefe","Albert Camus'nün insan yaşamının anlamsızlığı karşısındaki tutumu tanımlamak için kullandığı mitolojik figür kimdir?",["Prometheus", "Sizifos", "Tantalos", "Atlas"],1],
+["Felsefe","Descartes'ın zihin ile bedenin ayrı tözler olduğunu savunduğu felsefi görüşe ne ad verilir?",["Monizm", "Düalizm", "Pluralizm", "Materyalizm"],1],
+["Felsefe","Bilimsel devrimlerin yapısını ve 'paradigma' değişimlerini inceleyen bilim felsefecisi kimdir?",["Karl Popper", "Thomas Kuhn", "Auguste Comte", "Bertrand Russell"],1],
+["Felsefe","Sokrates'in karşısındakine sorular sorarak bildiğini sandığı bilgileri aslında bilmediğini fark ettirdiği yöntemin adı nedir?",["İroni ve Maiotik (Doğurtma)", "Diyalektik Sentez", "Analitik Çözümleme", "Fenomenolojik İndirgeme"],0],
+["Felsefe","Hangi filozof 'Gözlemlenemeyen hiçbir şeye inanamayız' diyerek pozitivizmin temellerini atmıştır?",["Auguste Comte", "Karl Marx", "John Stuart Mill", "Herbert Spencer"],0],
+["Felsefe","İnsan zihninin doğuştan boş bir levha (Tabula Rasa) olduğunu savunan filozof kimdir?",["Descartes", "John Locke", "Platon", "Leibniz"],1],
+["Ekonomi ve Politika","Modern ekonominin babası kabul edilen ve 'Milletlerin Zenginliği' eserini yazan iktisatçı kimdir?",["Karl Marx", "Adam Smith", "David Ricardo", "John Maynard Keynes"],1],
+["Ekonomi ve Politika","Bir ülkede belirli bir dönemde üretilen tüm nihai mal ve hizmetlerin piyasa değerine ne ad verilir?",["GSYH (Gayri Safi Yurt İçi Hasıla)", "Enflasyon Oranı", "Cari İşlemler Açığı", "Net Milli Gelir"],0],
+["Ekonomi ve Politika","Uluslararası Para Fonu'nun yaygın kısaltması olan ve küresel finansal istikrarı denetleyen kurum hangisidir?",["WB", "IMF", "WTO", "OECD"],1],
+["Ekonomi ve Politika","Büyük Buhran döneminde devlet müdahalesini ve talebe dayalı ekonomik politikaları savunan ünlü İngiliz iktisatçı kimdir?",["Milton Friedman", "John Maynard Keynes", "Friedrich Hayek", "Adam Smith"],1],
+["Ekonomi ve Politika","Uluslararası ticaretin serbestleştirilmesini ve gümrük tarifelerinin azaltılmasını düzenleyen küresel ticaret örgütü hangisidir?",["WTO (Dünya Ticaret Örgütü)", "OPEC", "NATO", "WHO"],0],
+["Ekonomi ve Politika","Para arzının aşırı artması sonucu genel fiyat düzeyinin sürekli ve hızla yükselmesi durumuna ne ad verilir?",["Deflasyon", "Enflasyon", "Stagflasyon", "Devalüasyon"],1],
+["Ekonomi ve Politika","Avrupa Birliği'nin ortak para birimi olan Euro'yu kullanan ülkelerin oluşturduğu ekonomik ve parasal birliğe ne ad verilir?",["Euro Bölgesi", "Schengen Bölgesi", "Avrupa Konseyi", "G-7"],0],
+["Ekonomi ve Politika","Ekonomide hem yüksek enflasyonun hem de ekonomik durgunluğun (işsizliğin) aynı anda görülmesi durumunu ifade eden terim hangisidir?",["Reflasyon", "Stagflasyon", "Devalüasyon", "Disflasyon"],1],
+["Ekonomi ve Politika","Karl Marx ve Friedrich Engels'in kaleme aldığı, işçi sınıfının kapitalizme karşı mücadelesini anlatan temel manifesto hangisidir?",["Kapital", "Komünist Manifesto", "Ekonominin İlkeleri", "Milletlerin Zenginliği"],1],
+["Ekonomi ve Politika","Petrol ihraç eden ülkelerin dünya petrol fiyatlarını ve üretim kotalarını belirlemek amacıyla kurduğu uluslararası kuruluş hangisidir?",["OPEC", "OECD", "G20", "IMF"],0],
+["Ekonomi ve Politika","Monetarist (paraacılık) iktisat okulunun kurucusu olan ve serbest piyasa ekonomisini savunan Nobel ödüllü iktisatçı kimdir?",["John Maynard Keynes", "Milton Friedman", "Joseph Stiglitz", "Paul Krugman"],1],
+["Ekonomi ve Politika","Bir ülkenin merkez bankasının para politikasını yürütürken kullandığı temel araçlardan biri olan ve bankalara uyguladığı borç verme faizine ne denir?",["Politika Faizi", "Stopaj", "KDV", "Reeskont Oranı"],0],
+["Ekonomi ve Politika","Siyaset biliminde devletin yasama, yürütme ve yargı erklerinin birbirinden ayrı olması gerektiğini savunan kuvvetler ayrılığı teorisini sistemleştiren düşünür kimdir?",["Thomas Hobbes", "Montesquieu", "Jean-Jacques Rousseau", "Voltaire"],1],
+["Ekonomi ve Politika","Uluslararası ilişkilerde devletlerin çıkarlarını güç ve güvenlik ekseninde ele alan ana akım teori hangisidir?",["Liberalizm", "Realizm (Gerçekçilik)", "Konstrüktivizm", "Marksizm"],1],
+["Ekonomi ve Politika","Bir ülkenin para biriminin diğer yabancı para birimleri karşısında resmi olarak değer kaybettirilmesine ne denir?",["Revalüasyon", "Devalüasyon", "Enflasyon", "Deflasyon"],1],
+["Ekonomi ve Politika","Gelişmiş ve gelişmekte olan en büyük 20 ekonomiyi bir araya getiren uluslararası platformun adı nedir?",["G7", "G20", "BRICS", "OECD"],1],
+["Ekonomi ve Politika","Avrupa Birliği'nin kurucu antlaşması olarak kabul edilen ve 1992 yılında imzalanan antlaşma hangisidir?",["Roma Antlaşması", "Maastricht Antlaşması", "Lizbon Antlaşması", "Nice Antlaşması"],1],
+["Ekonomi ve Politika","Serbest piyasa ekonomisinin en önemli savunucularından olan Avusturya Okulu'nun önde gelen temsilcilerinden, 'Kölelik Yolu' kitabının yazarı kimdir?",["Friedrich Hayek", "John Maynard Keynes", "Karl Marx", "Adam Smith"],0],
+["Ekonomi ve Politika","Bir ülkenin ithalatının ihracatından fazla olması durumunda ortaya çıkan ekonomik duruma ne ad verilir?",["Cari Fazla", "Dış Ticaret Açığı", "Bütçe Fazlası", "Enflasyonist Baskı"],1],
+["Ekonomi ve Politika","Küresel iklim değişikliğiyle mücadele amacıyla imzalanan ve sera gazı emisyonlarının azaltılmasını hedefleyen protokol hangisidir?",["Kyoto Protokolü", "Cenevre Sözleşmesi", "Montreal Protokolü", "Paris Anlaşması (veya Kyoto Protokolü ilk kapsam)"],0],
+["Ekonomi ve Politika","Siyaset bilimi literatüründe halkın kendi kendini yönettiği, özgür seçimlerin ve hukukun üstünlüğünün olduğu rejim türü hangisidir?",["Otokrasi", "Oligarşi", "Demokrasi", "Teokrasi"],2],
+["Ekonomi ve Politika","Dünya Bankası grubunun ana hedefi küresel çapta neyi ortadan kaldırmaktır?",["Nükleer silahları", "Aşırı yoksulluğu", "Enflasyonu", "Sınır anlaşmazlıklarını"],1],
+["Ekonomi ve Politika","Bir mal veya hizmetin fiyatı arttığında ona olan talebin azalmasını ifade eden temel ekonomik kural hangisidir?",["Arz Yasası", "Talep Kanunu", "Gresham Kanunu", "Malthus Teorisi"],1],
+["Ekonomi and Politika","Brezilya, Rusya, Hindistan, Çin ve Güney Afrika'nın oluşturduğu ekonomik bloğun kısa adı nedir?",["NAFTA", "BRICS", "ASEAN", "MERCOSUR"],1],
+["Ekonomi ve Politika","Thomas Malthus'un nüfus teorisine göre nüfus hangi oranda artarken gıda kaynakları hangi oranda artar?",["Geometrik artış / Aritmetik artış", "Aritmetik artış / Geometrik artış", "Doğrusal / Üstel", "Sabit / Değişken"],0],
+["Ekonomi ve Politika","Bir ülkenin merkez bankasının piyasadan döviz veya tahvil alarak para arzını artırması veya azaltması hangi politikaya girer?",["Maliye Politikası", "Para Politikası (Moneter Politika)", "Sanayi Politikası", "Tarım Politikası"],1],
+["Ekonomi ve Politika","Devletin kamu harcamalarını ve vergi oranlarını ayarlayarak ekonomiyi yönlendirmeye çalışması hangi politikadır?",["Para Politikası", "Maliye Politikası (Fiscal Policy)", "Dış Ticaret Politikası", "Gelirler Politikası"],1],
+["Ekonomi ve Politika","Uluslararası hukukun temelini oluşturan ve devletler arası ilişkileri düzenleyen ilk modern barış antlaşması hangisidir?",["Westphalia Barışı", "Viyana Kongresi", "Versay Antlaşması", "Utrecht Antlaşması"],0],
+["Ekonomi ve Politika","Girişimciliğin, özel mülkiyetin ve serbest rekabetin esas olduğu ekonomik sistem hangisidir?",["Sosyalizm", "Kapitalizm", "Komünizm", "Feodalizm"],1],
+["Ekonomi ve Politika","Bir ülkenin merkez bankasında tutulan altın ve döviz rezervlerinin uluslararası ödemelerde kullanılan toplam gücüne ne denir?",["Rezerv Para", "Döviz Rezervi / Brüt Rezerv", "Sermaye Birikimi", "Portföy Yatırımı"],1],
+["Teknoloji","Dünya çapında ağın (WWW - World Wide Web) mucidi olarak bilinen Britanyalı bilgisayar bilimcisi kimdir?",["Bill Gates", "Steve Jobs", "Tim Berners-Lee", "Alan Turing"],2],
+["Teknoloji","Modern bilgisayar bilimi ve yapay zekanın babası sayılan, Enigma şifresini çözen İngiliz matematikçi kimdir?",["John von Neumann", "Alan Turing", "Claude Shannon", "Charles Babbage"],1],
+["Teknoloji","Yapay zekanın bir makinenin insanla sohbet ederken insan gibi davranıp davranamayacağını test eden ünlü deneyin adı nedir?",["Turing Testi", "Turing Makinesi", "Lovelace Testi", "Von Neumann Mimarisi"],0],
+["Teknoloji","Blokzincir (Blockchain) teknolojisinin ve ilk kripto para birimi Bitcoin'in yaratıcısı olarak bilinen gizemli kişi veya grubun adı nedir?",["Satoshi Nakamoto", "Vitalik Buterin", "Linus Torvalds", "Tim Cook"],0],
+["Teknoloji","Linux işletim sistemi çekirdeğini (kernel) geliştiren Finlandiyalı yazılımcı kimdir?",["Richard Stallman", "Linus Torvalds", "Bjarne Stroustrup", "James Gosling"],1],
+["Teknoloji","Kuantum bilgisayarların klasik bilgisayarlardan temel farkı olan ve aynı anda hem 0 hem 1 olabilen veri birimine ne ad verilir?",["Bit", "Qubit (Kuantum Bit)", "Byte", "Nanobor"],1],
+["Teknoloji","Yapay zeka modellerinin veri içindeki kalıpları öğrenmek için kullandığı çok katmanlı yapay sinir ağları yaklaşımına ne denir?",["Derin Öğrenme (Deep Learning)", "Veri Madenciliği", "Bulut Bilişim", "Algoritmik Sıralama"],0],
+["Teknoloji","Uzay araçlarının yörünge hesaplamalarında ve ilk programlanabilir mekanik hesap makinesini tasarlayan 19. yüzyıl matematikçisi kimdir?",["Ada Lovelace", "Marie Curie", "Hedy Lamarr", "Rosalind Franklin"],0],
+["Teknoloji","İnternet protokollerinin temelini oluşturan ve paket anahtarlamalı ağların atası olan ABD Savunma Bakanlığı projesinin adı nedir?",["ARPANET", "DARPANET", "MILNET", "NSFNET"],0],
+["Teknoloji","Nesnelerin İnterneti (IoT) kavramı kısaca neyi ifade eder?",["Cihazların internet üzerinden birbirleriyle veri paylaşmasını", "Sadece akıllı telefonları", "Kuantum interneti", "Fiber optik kabloları"],0],
+["Teknoloji","Yapay zeka alanında büyük dil modellerinin (LLM) temelini oluşturan mimari yapı hangisidir?",["Transformer Mimarisi", "Convolutional Neural Network", "Recurrent Neural Network", "Perceptron"],0],
+["Teknoloji","Elektrikli otomobil devi Tesla'nın ve uzay şirketi SpaceX'in kurucu CEO'su kimdir?",["Jeff Bezos", "Elon Musk", "Mark Zuckerberg", "Satya Nadella"],1],
+["Teknoloji","Açık kaynak kodlu projelerin barındırıldığı ve geliştiricilerin ortak çalıştığı en büyük küresel platformun adı nedir?",["GitHub", "GitLab", "Bitbucket", "Stack Overflow"],0],
+["Teknoloji","Verilerin merkezi bir sunucu yerine ağdaki düğümler arasında dağıtık olarak saklandığı teknoloji hangisidir?",["Bulut Bilişim", "Merkeziyetçi Veritabanı", "Dağıtık Defter Teknolojisi (Blockchain)", "Mainframe"],2],
+["Teknoloji","Yarı iletken endüstrisinin kalbi olan silikon çiplerin üretiminde kullanılan en gelişmiş litografi teknolojisine sahip Hollandalı firma hangisidir?",["ASML", "TSMC", "Intel", "Qualcomm"],0],
+["Teknoloji","Wi-Fi teknolojisinin temelini oluşturan frekans atlamalı yayılı spektrum patenti kime aittir?",["Hedy Lamarr ve George Antheil", "Nikola Tesla ve Thomas Edison", "Marconi", "Alexander Graham Bell"],0],
+["Teknoloji","Gelecekte yapay zekanın insan zekasını fersah fersah aşacağı öngörülen dönüm noktasına ne ad verilir?",["Singülarite (Tekillik)", "Kuantum Sıçraması", "Büyük Patlama", "Dijital Çöküş"],0],
+["Teknoloji","C++ programlama dilini geliştiren Danimarkalı bilgisayar bilimcisi kimdir?",["Dennis Ritchie", "Bjarne Stroustrup", "Guido van Rossum", "James Gosling"],1],
+["Teknoloji","Python programlama dilinin yaratıcısı olan Hollandalı yazılımcı kimdir?",["Guido van Rossum", "Rasmus Lerdorf", "Yukihiro Matsumoto", "Brendan Eich"],0],
+["Teknoloji","Uzay keşiflerinde kullanılan James Webb Uzay Teleskobu temel olarak hangi tayf bölgesinde gözlem yapmak üzere tasarlanmıştır?",["X-Işını", "Morötesi (Ultraviyole)", "Kızılötesi (Infrared)", "Radyo Dalgaları"],2],
+["Teknoloji","Yapay zeka tarafından üretilen sahte video, ses veya görsellere verilen genel ad nedir?",["Deepfake", "Phishing", "Malware", "Ransomware"],0],
+["Teknoloji","Bilgisayar ağlarında güvenliği sağlamak için kullanılan ve dış ağdan gelen trafiği denetleyen donanım veya yazılıma ne denir?",["Firewall (Güvenlik Duvarı)", "Router", "Switch", "Modem"],0],
+["Teknoloji","Kriptografide kullanılan ve herhangi bir girdiyi sabit uzunlukta benzersiz bir çıktıya dönüştüren matematiksel fonksiyona ne ad verilir?",["Hash Fonksiyonu", "Simetrik Şifre", "Base64", "Token"],0],
+["Teknoloji","Uluslararası Uzay İstasyonu (ISS) alçak dünya yörüngesinde ortalama hangi yükseklikte dönmektedir?",["400 km", "1000 km", "35.786 km", "100 km"],0],
+["Teknoloji","Güneş sisteminden çıkarak yıldızlararası uzaya ulaşan ilk insan yapımı uzay aracı hangisidir?",["Voyager 1", "Pioneer 10", "New Horizons", "Cassini"],0],
+["Teknoloji","Yarı iletken çiplerin üzerindeki transistör sayısının her iki yılda bir iki katına çıkacağını öngören yasa hangisidir?",["Moore Yasası", "Metcalfe Yasası", "Murat Yasası", "Amdahl Yasası"],0],
+["Teknoloji","Büyük veri analitiğinde yaygın olarak kullanılan, dağıtık veri işleme açık kaynaklı sistemin adı nedir?",["Hadoop", "Oracle", "MySQL", "MongoDB"],0],
+["Teknoloji","Kuantum üstünlüğü (quantum supremacy) kavramı ilk kez hangi şirket tarafından klasik bir bilgisayarın çok uzun sürede yapacağı hesabı kısa sürede yaparak duyuruldu?",["Google", "IBM", "Microsoft", "Intel"],0],
+["Teknoloji","Güneş panellerinin yapımında kullanılan ve yarı iletken özelliğe sahip en yaygın element hangisidir?",["Germanyum", "Silisyum (Silikon)", "Galyum", "Karbür"],1],
+["Teknoloji","Uyduların dünya etrafında sabit bir noktada kalmasını sağlayan yörünge türüne ne ad verilir?",["Alçak Dünya Yörüngesi", "Jeosenkron / Jeostasyoner Yörünge", "Kutup Yörüngesi", "Eliptik Yörünge"],1],
+["Sinema ve Müzik","Tüm zamanların en iyi filmleri arasında gösterilen ve IMDb puanlamasında zirvede yer alan 'Esaretin Bedeli' (The Shawshank Redemption) filminin yönetmeni kimdir?",["Christopher Nolan", "Frank Darabont", "Quentin Tarantino", "Martin Scorsese"],1],
+["Sinema ve Müzik","Stanley Kubrick'in yönettiği ve bilim kurgu sinemasının başyapıtı kabul edilen 1968 yapımı filmin adı nedir?",["Yıldız Savaşları", "2001: Bir Uzay Macerası", "Blade Runner", "Interstellar"],1],
+["Sinema ve Müzik","Rock müziğin efsanevi grubu Queen'in solisti olan ve benzersiz ses rengiyle tanınan sanatçı kimdir?",["John Lennon", "Freddie Mercury", "Mick Jagger", "David Bowie"],1],
+["Sinema ve Müzik","Francis Ford Coppola'nın yönettiği, mafya tarihinin başyapıtı sayılan 'Baba' (The Godfather) filminde Don Vito Corleone karakterini canlandıran usta oyuncu kimdir?",["Al Pacino", "Marlon Brando", "Robert De Niro", "Joe Pesci"],1],
+["Sinema ve Müzik","Klasik müzik döneminde çokeşitli eserler veren ve dehasıyla bilinen Avusturyalı besteci kimdir?",["Ludwig van Beethoven", "Wolfgang Amadeus Mozart", "Johann Sebastian Bach", "Frédéric Chopin"],1],
+["Sinema ve Müzik","Christopher Nolan'ın yönettiği, rüyaların içine rüya sokarak hırsızlık yapılan filmin adı nedir?",["Memento", "Inception (Başlangıç)", "Interstellar", "Tenet"],1],
+["Sinema ve Müzik","Caz müziğinin en önemli trompetçilerinden biri olan ve 'What a Wonderful World' gibi ölümsüz eserler bırakmış sanatçı kimdir?",["Miles Davis", "Louis Armstrong", "John Coltrane", "Charlie Parker"],1],
+["Sinema ve Müzik","Quentin Tarantino'nun yönettiği ve doğrusal olmayan kurgusuyla ün salan 1994 yapımı kült film hangisidir?",["Rezervuar Köpekleri", "Pulp Fiction (Ucuz Roman)", "Kill Bill", "Django Unchained"],1],
+["Sinema and Müzik","Pink Floyd grubunun 1973 yılında çıkardığı ve müzik tarihinin en çok satan albümlerinden biri olan albümün adı nedir?",["The Wall", "The Dark Side of the Moon", "Wish You Were Here", "Animals"],1],
+["Sinema ve Müzik","Nuri Bilge Ceylan'ın Cannes Film Festivali'nde En İyi Yönetmen ödülü kazanan, kasvetli bir taşra hikayesini anlatan filmi hangisidir?",["Kış Uykusu", "Üç Maymun", "Bir Zamanlar Anadolu'da", "Uzak"],2],
+["Sinema ve Müzik","Ennio Morricone'nin unutulmaz müzikleriyle tanınan, Sergio Leone'nin yönettiği klasik Spaghetti Western filmi hangisidir?",["İyi, Kötü ve Çirkin", "Bir Zamanlar Batıda", "For a Few Dollars More", "Django"],0],
+["Sinema ve Müzik","Akademi Ödülleri'nde (Oscar) tüm zamanların en çok ödül alan (11 Oscar) filmleri arasında yer alan epik yapım hangisidir?",["Titanic, Yüzüklerin Efendisi: Kralın Dönüşü ve Ben-Hur", "Gladyatör", "Avatar", "Yıldız Savaşları"],0],
+["Sinema ve Müzik","Blues müziğin doğduğu coğrafi bölge olarak bilinen ve Mississippi Nehri havzasında yer alan ünlü vadi hangisidir?",["Mississippi Delta", "Appalachia", "New Orleans", "Chicago"],0],
+["Sinema ve Müzik","Alfred Hitchcock'un gerilim sinemasının zirvesi sayılan, duş sahnesiyle ünlenen siyah-beyaz filmi hangisidir?",["Arka Pencere", "Sapık (Psycho)", "Vertigo", "Kuşlar"],1],
+["Sinema ve Müzik","Bitişik piyano tuşlarıyla bilinen ve romantik dönem piyano müziğinin şairi olarak anılan Polonyalı besteci kimdir?",["Franz Liszt", "Frédéric Chopin", "Johannes Brahms", "Robert Schumann"],1],
+["Sinema ve Müzik","Yüzüklerin Efendisi üçlemesinin yönetmeni olan Yeni Zelandalı sinemacı kimdir?",["Peter Jackson", "James Cameron", "Ridley Scott", "George Lucas"],0],
+["Sinema ve Müzik","Rock müziğin 'Kralı' olarak anılan ve 1950'lerde müziğe devrim niteliğinde damga vurmuş Amerikalı sanatçı kimdir?",["Elvis Presley", "Chuck Berry", "Little Richard", "Buddy Holly"],0],
+["Sinema ve Müzik","Yönetmenliğini Ridley Scott'ın yaptığı, insan ve android ayrımını irdeleyen 1982 yapımı siberpunk klasik filmi hangisidir?",["Blade Runner (Bıçak Sırtı)", "Alien", "Gladyatör", "The Martian"],0],
+["Sinema ve Müzik","Türk sinemasının başyapıtlarından olan, Yılmaz Güney'in senaryosunu yazdığı ve Zeki Ökten'in yönettiği film hangisidir?",["Sürü", "Yol", "Umut", "Kuyu"],0],
+["Sinema ve Müzik","Heavy metal müziğin temellerini atan ve Ozzy Osbourne'un solistliğini yaptığı efsanevi grup hangisidir?",["Black Sabbath", "Metallica", "Iron Maiden", "Judas Priest"],0],
+["Sinema ve Müzik","Charlie Chaplin'in sanayi devrimini ve makineleşmeyi eleştirdiği ünlü sinema filminin adı nedir?",["Şehir Işıkları", "Modern Zamanlar", "Büyük Diktatör", "Altına Hücum"],1],
+["Sinema ve Müzik","Johann Sebastian Bach'ın Barok dönemde kontrpuan sanatının doruk noktası kabul edilen devasa eseri hangisidir?",["İyi Regrese Edilmiş Klavye (Das Wohltemperierte Klavier)", "Matheus Passion", "Goldberg Varyasyonları", "Toccata ve Fugue"],0],
+["Sinema ve Müzik","Denis Villeneuve'ün yönettiği, Frank Herbert'in bilim kurgu romanından uyarlanan epik film serisi hangisidir?",["Dune", "Arrival", "Blade Runner 2049", "Sicario"],0],
+["Sinema ve Müzik","The Beatles grubunun müzik eleştirmenlerince tüm zamanların en iyi albümü seçilen 1967 yapımı konsept albümü hangisidir?",["Abbey Road", "Sgt. Pepper's Lonely Hearts Club Band", "Revolver", "Let It Be"],1],
+["Sinema ve Müzik","Federico Fellini'nin sinema dilini ve otobiyografik ögeleri harmanladığı, Oscar kazanan başyapıtı hangisidir?",["8½ (Sekiz Buçuk)", "La Dolce Vita", "Amarcord", "La Strada"],0],
+["Sinema ve Müzik","İtalyan opera bestecisi Giuseppe Verdi'nin Mısır'da geçen ve zafer marşıyla ünlü operasının adı nedir?",["La Traviata", "Rigoletto", "Aida", "Nabucco"],2],
+["Sinema ve Müzik","David Fincher'ın yönettiği, Chuck Palahniuk'un romanından uyarlanan ve 'İlk kural: Dövüş Kulübü hakkında konuşulmaz' repliğiyle bilinen film hangisidir?",["Se7en", "Fight Club", "Zodiac", "Gone Girl"],1],
+["Sinema ve Müzik","Müzik tarihinde 'Rock and Roll'un Babası' olarak anılan ve 'Berry-beat' tarzını yaratan gitarist kimdir?",["Chuck Berry", "B.B. King", "Jimi Hendrix", "Eric Clapton"],0],
+["Sinema and Müzik","Bong Joon-ho'nun yönettiği ve En İyi Film dahil 4 Oscar kazanan ilk Güney Kore yapımı film hangisidir?",["Oldboy", "Parasite (Parazit)", "Memories of Murder", "The Handmaiden"],1],
+["Sinema ve Müzik","Müzik tarihinde piyano için yazdığı virtüöz etütler ve konser performanslarıyla efsaneleşen Macar besteci ve piyanist kimdir?",["Franz Liszt", "Johannes Brahms", "Pyotr Ilyich Tchaikovsky", "Sergei Rachmaninoff"],0],
+["Mitoloji","Yunan mitolojisinde tanrıların kralı olan ve gök gürültüsü, şimşek ile simgelenen tanrı kimdir?",["Poseidon", "Hades", "Zeus", "Apollo"],2],
+["Mitoloji","İskandinav mitolojisinde gök gürültüsü tanrısı olan ve çekici Mjölnir ile bilinen tanrı kimdir?",["Odin", "Thor", "Loki", "Freyr"],1],
+["Mitoloji","Yunan mitolojisinde denizler, depremler ve atlar tanrısı olan, elinde üç dişli mızrak taşıyan tanrı kimdir?",["Zeus", "Poseidon", "Hades", "Ares"],1],
+["Mitoloji","Mısır mitolojisinde yeraltı dünyasının ve mumyalamanın çakal başlı tanrısı kimdir?",["Osiris", "Anubis", "Horus", "Ra"],1],
+["Mitoloji","Yunan mitolojisinde ateşi tanrılardan çalıp insanlara veren ve bu yüzden cezalandırılan Titan kimdir?",["Atlas", "Kronos", "Prometheus", "Epimetheus"],2],
+["Mitoloji","Roma mitolojisinde Yunan tanrısı Zeus'un karşılığı olan baş tanrı kimdir?",["Mars", "Jüpiter", "Neptün", "Plüton"],1],
+["Mitoloji","İskandinav mitolojisinde tanrıların babası, bilgi ve savaş tanrısı, tek gözlü olan figür kimdir?",["Thor", "Odin", "Baldr", "Heimdall"],1],
+["Mitoloji","Yunan mitolojisinde yeraltı dünyasının (Hades'in) girişini koruyan üç başlı köpeğin adı nedir?",["Cerpeg", "Cerberus", "Hydra", "Minotaur"],1],
+["Mitoloji","Mısır mitolojisinde güneş tanrısı ve tanrıların kralı olarak kabul edilen ilah kimdir?",["Osiris", "İsis", "Ra", "Set"],2],
+["Mitoloji","Mezopotamya mitolojisinde dünyayı yaratan destanlarda adı geçen, Gılgamış Destanı'nın ana karakterinin aradığı ölümsüzlük kahramanı kimdir?",["Utnapiştim", "Enkidu", "Gilgameş", "Marduk"],0],
+["Mitoloji","Yunan mitolojisinde güzellik ve aşk tanrıçası kimdir?",["Hera", "Atheka", "Afrodit", "Artemis"],2],
+["Mitoloji","İskandinav mitolojisinde fesatlık ve kurnazlık tanrısı olarak bilinen, tanrılıktan bazen uzaklaştırılan karakter kimdir?",["Thor", "Loki", "Tyr", "Heimdall"],1],
+["Mitoloji","Yunan mitolojisinde Girit adasındaki labirentte yaşayan, yarı insan yarı boğa yaratığın adı nedir?",["Minotaur", "Sentaur", "Kirke", "Medusa"],0],
+["Mitoloji","Yunan mitolojisinde saçları yılanlardan oluşan ve baktığı insanı taşa çeviren gorgon kardeş kimdir?",["Medusa", "Stheno", "Euryale", "Sfenks"],0],
+["Mitoloji","Türk mitolojisinde evrenin yaratıcısı ve gök tanrısı olarak bilinen en yüksek varlık kimdir?",["Umay Ana", "Gök Tanrı (Tengri)", "Erlik Han", "Mergen"],1],
+["Mitoloji","Yunan mitolojisinde şiir, müzik, güneş ve kehanet tanrısı olan, Artemis'in ikiz kardeşi kimdir?",["Hermes", "Apollo", "Dionysos", "Hephaistos"],1],
+["Mitoloji","İskandinav mitolojisinde dünyanın sonu ve büyük kıyamet savaşını ifade eden kavram nedir?",["Ragnarök", "Valhalla", "Bifrost", "Yggdrasil"],0],
+["Mitoloji","Yunan mitolojisinde kahraman Akhilleus'un (Aşil) tek zayıf noktası olan ve ölümüne yolcuydukyan bölgesi neresidir?",["Topuğu", "Omzu", "Kalbi", "Bileği"],0],
+["Mitoloji","Mısır mitolojisinde Osiris'in sadık eşi, sihir ve annelik tanrıçası kimdir?",["Neftis", "İsis", "Hathor", "Sekhmet"],1],
+["Mitoloji","Yunan mitolojisinde zanaat ve demircilik tanrısı, aynı zamanda topal olan tanrı kimdir?",["Ares", "Hermes", "Hephaistos", "Dionysos"],2],
+["Mitoloji","Kelt mitolojisinde kahramanların ve doğaüstü güçlerin merkezinde yer alan, Avalon adasıyla bilinen efsanevi kral kimdir?",["Kral Arthur", "Kral Lear", "Kral Richard", "Kral Alfred"],0],
+["Mitoloji","Yunan mitolojisinde yeraltı dünyasının nehirlerinden biri olan ve ölülerin ruhlarını taşıyan kayıkçının adı nedir?",["Karon (Charon)", "Styx", "Lethe", "Acheron"],0],
+["Mitoloji","İskandinav mitolojisinde ölen cesur savaşçıların ruhlarının ağırlandığı büyük salonun adı nedir?",["Valhalla", "Helheim", "Midgard", "Asgard"],0],
+["Mitoloji","Yunan mitolojisinde akıl, bilgelik ve haklı savaş tanrıçası kimdir?",["Hera", "Athena", "Artemis", "Demeter"],1],
+["Mitoloji","Mezopotamya mitolojisinde aşk, bereket ve savaş tanrıçası olarak bilinen tanrıça kimdir?",["İştar (İnanna)", "Tiamat", "Ninlil", "Ereshkigal"],0],
+["Mitoloji","Yunan mitolojisinde tüm kötülüklerin ve felaketlerin salıverildiği kutuyu açan ilk kadın kimdir?",["Pandora", "Helen", "Penelope", "Klytemnestra"],0],
+["Mitoloji","İskandinav mitolojisinde dokuz dişi birbirine bağlayan devasa kozmik ağacın adı nedir?",["Yggdrasil", "Bifrost", "Nidhogg", "Ratatosk"],0],
+["Mitoloji","Yunan mitolojisinde üzüm bağı, şarap ve eğlence tanrısı kimdir?",["Dionysos (Bakkhos)", "Hermes", "Pan", "Asklepios"],0],
+["Mitoloji","Türk mitolojisinde doğumu, bereketi simgeleyen ve çocukları koruyan ana tanrıça kimdir?",["Umay Ana", "Ak Ene", "Kayı Han", "Ay Dede"],0],
+["Mitoloji","Yunan mitolojisinde hırsızların, gezginlerin ve tanrıların habercisi olan kanatlı sandaletli tanrı kimdir?",["Hermes", "Ares", "Apollo", "Eros"],0],
+["Genel Kültür","Modern Olimpiyat Oyunları'nın kurucusu ve uluslararası olimpiyat komitesinin ilk başkanlarından olan Fransız tarihçi kimdir?",["Pierre de Coubertin", "Juan Antonio Samaranch", "Thomas Bach", "Jacques Rogge"],0],
+["Genel Kültür","Uluslararası Kızılhaç Örgütü'nü kuran ve ilk Nobel Barış Ödülü'nü kazanan İsviçreli hayırsever kimdir?",["Henry Dunant", "Florence Nightingale", "Jean Henri", "Albert Schweitzer"],0],
+["Genel Kültür","Satranç oyununda şah dışındaki taşların başlangıç dizilişinde en kenarda (köşelerde) hangi taşlar bulunur?",["Kale", "At", "Fil", "Vezir"],0],
+["Genel Kültür","Dünya Sağlık Örgütü'nün (WHO) merkezi hangi şehirde yer alır?",["Cenevre", "New York", "Paris", "Viyana"],0],
+["Genel Kültür","Nobel Ödülleri her yıl hangi ülkenin başkentinde (barış ödülü hariç) sahiplerine takdim edilir?",["İsveç (Stockholm)", "Norveç (Oslo)", "İsviçre (Cenevre)", "Danimarka (Kopenhag)"],0],
+["Genel Kültür","Dünya üzerinde saat dilimlerinin başlangıç mercii (Meridyeni) kabul edilen sıfır meridyeni hangi gözlemevinden geçer?",["Greenwich Gözlemevi (Londra)", "Paris Gözlemevi", "Washington Gözlemevi", "Berlin Gözlemevi"],0],
+["Genel Kültür","UNESCO'nun Dünya Mirası Listesi'nde yer alan ve Türkiye'deki ilk karma miras alanı (hem doğal hem kültürel) olan yer neresidir?",["Göreme Millî Parkı ve Kapadokya", "Pamukkale / Hierapolis", "Safranbolu", "Truva Antik Kenti"],0],
+["Genel Kültür","Uluslararası Adalet Divanı'nın (Lahey Divanı) merkezi hangi ülkededir?",["Hollanda", "Belçika", "İsviçre", "Fransa"],0],
+["Genel Kültür","Maraton koşusunun resmi mesafesi kaç kilometredir?",["42 kilometre 195 metre", "40 kilometre", "50 kilometre", "45 kilometre"],0],
+["Genel Kültür","Dünya'nın uydusu olan Ay'a ayak basan ilk insan olan Amerikalı astronot kimdir?",["Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "Michael Collins"],0],
+["Genel Kültür","Birleşmiş Milletler Güvenlik Konseyi'nin daimi üyesi olan 5 ülkeden biri olmayan hangisidir?",["Almanya", "Çin", "Fransa", "Birleşik Krallık"],0],
+["Genel Kültür","Futbol oyununda standart bir sahanın orta yuvarlağının yarıçapı kaç metredir? Veya kaleler arası mesafe kaç yardadır?",["9.15 metre (10 yarda)", "5 metre", "11 metre", "15 metre"],0],
+["Genel Kültür","Nobel Barış Ödülü hangi ülkenin komitesi tarafından verilmektedir?",["Norveç", "İsveç", "İsviçre", "Danimarka"],0],
+["Genel Kültür","Dünya'nın ilk yapay uydusu olan ve 1957 yılında Sovyetler Birliği tarafından uzaya fırlatılan aracın adı nedir?",["Sputnik 1", "Explorer 1", "Vostok 1", "Luna 1"],0],
+["Genel Kültür","Türk parasının koruma kanunu çerçevesinde basılan ilk kağıt para hangi dönemde ve ne zaman basılmıştır?",["Abdülmecid dönemi (1840 - Kaime)", "I. Murat", "II. Mahmut", "Cumhuriyet dönemi (1926)"],0],
+["Genel Kültür","Dünya Ticaret Örgütü'nün (WTO) merkezi hangi şehirde bulunmaktadır?",["Cenevre", "New York", "Brüksel", "Roma"],0],
+["Genel Kültür","Olimpiyat halkalarında yer alan beş renk (mavi, sarı, siyah, yeşil, kırmızı) neyi temsil eder?",["Dünyanın beş kıtasını", "Beş temel elementi", "Beş olimpiyat sporunu", "Beş ana rengi"],0],
+["Genel Kültür","Dünya'nın en yüksek barajlarından biri olan ve Türkiye'de Fırat Nehri üzerinde kurulan dev baraj hangisidir?",["Atatürk Barajı", "Karakaya Barajı", "Keban Barajı", "Yusufeli Barajı"],0],
+["Genel Kültür","Uluslararası Af Örgütü'nün (Amnesty International) merkezi hangi şehirde kurulmuştur?",["Londra", "Paris", "Cenevre", "New York"],0],
+["Genel Kültür","Hangi medeniyet sıfır (0) rakamını ilk kez matematiksel bir kavram olarak tam anlamıyla kullananlardandır?",["Hint medeniyeti", "Roma medeniyeti", "Yunan medeniyeti", "Mısır medeniyeti"],0],
+["Genel Kültür","Dünyanın en uzun demiryolu hattı olan Trans Sibirya Demiryolu hangi iki uç şehri birbirine bağlar?",["Moskova - Vladivostok", "St. Petersburg - Vladivostok", "Moskova - Beijing", "Berlin - Moskova"],0],
+["Genel Kültür","Gıda ve Tarım Örgütü'nün (FAO) merkezi hangi İtalyan şehrindedir?",["Roma", "Milano", "Floransa", "Venedik"],0],
+["Genel Kültür","Modern pentatlon sporunda yer alan beş disiplin arasında aşağıdakilerden hangisi yoktur?",["Kürek çekme", "Eskrim", "Yüzme", "Binicilik"],0],
+["Genel Kültür","Dünyanın en büyük tatlı su yüzey sistemine sahip olan 'Büyük Göller' hangi kıtada yer alır?",["Kuzey Amerika", "Asya", "Afrika", "Güney Amerika"],0],
+["Genel Kültür","Uluslararası Standartlar Teşkilatı'nın (ISO) merkezi hangi ülkededir?",["Cenevre, İsviçre", "Paris, Fransa", "Brüksel, Belçika", "Viyana, Avusturya"],0],
+["Genel Kültür","Dünyanın en eski ve kesintisiz yaşayan başkentlerinden biri olan Şam hangi ülkenin başkentidir?",["Suriye", "Ürdün", "Lübnan", "Irak"],0],
+["Genel Kültür","Hangi elementin simgesi 'Fe' harfleridir ve Latince adı 'Ferrum'dur?",["Demir", "Bakır", "Kurşun", "Kalay"],0],
+["Genel Kültür","Nobel Ödülleri ilk kez hangi yılda verilmeye başlanmıştır?",["1901", "1895", "1910", "1920"],0],
+["Genel Kültür","Dünya coğrafyasında 'Boylamlar' (Meridyenler) arası mesafe ekvatordan kutuplara doğru nasıl değişir?",["Azalır (sıfıra düşer)", "Artar", "Değişmez", "Önce artar sonra azalır"],0],
+["Genel Kültür","Güneş sistemindeki en büyük uydusu olan Ganymede hangi gezegenin etrafında dönmektedir?",["Jüpiter", "Satürn", "Uranüs", "Neptün"],0]
 ];
 
 const ALL_TRIVIA_QUESTIONS = RAW_TRIVIA_BANK.map(([cat, q, opts, ans]) => ({ cat, q, opts, ans }));
@@ -5604,5 +5919,310 @@ if(drop) drop.classList.add("hidden-menu");
 }
 </script>
 
+
+<!-- 1. SENKRONİZE MÜZİK ODASI MODALI -->
+<div id="syncMusicModalBackdrop" class="game-window-backdrop hidden" onclick="if(event.target.id==='syncMusicModalBackdrop') closeSyncMusicModal()">
+<div class="game-window-card">
+<div class="game-window-top">
+<h2 style="margin:0;font-size:1.45rem;">🎧 </h2>
+<button type="button" class="sub-btn" onclick="closeSyncMusicModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
+</div>
+<p style="font-size:13.5px;color:#ffd7e6;line-height:1.5;">
+Aynı oda koduna bağlanarak ikiniz de aynı anda aynı müziği dinleyebilir, şarkı değiştirdiğinizde karşı tarafın müziği de anında senkronize olur! 🎵
+</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0;">
+<input type="text" id="syncRoomCodeInput" placeholder="Oda Kodu (örn: muziki27)" style="max-width:190px;margin-top:0;padding:10px;font-size:14px;">
+<button type="button" class="mode-pill-btn active-mode" onclick="joinSyncMusicRoom()" style="background:#00bbf9;color:#050816;">🔗 Odaya Bağlan</button>
+</div>
+<p id="syncRoomStatusText" style="font-size:13px;color:#72efdd;margin-bottom:10px;">Odaya bağlanılmadı</p>
+
+<div style="margin-top:10px;text-align:left;background:rgba(255,255,255,0.06);padding:14px;border-radius:14px;">
+<p style="font-size:14px;font-weight:700;color:#ff9bc8;margin-bottom:6px;">🎵 Oda Çalma Listesi & Kontrol</p>
+<button type="button" class="sub-btn" onclick="syncPlayPresetMusic('Rafat Hasanlı - Eriyorum')" style="margin-top:4px;width:100%;text-align:left;">▶️ Rafat Hasanlı - Eriyorum</button>
+<button type="button" class="sub-btn" onclick="syncPlayPresetMusic('Lo-Fi Romantik Akustik')" style="margin-top:4px;width:100%;text-align:left;">▶️ Lo-Fi Romantik Akustik</button>
+<button type="button" class="sub-btn" onclick="syncTogglePlayPause()" id="syncPlayPauseBtn" style="margin-top:8px;background:var(--accent);color:#fff;width:100%;">Müziği Başlat / Durdur</button>
+<p id="syncNowPlayingText" style="font-size:13px;color:#ffd166;margin-top:8px;">Şu an çalan: Yok</p>
+</div>
+</div>
+</div>
+
+<script>
+/* 1 & 5 ÖZELLİKLERİ İÇİN EK JAVASCRIPT FONKSİYONLARI */
+
+function openSyncMusicModal(){
+document.getElementById("syncMusicModalBackdrop").classList.remove("hidden");
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
+}
+
+function closeSyncMusicModal(){
+document.getElementById("syncMusicModalBackdrop").classList.add("hidden");
+}
+
+let activeSyncRoom = "";
+let syncPollTimer = null;
+let isMyAction = false;
+
+function syncRoomFirebaseUrl(code){
+return `${FIREBASE_DB_URL.replace(/\/+$/, "")}/sync_music_rooms/${encodeURIComponent(code)}.json`;
+}
+
+async function joinSyncMusicRoom(){
+const code = (document.getElementById("syncRoomCodeInput").value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+if(!code){
+document.getElementById("syncRoomStatusText").innerText = "Lütfen bir oda kodu yaz.";
+return;
+}
+activeSyncRoom = code;
+document.getElementById("syncRoomStatusText").innerText = "Odaya bağlanılıyor...";
+
+try{
+const res = await fetch(syncRoomUrlCustom(code));
+let data = await res.json();
+if(!data){
+data = { song: "Rafat Hasanlı - Eriyorum", isPlaying: false, time: Date.now(), updatedBy: "Mert", ts: Date.now() };
+await fetch(syncRoomUrlCustom(code), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+}
+document.getElementById("syncRoomStatusText").innerText = `Oda: ${code} · Bağlandı 🎧`;
+if(syncPollTimer) clearInterval(syncPollTimer);
+syncPollTimer = setInterval(pollSyncMusicRoom, 1200);
+}catch(_e){
+document.getElementById("syncRoomStatusText").innerText = "Bağlantı hatası.";
+}
+}
+
+function syncRoomUrlCustom(code){
+return `${FIREBASE_DB_URL.replace(/\/+$/, "")}/sync_music_rooms/${encodeURIComponent(code)}.json`;
+}
+
+async function updateSyncRoomState(song, isPlaying){
+if(!activeSyncRoom) return;
+isMyAction = true;
+try{
+await fetch(syncRoomUrlCustom(activeSyncRoom), {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ song, isPlaying, ts: Date.now() })
+});
+}catch(_e){}
+}
+
+async function pollSyncMusicRoom(){
+if(!activeSyncRoom) return;
+try{
+const res = await fetch(syncRoomUrlCustom(activeSyncRoom));
+const data = await res.json();
+if(!data) return;
+
+document.getElementById("syncNowPlayingText").innerText = `Şu an çalan: ${data.song || "Yok"} (${data.isPlaying ? "Çalıyor 🎶" : "Duraklatıldı ⏸️"})`;
+if(data.song && !isMyAction){
+musicTag.innerText = `🎵 ${data.song}`;
+}
+isMyAction = false;
+}catch(_e){}
+}
+
+function syncPlayPresetMusic(songName){
+document.getElementById("syncNowPlayingText").innerText = `Şu an çalan: ${songName} (Çalıyor 🎶)`;
+musicTag.innerText = `🎵 ${songName}`;
+if(music.paused) music.play().catch(()=>{});
+updateSyncRoomState(songName, true);
+}
+
+function syncTogglePlayPause(){
+if(music.paused){
+music.play().catch(()=>{});
+updateSyncRoomState("Rafat Hasanlı - Eriyorum", true);
+}else{
+music.pause();
+updateSyncRoomState("Rafat Hasanlı - Eriyorum", false);
+}
+}
+
+/* 5. WIDGET 5: ANLIK DURUM SENKRONİZASYONU */
+function statusFirebaseUrl(){
+return `${FIREBASE_DB_URL.replace(/\/+$/, "")}/live_status_widget.json`;
+}
+
+async function updateMyStatus(){
+const val = (document.getElementById("myStatusInput").value || "").trim();
+if(!val) return;
+// Determine if current user is Mert or İlayda based on active notes pill or prompt
+const userKey = selectedNoteAuthor || "Mert";
+try{
+await fetch(statusFirebaseUrl(), {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ [userKey]: { text: val, time: Date.now() } })
+});
+document.getElementById("myStatusInput").value = "";
+loadLiveStatusWidget();
+}catch(_e){}
+}
+
+async function loadLiveStatusWidget(){
+try{
+const res = await fetch(statusFirebaseUrl());
+const data = await res.json();
+if(!data) return;
+if(data.Mert && data.Mert.text){
+document.getElementById("widgetMertStatus").innerText = data.Mert.text;
+}
+if(data.İlayda && data.İlayda.text){
+document.getElementById("widgetIlaydaStatus").innerText = data.İlayda.text;
+}
+}catch(_e){}
+}
+
+setInterval(loadLiveStatusWidget, 4000);
+setTimeout(loadLiveStatusWidget, 1000);
+</script>
+
+
+<!-- CANLI SOHBET SAĞ ALT KÖŞE KUTUCUĞU VE MODALI -->
+<div id="liveChatModalBackdrop" class="game-window-backdrop hidden" onclick="if(event.target.id==='liveChatModalBackdrop') closeLiveChatModal()">
+<div class="game-window-card" style="max-width:580px;">
+<div class="game-window-top">
+<h2 style="margin:0;font-size:1.45rem;">💬 Canlı Sohbet Odası</h2>
+<button type="button" class="sub-btn" onclick="closeLiveChatModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
+</div>
+<p style="font-size:13.5px;color:#ffd7e6;line-height:1.5;">
+Aynı oda koduyla bağlanarak anlık mesajlaşabilirsiniz! ❤️
+</p>
+
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0;">
+<input type="text" id="liveChatRoomInput" placeholder="Oda Kodu (örn: ilaydamert27)" style="max-width:210px;margin-top:0;padding:10px;font-size:14px;">
+<button type="button" class="mode-pill-btn active-mode" onclick="joinLiveChatRoom()" style="background:#00bbf9;color:#050816;">🔗 Bağlan</button>
+</div>
+<p id="liveChatStatusText" style="font-size:13px;color:#72efdd;margin-bottom:10px;">Odaya bağlanılmadı</p>
+
+<div style="background:rgba(255,255,255,0.05);padding:14px;border-radius:14px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;">
+<div>
+<p style="font-size:14px;font-weight:700;color:#00bbf9;margin-bottom:8px;">💬 Anlık Sohbet Akışı</p>
+<div id="liveChatFeed" style="height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:rgba(5,8,22,0.45);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
+<p style="font-size:12px;opacity:0.6;text-align:center;">Önce odaya bağlanın...</p>
+</div>
+</div>
+<div style="display:flex;gap:6px;margin-top:10px;">
+<input type="text" id="liveChatMsgInput" placeholder="Mesaj yaz... 💌" style="margin-top:0;padding:9px;font-size:13.5px;" onkeydown="if(event.key==='Enter') sendLiveChatMessage()">
+<button type="button" class="sub-btn" onclick="sendLiveChatMessage()" style="margin-top:0;padding:9px 16px;font-size:13.5px;">Gönder</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<div id="floatingLiveChatWidget" style="display:none; position:fixed; bottom:75px; right:20px; z-index:9999;">
+<button type="button" onclick="openLiveChatModal()" style="background:linear-gradient(135deg, #00bbf9, #ff5f9d); color:#fff; border:none; border-radius:50px; padding:12px 20px; font-size:14.5px; font-weight:700; cursor:pointer; box-shadow:0 6px 20px rgba(0,187,249,0.4); display:flex; align-items:center; gap:8px;">
+💬 Canlı Sohbet
+</button>
+</div>
+
+<script>
+let activeLiveChatRoom = "";
+let liveChatPollTimer = null;
+
+function openLiveChatModal(){
+document.getElementById("liveChatModalBackdrop").classList.remove("hidden");
+const menu = document.getElementById("controlMenuDropdown");
+if(menu) menu.classList.add("hidden-menu");
+if(activeLiveChatRoom) pollLiveChatData();
+}
+
+function closeLiveChatModal(){
+document.getElementById("liveChatModalBackdrop").classList.add("hidden");
+}
+
+function liveChatUrl(code){
+return `${FIREBASE_DB_URL.replace(/\/+$/, "")}/live_chat_rooms_v1/${encodeURIComponent(code)}.json`;
+}
+
+async function joinLiveChatRoom(){
+const code = (document.getElementById("liveChatRoomInput").value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+if(!code){
+document.getElementById("liveChatStatusText").innerText = "Lütfen bir oda kodu yaz.";
+return;
+}
+activeLiveChatRoom = code;
+document.getElementById("liveChatStatusText").innerText = "Odaya bağlanılıyor...";
+
+try{
+let res = await fetch(liveChatUrl(code));
+let data = await res.json();
+if(!data){
+data = {
+messages: [
+{ id: "m1", author: "Mert", text: "Canlı sohbet odasına hoş geldin sevgilim ❤️", time: "17:00" }
+],
+updatedAt: Date.now()
+};
+await fetch(liveChatUrl(code), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+}
+document.getElementById("liveChatStatusText").innerText = `Oda: ${code} · Bağlandı 💬`;
+if(liveChatPollTimer) clearInterval(liveChatPollTimer);
+liveChatPollTimer = setInterval(pollLiveChatData, 1500);
+pollLiveChatData();
+}catch(_e){
+document.getElementById("liveChatStatusText").innerText = "Bağlantı hatası.";
+}
+}
+
+async function sendLiveChatMessage(){
+const input = document.getElementById("liveChatMsgInput");
+const text = (input.value || "").trim();
+if(!text || !activeLiveChatRoom) return;
+input.value = "";
+
+const timeStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+const newMsg = {
+id: "msg_" + Math.random().toString(36).substring(2, 8),
+author: selectedNoteAuthor || "Mert",
+text,
+time: timeStr
+};
+
+try{
+const res = await fetch(liveChatUrl(activeLiveChatRoom));
+const data = await res.json() || { messages: [] };
+const messages = data.messages || [];
+messages.push(newMsg);
+if(messages.length > 50) messages.shift();
+
+await fetch(liveChatUrl(activeLiveChatRoom), {
+method: "PATCH",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ messages, updatedAt: Date.now() })
+});
+pollLiveChatData();
+}catch(_e){}
+}
+
+async function pollLiveChatData(){
+if(!activeLiveChatRoom) return;
+try{
+const res = await fetch(liveChatUrl(activeLiveChatRoom));
+const data = await res.json();
+if(!data) return;
+
+const feed = document.getElementById("liveChatFeed");
+feed.innerHTML = "";
+(data.messages || []).forEach(msg => {
+const isMert = msg.author === "Mert";
+const bubble = document.createElement("div");
+bubble.style.padding = "7px 11px";
+bubble.style.borderRadius = "10px";
+bubble.style.background = isMret = isMert ? "rgba(0,187,249,0.14)" : "rgba(255,95,157,0.16)";
+bubble.style.fontSize = "13px";
+bubble.style.lineHeight = "1.45";
+bubble.innerHTML = `<span style="font-weight:700;color:${isMert ? "#00bbf9" : "#ff5f9d"};">${msg.author}</span> <span style="opacity:0.6;font-size:11px;">(${msg.time})</span><br>${msg.text}`;
+feed.appendChild(bubble);
+});
+feed.scrollTop = feed.scrollHeight;
+}catch(_e){}
+}
+</script>
+
+<div style="text-align:center; padding: 30px 20px; margin-top: 40px; background: rgba(0,0,0,0.1); border-top: 1px solid rgba(255,255,255,0.1);">
+<p style="font-size:18px; opacity:.9; font-weight: 500; color: #ff9bc8; letter-spacing: 0.5px;">✨ 27.03.2026'dan sonsuzluğa... ❤️✨</p>
+</div>
 </body>
 </html>
