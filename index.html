@@ -44,19 +44,18 @@ transition:width 0.12s linear;
 .cat-nav{
 position:fixed;
 top:14px;
-left:50%;
-transform:translateX(-50%);
+left:20px;
 display:flex;
 align-items:center;
 gap:8px;
 padding:7px 12px;
-background:rgba(15, 22, 54, 0.85);
+background:rgba(15, 22, 54, 0.88);
 backdrop-filter:blur(14px);
 border:1px solid rgba(255,255,255,0.16);
 border-radius:999px;
 box-shadow:0 8px 28px rgba(0,0,0,0.35);
 z-index:9990;
-max-width:calc(100vw - 180px);
+max-width:calc(100vw - 100px);
 overflow-x:auto;
 scrollbar-width:none;
 }
@@ -183,7 +182,7 @@ to{background-position:200% center;}
 
 p{line-height:1.8;}
 
-input, select{
+input, select, textarea{
 width:100%;
 padding:14px;
 margin-top:14px;
@@ -197,7 +196,14 @@ background:rgba(8, 14, 36, 0.92);
 color:white;
 }
 
-input:focus, select:focus{
+textarea{
+text-align:left;
+resize:vertical;
+min-height:90px;
+line-height:1.55;
+}
+
+input:focus, select:focus, textarea:focus{
 border-color:var(--accent);
 box-shadow:0 0 15px rgba(255,95,157,0.45);
 }
@@ -335,6 +341,260 @@ transition:transform 0.3s ease, box-shadow 0.3s ease;
 .letter:hover{
 transform:translateY(-3px);
 box-shadow:0 14px 35px rgba(255,95,157,0.18);
+}
+
+/* SAĞ ÜST AÇILIR MODERN KONTROL MENÜSÜ */
+.top-controls{
+position:fixed;
+top:14px;
+right:16px;
+display:flex;
+align-items:center;
+gap:10px;
+z-index:9999;
+}
+
+.music-tag{
+background:rgba(15, 22, 54, 0.88);
+border:1px solid rgba(255,255,255,0.15);
+padding:7px 12px;
+border-radius:999px;
+font-size:12.5px;
+color:#ffd7e6;
+max-width:140px;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+.icon-btn{
+width:44px;
+height:44px;
+margin-top:0;
+padding:0;
+border-radius:50%;
+background:rgba(255,95,157,0.9);
+color:white;
+font-size:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:0.25s;
+box-shadow:0 4px 15px rgba(255,95,157,0.3);
+}
+
+.icon-btn:hover{
+transform:scale(1.1);
+background:var(--accent);
+box-shadow:0 0 20px rgba(255,95,157,0.6);
+}
+
+/* Açılır Menü Çekmecesi */
+.menu-dropdown-box{
+position:absolute;
+top:54px;
+right:0;
+width:250px;
+background:rgba(12, 18, 44, 0.96);
+backdrop-filter:blur(16px);
+border:1px solid rgba(255,255,255,0.18);
+border-radius:20px;
+padding:14px;
+box-shadow:0 16px 40px rgba(0,0,0,0.55);
+display:flex;
+flex-direction:column;
+gap:10px;
+transform-origin:top right;
+transition:transform 0.25s ease, opacity 0.25s ease;
+max-height: 85vh;
+overflow-y: auto;
+}
+
+.menu-dropdown-box.hidden-menu{
+opacity:0;
+transform:scale(0.85);
+pointer-events:none;
+}
+
+.menu-item-btn{
+width:100%;
+margin-top:0 !important;
+padding:11px 14px !important;
+font-size:14px !important;
+font-weight:600 !important;
+border-radius:12px !important;
+background:rgba(255,255,255,0.07) !important;
+border:1px solid rgba(255,255,255,0.12) !important;
+box-shadow:none !important;
+display:flex;
+align-items:center;
+gap:10px;
+text-align:left;
+transition:0.2s !important;
+}
+
+.menu-item-btn:hover{
+transform:translateX(4px) !important;
+background:rgba(255,95,157,0.22) !important;
+border-color:var(--accent) !important;
+}
+
+.menu-divider{
+height:1px;
+background:rgba(255,255,255,0.12);
+margin:4px 0;
+}
+
+/* ÖZEL PENCERE (NOT PANOSU & ORTAK BULUT GALERİ) */
+.note-author-row{
+display:flex;
+justify-content:center;
+gap:10px;
+margin:12px 0 4px;
+flex-wrap:wrap;
+}
+
+.author-pill{
+margin-top:0 !important;
+padding:9px 18px !important;
+font-size:14.5px !important;
+border-radius:999px !important;
+background:rgba(255,255,255,0.09) !important;
+border:1px solid rgba(255,255,255,0.18) !important;
+box-shadow:none !important;
+}
+
+.author-pill.active-mert{
+background:#00bbf9 !important;
+color:#050816 !important;
+border-color:#caf0f8 !important;
+}
+
+.author-pill.active-ilayda{
+background:#ff5f9d !important;
+color:white !important;
+border-color:#ffd7e6 !important;
+}
+
+.upload-label-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+padding:10px 18px;
+margin-top:10px;
+border-radius:14px;
+background:rgba(0, 187, 249, 0.2);
+border:1px dashed #72efdd;
+color:#caf0f8;
+font-size:14px;
+font-weight:700;
+cursor:pointer;
+transition:0.25s;
+}
+
+.upload-label-btn:hover{
+background:rgba(0, 187, 249, 0.35);
+transform:scale(1.02);
+}
+
+.notes-feed{
+margin-top:18px;
+display:flex;
+flex-direction:column;
+gap:12px;
+max-height:420px;
+overflow-y:auto;
+padding-right:4px;
+text-align:left;
+}
+
+.note-bubble{
+padding:14px 16px;
+border-radius:16px;
+background:rgba(255,255,255,0.07);
+border:1px solid rgba(255,255,255,0.12);
+position:relative;
+line-height:1.55;
+}
+
+.note-bubble.from-mert{
+border-left:4px solid #00bbf9;
+background:rgba(0, 187, 249, 0.1);
+}
+
+.note-bubble.from-ilayda{
+border-left:4px solid #ff5f9d;
+background:rgba(255, 95, 157, 0.12);
+}
+
+.note-meta{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:12.5px;
+margin-bottom:6px;
+font-weight:700;
+}
+
+.note-del-btn{
+margin-top:0 !important;
+padding:4px 9px !important;
+font-size:11.5px !important;
+background:rgba(255,255,255,0.12) !important;
+border-radius:8px !important;
+box-shadow:none !important;
+color:#ffd7e6 !important;
+}
+
+.note-del-btn:hover{
+background:rgba(255, 95, 157, 0.5) !important;
+}
+
+.note-attached-img{
+margin-top:10px;
+max-height:240px;
+border-radius:14px;
+cursor:zoom-in;
+display:block;
+}
+
+.cloud-gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+gap:14px;
+margin-top:18px;
+max-height:460px;
+overflow-y:auto;
+padding:4px;
+}
+
+.cloud-photo-card{
+background:rgba(255,255,255,0.07);
+border:1px solid rgba(255,255,255,0.14);
+border-radius:16px;
+padding:8px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+text-align:left;
+}
+
+.cloud-photo-card img{
+width:100%;
+height:145px;
+object-fit:cover;
+border-radius:12px;
+cursor:zoom-in;
+box-shadow:none;
+}
+
+.cloud-photo-caption{
+font-size:12.5px;
+color:#ffd7e6;
+margin-top:6px;
+line-height:1.4;
+word-break:break-word;
 }
 
 .timeline{
@@ -638,7 +898,6 @@ background:rgba(128, 237, 153, 0.14);
 border:1px solid rgba(128, 237, 153, 0.35);
 }
 
-/* GENEL RESİMLER VE KUTULAR İÇİN HOVER BÜYÜME EFEKTLERİ */
 img{
 transition:transform 0.4s ease, box-shadow 0.4s ease;
 box-shadow:0 0 20px rgba(255,255,255,.15);
@@ -750,9 +1009,9 @@ border-color:var(--accent);
 .lightbox{
 position:fixed;
 inset:0;
-background:rgba(4, 7, 20, 0.92);
+background:rgba(4, 7, 20, 0.94);
 backdrop-filter:blur(10px);
-z-index:10050;
+z-index:10150;
 display:flex;
 flex-direction:column;
 justify-content:center;
@@ -872,7 +1131,6 @@ background:rgba(255,95,157,0.25);
 border-color:var(--accent);
 }
 
-/* YENİ BİLGİ YARIŞI GÖRÜNÜMÜ */
 .trivia-stage{
 position:relative;
 overflow:hidden;
@@ -944,7 +1202,6 @@ animation:winnerPulse 1.8s infinite alternate;
 100%{transform:scale(1.015);box-shadow:0 0 35px rgba(255, 209, 102, 0.45);}
 }
 
-/* MEGA OYUNLAR STİLLERİ (ADAM ASMACA, HAFIZA KAPIŞMASI, SOS) */
 .hm-word-slots{
 display:flex;
 flex-wrap:wrap;
@@ -1115,7 +1372,6 @@ box-shadow:0 0 14px rgba(255, 209, 102, 0.7) !important;
 border-color:#ffd166 !important;
 }
 
-/* HAVAİ FİŞEK KATMANI */
 #fireworksLayer{
 position:fixed;
 inset:0;
@@ -1173,7 +1429,6 @@ font-size:34px;
 transition:transform 3.2s cubic-bezier(0.17, 0.89, 0.24, 1);
 }
 
-/* OYUN PENCERESİ */
 .game-window-backdrop{
 position:fixed;
 inset:0;
@@ -1281,50 +1536,6 @@ animation:confettiFall 2.2s linear forwards;
 100%{opacity:0;transform:translateY(105vh) rotate(540deg);}
 }
 
-.top-controls{
-position:fixed;
-top:14px;
-right:14px;
-display:flex;
-align-items:center;
-gap:8px;
-z-index:9999;
-}
-
-.music-tag{
-background:rgba(15, 22, 54, 0.8);
-border:1px solid rgba(255,255,255,0.15);
-padding:7px 12px;
-border-radius:999px;
-font-size:12.5px;
-color:#ffd7e6;
-max-width:150px;
-white-space:nowrap;
-overflow:hidden;
-text-overflow:ellipsis;
-}
-
-.icon-btn{
-width:42px;
-height:42px;
-margin-top:0;
-padding:0;
-border-radius:50%;
-background:rgba(255,95,157,0.9);
-color:white;
-font-size:18px;
-display:flex;
-align-items:center;
-justify-content:center;
-transition:0.25s;
-}
-
-.icon-btn:hover{
-transform:scale(1.1);
-background:var(--accent);
-box-shadow:0 0 15px rgba(255,95,157,0.5);
-}
-
 #scrollTopBtn{
 position:fixed;
 bottom:22px;
@@ -1371,6 +1582,15 @@ z-index:9998;
 animation:popBurst 0.85s ease-out forwards;
 }
 
+.theme-panel{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+flex-wrap:wrap;
+margin-top:10px;
+}
+
 @media (max-width:768px){
 body{padding:0 8px 72px;}
 .card, .letter, .cat-nav, .music-tag, .icon-btn{backdrop-filter:none;}
@@ -1384,7 +1604,8 @@ background:rgba(12, 18, 44, 0.94);
 #scrollTopBtn{bottom:12px;right:12px;width:44px;height:44px;font-size:18px;}
 .music-tag{display:none;}
 .top-controls{top:8px;right:8px;gap:6px;}
-.icon-btn{width:38px;height:38px;font-size:16px;}
+.icon-btn{width:40px;height:40px;font-size:17px;}
+.menu-dropdown-box{right:0;width:215px;}
 h1{font-size:1.95rem !important;}
 h2{font-size:1.65rem !important;}
 .section{padding:55px 10px 40px;}
@@ -1419,13 +1640,31 @@ h2{font-size:1.65rem !important;}
 <a href="#sec-hayaller">🌍 Hayallerimiz</a>
 <a href="#sec-hatira">🦊 Hatıralar</a>
 <a href="#sec-galeri">📸 Galeri</a>
-<a href="#eglence">🎮 Oyunlar</a>
 </nav>
 
 <div class="top-controls">
 <span class="music-tag hidden" id="musicTag">🎵 Eriyorum</span>
-<button class="icon-btn" id="musicBtn" onclick="toggleMusic()" title="Müzik Aç / Kapat">🎵</button>
-<button class="icon-btn" id="temaButon" onclick="temaDegistir()" title="Tema Değiştir">🎨</button>
+<button class="icon-btn hidden" id="menuToggleBtn" onclick="toggleControlMenu(event)" title="Hızlı Menü & Kontroller">✨</button>
+
+<!-- Açılır Şık Kontrol Menüsü -->
+<div class="menu-dropdown-box hidden-menu" id="controlMenuDropdown">
+<button type="button" class="menu-item-btn" onclick="openNotesModal()">💌 Ortak Not Panosu</button>
+<button type="button" class="menu-item-btn" onclick="openCloudGalleryModal()">🖼️ Bulut Foto Galeri</button>
+<div class="menu-divider"></div>
+<span style="font-size: 11px; color: #ffd7e6; font-weight: 700; padding: 2px 4px;">🎮 EĞLENCE & OYUNLAR</span>
+<button type="button" class="menu-item-btn" onclick="openHockeyWindow()">🏒 Buz Hokeyi</button>
+<button type="button" class="menu-item-btn" onclick="openTriviaWindow()">🧠 Bilgi Yarışı</button>
+<button type="button" class="menu-item-btn" onclick="openHangmanWindow()">🪢 Adam Asmaca</button>
+<button type="button" class="menu-item-btn" onclick="openMemoryWindow()">🧩 Hafıza Kapışması</button>
+<button type="button" class="menu-item-btn" onclick="openSosWindow()">⭕ SOS Mega</button>
+<button type="button" class="menu-item-btn" onclick="openCatchGameModal()">💘 Kalp Yakalama</button>
+<button type="button" class="menu-item-btn" onclick="openQuizModal()">🧠 İlişki Quizi</button>
+<button type="button" class="menu-item-btn" onclick="openWheelModal()">🎡 Sürpriz Çarkı</button>
+<button type="button" class="menu-item-btn" onclick="openExtrasModal()">✨ Aşk Ölçer & Diğerleri</button>
+<div class="menu-divider"></div>
+<button type="button" class="menu-item-btn" id="menuMusicBtn" onclick="toggleMusic()">🎵 Müziği Aç / Kapat</button>
+<button type="button" class="menu-item-btn" onclick="temaDegistir()">🎨 Tema Değiştir</button>
+</div>
 </div>
 
 <button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="En Başa Dön">⬆️</button>
@@ -1759,7 +1998,7 @@ hatırlattığı anıdadır.
 
 <br><br>
 
-Bu yüzden bu tilkiyi her gördüğümde aklıma sen geliyorsun.
+Bu yüzden bu tilkiyi her gördüğümde aklıma sen geliyorum.
 
 <br><br>
 
@@ -1809,6 +2048,7 @@ Ve her biri bizim hikâyemizin bir parçası... ❤️
 <div class="gallery-controls">
 <button class="sub-btn" id="autoSlideBtn" onclick="toggleAutoSlide()">▶️ Otomatik Slayt</button>
 <button class="sub-btn" onclick="openLightbox()">🔍 Tam Ekran Bak</button>
+<button class="sub-btn" onclick="openCloudGalleryModal()" style="border-color:#ffd166;color:#ffd166;">🖼️ Telefondan Fotoğraf Ekle / Ortak Galeri</button>
 </div>
 </section>
 
@@ -1872,120 +2112,17 @@ Seni her şeyden ve herkesten çok seviyorum. ❤️
 </div>
 </section>
 
-<div class="section-divider"><span>✨ 🎮 ✨</span></div>
-
-<section class="section" id="eglence">
-<h2>🎮 Eğlence Merkezi</h2>
-<div class="letter">
-
-<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
-<button onclick="loveMeter()">❤️ Aşk Ölçer</button>
-<button onclick="kimDahaCokSeviyor()">🤭 Kim Daha Çok Seviyor?</button>
-<button onclick="rastgeleMesaj()">🎁 Sürpriz Mesaj</button>
-</div>
-
-<p id="loveResult" style="margin-top:14px;font-size:19px;font-weight:bold;"></p>
-<p id="kimSonuc" style="margin-top:8px;font-size:18px;"></p>
-<p id="surprizMesaj" style="margin-top:8px;font-size:19px;color:#ffd7e6;"></p>
-
-<div class="game-grid">
-
-<div class="game-card">
-<div>
-<h3>🏒 Buz Hokeyi</h3>
-<p style="font-size:14px;opacity:0.88;">Bota karşı, aynı ekranda 2 kişilik veya 2 telefondan canlı odada kapış!</p>
-</div>
-<button onclick="openHockeyWindow()">Oyuna Başla 🏒</button>
-</div>
-
-<div class="game-card">
-<div>
-<h3>🧠 Bilgi Yarışı</h3>
-<p style="font-size:14px;opacity:0.88;">300+ soruluk dev havuz! Tek başına süreli yarış veya 2 telefondan ortak süreli canlı oda.</p>
-</div>
-<button onclick="openTriviaWindow()">Oyuna Başla 🧠</button>
-</div>
-
-<div class="game-card">
-<div>
-<h3>🪢 Adam Asmaca</h3>
-<p style="font-size:14px;opacity:0.88;">250+ ipuçlu kelime, 5 kategori, 3 zorluk ve 2 telefondan canlı oda!</p>
-</div>
-<button onclick="openHangmanWindow()">Oyuna Başla 🪢</button>
-</div>
-
-<div class="game-card">
-<div>
-<h3>🧩 Hafıza Kapışması</h3>
-<p style="font-size:14px;opacity:0.88;">4x4, 4x5 ve 6x6 (36 kart) mega tahta! Combo çarpanı ve canlı oda.</p>
-</div>
-<button onclick="openMemoryWindow()">Oyuna Başla 🧩</button>
-</div>
-
-<div class="game-card">
-<div>
-<h3>⭕ SOS Mega</h3>
-<p style="font-size:14px;opacity:0.88;">3x3, 5x5 ve 7x7 dev strateji tahtası! Çizgi efektleri, havai fişek ve canlı oda.</p>
-</div>
-<button onclick="openSosWindow()">Oyuna Başla ⭕</button>
-</div>
-
-<div class="game-card">
-<div>
-<h3>💘 Kalp Yakalama</h3>
-<p style="font-size:14px;opacity:0.85;">15 saniyede kaç kalp toplayabilirsin?</p>
-<p style="margin-top:8px;font-weight:bold;color:#ffd166;">
-Süre: <span id="catchTime">15</span>s | Skor: <span id="catchScore">0</span> | Rekor: <span id="catchBest">0</span>
-</p>
-<button id="catchStartBtn" onclick="startCatchGame()" style="padding:10px 20px;font-size:15px;">Oyunu Başlat 🎯</button>
-</div>
-<div id="catchArena"></div>
-</div>
-
-<div class="game-card">
-<div>
-<h3>🧠 İlişki Quizi</h3>
-<div id="quizPlayerSelect">
-<p style="font-size:15px;margin-top:10px;color:#ffd7e6;">Kim oynuyor? Seçince karşı taraf hakkında 10 soru açılır:</p>
-<div class="player-select-row">
-<button class="player-btn" onclick="selectQuizPlayer('mert')">Mert<br><small style="font-weight:400;">(İlayda hakkında)</small></button>
-<button class="player-btn" onclick="selectQuizPlayer('ilayda')">İlayda<br><small style="font-weight:400;">(Mert hakkında)</small></button>
-</div>
-</div>
-<div id="quizActiveArea" class="hidden">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
-<span id="quizModeBadge" style="font-size:12.5px;color:#ffd166;font-weight:700;"></span>
-<button class="sub-btn" onclick="backToPlayerSelect()" style="margin-top:0;padding:5px 10px;font-size:12px;">Kişi Değiştir</button>
-</div>
-<p id="quizQuestion" style="font-size:15px;margin-top:10px;color:#ffd7e6;"></p>
-<div id="quizOptions" class="quiz-options"></div>
-</div>
-</div>
-<p id="quizFeedback" style="margin-top:12px;font-size:14.5px;font-weight:bold;"></p>
-</div>
-
-<div class="game-card">
-<div>
-<h3>🎡 İlayda & Mert Çarkı</h3>
-<p style="font-size:14px;opacity:0.85;">İlayda ve Mert için özel görev/sürpriz çarkı.</p>
-<div class="wheel-wrap">
-<div class="wheel-pointer">🔻</div>
-<div class="wheel-disc" id="wheelDisc">❤️</div>
-</div>
-</div>
-<div>
-<button id="spinBtn" onclick="spinWheel()" style="padding:10px 20px;font-size:15px;">Çarkı Çevir 🎲</button>
-<p id="wheelResult" style="margin-top:12px;font-size:14.5px;font-weight:bold;color:#ffd7e6;min-height:48px;"></p>
-</div>
-</div>
-
-</div>
-
-</div>
-</section>
-
 <section class="section" style="padding-bottom:100px;">
 <p style="font-size:18px;opacity:.8;text-align:center;">✨ 27.03.2026'dan sonsuzluğa... ❤️✨</p>
+
+<div style="margin-top:20px;">
+<p style="font-size:14px;color:#ffd7e6;margin-bottom:8px;">✨ Görsel Efekt & Tema Kontrolü:</p>
+<div class="theme-panel">
+<button class="sub-btn" onclick="temaDegistir()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">🎨 Renk Paleti</button>
+<button class="sub-btn" onclick="toggleStarSpeed()" id="starSpeedBtn" style="margin-top:0;padding:8px 14px;font-size:13.5px;">🌟 Yıldız Hızı: Normal</button>
+<button class="sub-btn" onclick="spawnShootingStar()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">🌠 Kayan Yıldız Fırlat</button>
+</div>
+</div>
 
 <button onclick="surprizAc()" style="padding:15px 25px;background:#ff5f9d;color:white;border:none;border-radius:15px;cursor:pointer;margin-top:20px;">
 ❤️ Tıkla
@@ -1996,6 +2133,68 @@ Sen bu evrenin bu dünyanın ve en önemlisi benim en güzel sevgilimsin ❤️
 </p>
 </section>
 
+</div>
+
+<!-- NOTLAR PENCERESİ (FOTOĞRAF EKLEMELİ) -->
+<div id="notesModalBackdrop" class="game-window-backdrop hidden" onclick="if(event.target.id==='notesModalBackdrop') closeNotesModal()">
+<div class="game-window-card">
+<div class="game-window-top">
+<h2 style="margin:0;font-size:1.45rem;">💌 İkimizin Not Panosu</h2>
+<button type="button" class="sub-btn" onclick="closeNotesModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
+</div>
+<p style="font-size:13.5px;color:#ffd7e6;line-height:1.5;">
+Buraya yazı ve fotoğraf bırak; telefonundan yüklediğin an buluta kaydedilir, o girdiğinde hemen görür. ❤️
+</p>
+
+<div class="note-author-row">
+<button type="button" id="noteAuthorMert" class="author-pill active-mert" onclick="setNoteAuthor('Mert')">💙 Mert Yazıyor</button>
+<button type="button" id="noteAuthorIlayda" class="author-pill" onclick="setNoteAuthor('İlayda')">💖 İlayda Yazıyor</button>
+</div>
+
+<textarea id="sharedNoteInput" placeholder="Ona küçük bir not, güzel bir söz veya anı bırak... ❤️"></textarea>
+
+<div>
+<label for="notePhotoFile" class="upload-label-btn">📷 Telefondan Fotoğraf Ekle (İsteğe Bağlı)</label>
+<input type="file" id="notePhotoFile" accept="image/*" class="hidden" onchange="handleNotePhotoSelect(event)">
+<div id="notePhotoPreviewWrap" class="hidden" style="margin-top:10px;">
+<img id="notePhotoPreviewImg" src="" alt="Önizleme" style="max-height:150px;border-radius:12px;">
+<br>
+<button type="button" class="note-del-btn" onclick="clearNotePhotoSelection()" style="margin-top:6px !important;">Fotoğrafı Kaldır ✕</button>
+</div>
+</div>
+
+<button type="button" id="saveSharedNoteBtn" onclick="saveSharedNote()" style="padding:11px 24px;font-size:15.5px;">Notu Kaydet & Bırak 💌</button>
+<p id="sharedNoteStatus" style="font-size:12.5px;color:#80ed99;margin-top:8px;min-height:18px;"></p>
+
+<div class="notes-feed" id="sharedNotesFeed">
+<p style="font-size:13.5px;opacity:0.75;text-align:center;">Notlar yükleniyor...</p>
+</div>
+</div>
+</div>
+
+<!-- ORTAK BULUT GALERİ PENCERESİ (TELEFONDAN FOTO YÜKLE & KOPYALA) -->
+<div id="cloudGalleryBackdrop" class="game-window-backdrop hidden" onclick="if(event.target.id==='cloudGalleryBackdrop') closeCloudGalleryModal()">
+<div class="game-window-card">
+<div class="game-window-top">
+<h2 style="margin:0;font-size:1.45rem;">🖼️ Ortak Bulut Galerimiz</h2>
+<button type="button" class="sub-btn" onclick="closeCloudGalleryModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
+</div>
+<p style="font-size:13.5px;color:#ffd7e6;line-height:1.5;">
+Telefondan seçtiğiniz fotoğrafları buraya atın; ikiniz de istediğiniz zaman açıp bakabilirsiniz. ✨
+</p>
+
+<input type="text" id="cloudPhotoCaptionInput" placeholder="Fotoğraf açıklaması (örn: Bugünkü kahvemiz ☕)" style="margin-top:10px;padding:11px;font-size:14.5px;">
+
+<label for="cloudGalleryFileInput" class="upload-label-btn" style="border-color:#ffd166;color:#ffd166;background:rgba(255,209,102,0.14);">
+📤 Telefondan Fotoğraf Seç & Galeriye At
+</label>
+<input type="file" id="cloudGalleryFileInput" accept="image/*" multiple class="hidden" onchange="handleCloudGalleryUpload(event)">
+<p id="cloudGalleryStatus" style="font-size:12.5px;color:#80ed99;margin-top:8px;min-height:18px;"></p>
+
+<div class="cloud-gallery-grid" id="cloudGalleryGrid">
+<p style="font-size:13.5px;opacity:0.75;grid-column:1/-1;text-align:center;">Fotoğraflar yükleniyor...</p>
+</div>
+</div>
 </div>
 
 <!-- OYUN PENCERESİ -->
@@ -2235,6 +2434,65 @@ Sen bu evrenin bu dünyanın ve en önemlisi benim en güzel sevgilimsin ❤️
 <button type="button" class="sub-btn" onclick="startSosGame()">🔄 Oyunu Yeniden Başlat</button>
 </div>
 
+<!-- KALP YAKALAMA PENCERESİ -->
+<div id="catchGameWindowBody" class="hidden">
+<h3 style="color:#ff9bc8; margin-bottom: 6px;">💘 Kalp Yakalama</h3>
+<p style="font-size:14px;opacity:0.85; margin-bottom: 10px;">15 saniyede kaç kalp toplayabilirsin?</p>
+<p style="margin-bottom:12px;font-weight:bold;color:#ffd166;">
+Süre: <span id="catchTime">15</span>s | Skor: <span id="catchScore">0</span> | Rekor: <span id="catchBest">0</span>
+</p>
+<button id="catchStartBtn" onclick="startCatchGame()" style="padding:10px 20px;font-size:15px; margin-top:0;">Oyunu Başlat 🎯</button>
+<div id="catchArena"></div>
+</div>
+
+<!-- İLİŞKİ QUİZİ PENCERESİ -->
+<div id="quizWindowBody" class="hidden">
+<h3 style="color:#ff9bc8; margin-bottom: 6px;">🧠 İlişki Quizi</h3>
+<div id="quizPlayerSelect">
+<p style="font-size:15px;margin-top:10px;color:#ffd7e6;">Kim oynuyor? Seçince karşı taraf hakkında 10 soru açılır:</p>
+<div class="player-select-row">
+<button class="player-btn" onclick="selectQuizPlayer('mert')">Mert<br><small style="font-weight:400;">(İlayda hakkında)</small></button>
+<button class="player-btn" onclick="selectQuizPlayer('ilayda')">İlayda<br><small style="font-weight:400;">(Mert hakkında)</small></button>
+</div>
+</div>
+<div id="quizActiveArea" class="hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
+<span id="quizModeBadge" style="font-size:12.5px;color:#ffd166;font-weight:700;"></span>
+<button class="sub-btn" onclick="backToPlayerSelect()" style="margin-top:0;padding:5px 10px;font-size:12px;">Kişi Değiştir</button>
+</div>
+<p id="quizQuestion" style="font-size:15px;margin-top:10px;color:#ffd7e6;"></p>
+<div id="quizOptions" class="quiz-options"></div>
+</div>
+<p id="quizFeedback" style="margin-top:12px;font-size:14.5px;font-weight:bold;"></p>
+</div>
+
+<!-- SÜRPRİZ ÇARKI PENCERESİ -->
+<div id="wheelWindowBody" class="hidden">
+<h3 style="color:#ff9bc8; margin-bottom: 6px;">🎡 İlayda & Mert Çarkı</h3>
+<p style="font-size:14px;opacity:0.85; margin-bottom: 6px;">İlayda ve Mert için özel görev/sürpriz çarkı.</p>
+<div class="wheel-wrap">
+<div class="wheel-pointer">🔻</div>
+<div class="wheel-disc" id="wheelDisc">❤️</div>
+</div>
+<div style="margin-top: 14px;">
+<button id="spinBtn" onclick="spinWheel()" style="padding:10px 20px;font-size:15px; margin-top:0;">Çarkı Çevir 🎲</button>
+<p id="wheelResult" style="margin-top:12px;font-size:14.5px;font-weight:bold;color:#ffd7e6;min-height:48px;"></p>
+</div>
+</div>
+
+<!-- AŞK ÖLÇER & DİĞERLERİ PENCERESİ -->
+<div id="extrasWindowBody" class="hidden">
+<h3 style="color:#ff9bc8; margin-bottom: 14px;">✨ Aşk Ölçer & Sürprizler</h3>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+<button onclick="loveMeter()" style="margin-top:0;">❤️ Aşk Ölçer</button>
+<button onclick="kimDahaCokSeviyor()" style="margin-top:0;">🤭 Kim Daha Çok Seviyor?</button>
+<button onclick="rastgeleMesaj()" style="margin-top:0;">🎁 Sürpriz Mesaj</button>
+</div>
+<p id="loveResult" style="margin-top:14px;font-size:19px;font-weight:bold;"></p>
+<p id="kimSonuc" style="margin-top:8px;font-size:18px;"></p>
+<p id="surprizMesaj" style="margin-top:8px;font-size:19px;color:#ffd7e6;"></p>
+</div>
+
 </div>
 </div>
 
@@ -2242,9 +2500,331 @@ Sen bu evrenin bu dünyanın ve en önemlisi benim en güzel sevgilimsin ❤️
 const FIREBASE_DB_URL = "https://deneme-3439a-default-rtdb.firebaseio.com";
 
 const music = document.getElementById("bgmusic");
-const musicBtn = document.getElementById("musicBtn");
 const musicTag = document.getElementById("musicTag");
 const isMobile = window.innerWidth <= 768;
+
+/* HIZLI MENÜ AÇ/KAPA */
+function toggleControlMenu(e){
+e.stopPropagation();
+const box = document.getElementById("controlMenuDropdown");
+box.classList.toggle("hidden-menu");
+}
+
+document.addEventListener("click", (e) => {
+const menu = document.getElementById("controlMenuDropdown");
+const btn = document.getElementById("menuToggleBtn");
+if(menu && !menu.contains(e.target) && !btn.contains(e.target)){
+menu.classList.add("hidden-menu");
+}
+});
+
+/* FOTOĞRAF SIKIŞTIRMA YARDIMCISI (TELEFONDAN HIZLI YÜKLEME İÇİN) */
+function compressImageToDataUrl(file, maxSide = 960, quality = 0.78){
+return new Promise((resolve, reject) => {
+const reader = new FileReader();
+reader.onload = (ev) => {
+const img = new Image();
+img.onload = () => {
+let w = img.width;
+let h = img.height;
+if(w > maxSide || h > maxSide){
+if(w > h){ h = Math.round(h * maxSide / w); w = maxSide; }
+else{ w = Math.round(w * maxSide / h); h = maxSide; }
+}
+const canvas = document.createElement("canvas");
+canvas.width = w;
+canvas.height = h;
+const ctx = canvas.getContext("2d");
+ctx.drawImage(img, 0, 0, w, h);
+resolve(canvas.toDataURL("image/jpeg", quality));
+};
+img.onerror = reject;
+img.src = ev.target.result;
+};
+reader.onerror = reject;
+reader.readAsDataURL(file);
+});
+}
+
+function openImageLightboxDirect(src, caption){
+const lb = document.getElementById("lightbox");
+document.getElementById("lightboxImg").src = src;
+document.getElementById("lightboxCaption").innerText = caption || "";
+lb.classList.remove("hidden");
+}
+
+/* ÖZEL PENCERE: ORTAK NOT PANOSU (FOTOĞRAFLI) */
+let selectedNoteAuthor = "Mert";
+let pendingNotePhotoBase64 = "";
+
+function openNotesModal(){
+document.getElementById("notesModalBackdrop").classList.remove("hidden");
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
+loadSharedNotes();
+}
+
+function closeNotesModal(){
+document.getElementById("notesModalBackdrop").classList.add("hidden");
+}
+
+function sharedNotesUrl(){
+return `${FIREBASE_DB_URL.replace(/\/+$/, "")}/shared_love_notes.json`;
+}
+
+function singleNoteUrl(id){
+return `${FIREBASE_DB_URL.replace(/\/+$/, "")}/shared_love_notes/${encodeURIComponent(id)}.json`;
+}
+
+function setNoteAuthor(author){
+selectedNoteAuthor = author;
+document.getElementById("noteAuthorMert").classList.toggle("active-mert", author === "Mert");
+document.getElementById("noteAuthorIlayda").classList.toggle("active-ilayda", author === "İlayda");
+}
+
+function escapeNoteHtml(str){
+return String(str || "")
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;")
+.replace(/\n/g, "<br>");
+}
+
+async function handleNotePhotoSelect(e){
+const file = e.target.files && e.target.files[0];
+if(!file) return;
+const statusEl = document.getElementById("sharedNoteStatus");
+statusEl.style.color = "#ffd166";
+statusEl.innerText = "Fotoğraf hazırlanıyor...";
+try{
+pendingNotePhotoBase64 = await compressImageToDataUrl(file, 900, 0.76);
+document.getElementById("notePhotoPreviewImg").src = pendingNotePhotoBase64;
+document.getElementById("notePhotoPreviewWrap").classList.remove("hidden");
+statusEl.style.color = "#80ed99";
+statusEl.innerText = "Fotoğraf eklendi, şimdi 'Notu Kaydet' basabilirsin 📷";
+}catch(_e){
+statusEl.style.color = "#ff9bc8";
+statusEl.innerText = "Fotoğraf okunamadı.";
+}
+}
+
+function clearNotePhotoSelection(){
+pendingNotePhotoBase64 = "";
+document.getElementById("notePhotoFile").value = "";
+document.getElementById("notePhotoPreviewWrap").classList.add("hidden");
+document.getElementById("notePhotoPreviewImg").src = "";
+}
+
+async function saveSharedNote(){
+const input = document.getElementById("sharedNoteInput");
+const statusEl = document.getElementById("sharedNoteStatus");
+const btn = document.getElementById("saveSharedNoteBtn");
+const text = (input.value || "").trim();
+
+if(!text && !pendingNotePhotoBase64){
+statusEl.style.color = "#ff9bc8";
+statusEl.innerText = "Önce bir not yaz veya fotoğraf seç ❤️";
+return;
+}
+
+btn.disabled = true;
+statusEl.style.color = "#ffd166";
+statusEl.innerText = "Kaydediliyor...";
+
+const nowStr = new Date().toLocaleString("tr-TR", {
+day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+});
+
+try{
+await fetch(sharedNotesUrl(), {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+author: selectedNoteAuthor,
+text,
+image: pendingNotePhotoBase64 || "",
+date: nowStr,
+ts: Date.now()
+})
+});
+input.value = "";
+clearNotePhotoSelection();
+statusEl.style.color = "#80ed99";
+statusEl.innerText = "Notun ve fotoğrafın kaydedildi! O girdiğinde hemen görecek 💌";
+spawnBurst(window.innerWidth / 2, window.innerHeight * 0.45);
+await loadSharedNotes();
+}catch(_e){
+statusEl.style.color = "#ff9bc8";
+statusEl.innerText = "Kaydedilirken bağlantı hatası oluştu.";
+}finally{
+btn.disabled = false;
+}
+}
+
+async function deleteSharedNote(id){
+if(!id) return;
+try{
+await fetch(singleNoteUrl(id), { method: "DELETE" });
+await loadSharedNotes();
+}catch(_e){}
+}
+
+async function loadSharedNotes(){
+const feed = document.getElementById("sharedNotesFeed");
+if(!feed) return;
+try{
+const res = await fetch(sharedNotesUrl());
+const data = await res.json();
+if(!data){
+feed.innerHTML = "<p style='font-size:13.5px;opacity:0.75;text-align:center;'>Henüz bırakılmış bir not yok. İlk notu sen bırak! ✨</p>";
+return;
+}
+
+const list = Object.entries(data)
+.map(([id, item]) => ({ id, ...item }))
+.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+feed.innerHTML = "";
+list.forEach((item) => {
+const isMert = item.author === "Mert";
+const bubble = document.createElement("div");
+bubble.className = `note-bubble ${isMert ? "from-mert" : "from-ilayda"}`;
+bubble.innerHTML = `
+<div class="note-meta">
+<span style="color:${isMert ? "#72efdd" : "#ff9bc8"};">${isMert ? "💙 Mert" : "💖 İlayda"} · <small style="opacity:0.75;font-weight:500;">${escapeNoteHtml(item.date || "")}</small></span>
+<button type="button" class="note-del-btn" onclick="deleteSharedNote('${item.id}')" title="Notu Sil">Sil</button>
+</div>
+${item.text ? `<div style="font-size:14.5px;color:#fff;">${escapeNoteHtml(item.text)}</div>` : ""}
+`;
+if(item.image){
+const imgEl = document.createElement("img");
+imgEl.src = item.image;
+imgEl.className = "note-attached-img";
+imgEl.alt = "Not Fotoğrafı";
+imgEl.onclick = () => openImageLightboxDirect(item.image, `${item.author} (${item.date || ""})`);
+bubble.appendChild(imgEl);
+}
+feed.appendChild(bubble);
+});
+}catch(_e){}
+}
+
+/* ÖZEL PENCERE: ORTAK BULUT GALERİSİ */
+function openCloudGalleryModal(){
+document.getElementById("cloudGalleryBackdrop").classList.remove("hidden");
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
+loadCloudGallery();
+}
+
+function closeCloudGalleryModal(){
+document.getElementById("cloudGalleryBackdrop").classList.add("hidden");
+}
+
+function cloudGalleryUrl(){
+return `${FIREBASE_DB_URL.replace(/\/+$/, "")}/shared_cloud_gallery.json`;
+}
+
+function singleCloudPhotoUrl(id){
+return `${FIREBASE_DB_URL.replace(/\/+$/, "")}/shared_cloud_gallery/${encodeURIComponent(id)}.json`;
+}
+
+async function handleCloudGalleryUpload(e){
+const files = Array.from(e.target.files || []);
+if(files.length === 0) return;
+
+const statusEl = document.getElementById("cloudGalleryStatus");
+const capInput = document.getElementById("cloudPhotoCaptionInput");
+const baseCaption = (capInput.value || "").trim();
+const nowStr = new Date().toLocaleDateString("tr-TR");
+
+statusEl.style.color = "#ffd166";
+statusEl.innerText = `${files.length} fotoğraf galeriye yükleniyor...`;
+
+try{
+for(let i = 0; i < files.length; i++){
+const dataUrl = await compressImageToDataUrl(files[i], 1024, 0.8);
+await fetch(cloudGalleryUrl(), {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+image: dataUrl,
+caption: baseCaption || `Anımız · ${nowStr}`,
+date: nowStr,
+ts: Date.now() + i
+})
+});
+}
+capInput.value = "";
+e.target.value = "";
+statusEl.style.color = "#80ed99";
+statusEl.innerText = "Fotoğraflar ortak galeriye kaydedildi! ❤️";
+spawnConfetti(isMobile ? 12 : 20);
+await loadCloudGallery();
+}catch(_e){
+statusEl.style.color = "#ff9bc8";
+statusEl.innerText = "Yükleme sırasında hata oluştu.";
+}
+}
+
+async function deleteCloudPhoto(id){
+if(!id) return;
+try{
+await fetch(singleCloudPhotoUrl(id), { method: "DELETE" });
+await loadCloudGallery();
+}catch(_e){}
+}
+
+async function loadCloudGallery(){
+const grid = document.getElementById("cloudGalleryGrid");
+if(!grid) return;
+try{
+const res = await fetch(cloudGalleryUrl());
+const data = await res.json();
+if(!data){
+grid.innerHTML = "<p style='font-size:13.5px;opacity:0.75;grid-column:1/-1;text-align:center;'>Henüz bulut galerisine fotoğraf eklenmemiş. Yukarıdan telefonunuzdaki fotoğrafları ekleyebilirsiniz! 📸</p>";
+return;
+}
+
+const list = Object.entries(data)
+.map(([id, item]) => ({ id, ...item }))
+.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+grid.innerHTML = "";
+list.forEach((item) => {
+const card = document.createElement("div");
+card.className = "cloud-photo-card";
+
+const img = document.createElement("img");
+img.src = item.image;
+img.alt = item.caption || "Anı";
+img.onclick = () => openImageLightboxDirect(item.image, item.caption || "");
+
+const footer = document.createElement("div");
+footer.style.display = "flex";
+footer.style.justifyContent = "space-between";
+footer.style.alignItems = "center";
+footer.style.gap = "6px";
+footer.style.marginTop = "6px";
+
+const cap = document.createElement("span");
+cap.className = "cloud-photo-caption";
+cap.style.marginTop = "0";
+cap.innerText = item.caption || item.date || "";
+
+const delBtn = document.createElement("button");
+delBtn.type = "button";
+delBtn.className = "note-del-btn";
+delBtn.innerText = "Sil";
+delBtn.onclick = () => deleteCloudPhoto(item.id);
+
+footer.appendChild(cap);
+footer.appendChild(delBtn);
+card.appendChild(img);
+card.appendChild(footer);
+grid.appendChild(card);
+});
+}catch(_e){}
+}
 
 function formatClock(sec){
 const s = Math.max(0, Math.ceil(sec));
@@ -2283,13 +2863,12 @@ setTimeout(() => sp.remove(), 1200);
 }
 
 function syncMusicUI(){
+const mBtn = document.getElementById("menuMusicBtn");
 if(!music.paused){
-musicBtn.innerHTML = "🔊";
-musicBtn.classList.add("playing-pulse");
+if(mBtn) mBtn.innerHTML = "🔊 Müziği Durdur";
 musicTag.classList.remove("hidden");
 }else{
-musicBtn.innerHTML = "🎵";
-musicBtn.classList.remove("playing-pulse");
+if(mBtn) mBtn.innerHTML = "🎵 Müziği Başlat";
 musicTag.classList.add("hidden");
 }
 }
@@ -2367,6 +2946,7 @@ if(pass === "031027"){
 document.getElementById("loginScreen").style.display = "none";
 document.getElementById("content").classList.remove("hidden");
 document.getElementById("catNav").classList.remove("hidden");
+document.getElementById("menuToggleBtn").classList.remove("hidden");
 music.play().then(syncMusicUI).catch(() => {});
 handleScrollReveal();
 backToPlayerSelect();
@@ -2523,7 +3103,6 @@ let catchBest = Number(localStorage.getItem("catchHeartBest") || 0);
 let catchTimeLeft = 15;
 let catchTimer = null;
 let spawnTimer = null;
-document.getElementById("catchBest").innerText = catchBest;
 
 function startCatchGame(){
 const arena = document.getElementById("catchArena");
@@ -2564,6 +3143,7 @@ if(catchScore >= 10) spawnConfetti(isMobile ? 14 : 25);
 
 function spawnTargetHeart(){
 const arena = document.getElementById("catchArena");
+if(!arena) return;
 const h = document.createElement("span");
 const icons = ["❤️", "💖", "💘", "🫶"];
 h.className = "target-heart";
@@ -2604,7 +3184,7 @@ ilayda: [
 { soru: "6/10. Mert için İlayda neyi ifade ediyor? 💍", secenekler: ["Karısı", "Sıradan bir komşu", "Uzak bir tanıdık"], dogru: 0 },
 { soru: "7/10. Mert ve İlayda yan yanayken en keyif aldıkları şey ne? 🤗", secenekler: ["Sarılmak ve öpmek", "Hiç konuşmadan oturmak", "Aceleyle ayrılmak"], dogru: 0 },
 { soru: "8/10. Mert ve İlayda uzaktayken en keyif aldıkları şey ne? 📱", secenekler: ["Sesli veya görüntülü konuşmak (mesaj da olur gerçi)", "İletişimi kesmek", "Sadece selam vermek"], dogru: 0 },
-{ soru: "9/10. Mert'in en sevdiği şeylerden biri hangisidir? 🎮", secenekler: ["Oyun oynamak ve gezmek", "Hiçbir şey yapmamak", "Sadece alarm kurmak"], dogru: 0 },
+{ soru: "9/10. Mert'in en sevdiği şeylerden biri hangisidir? 🎮", secenekler: ["Oyun oynamak ve gezmek", "Hiçbir şey yapmak istememek", "Sadece alarm kurmak"], dogru: 0 },
 { soru: "10/10. Mert ve İlayda'nın birlikte kurduğu en büyük ortak hayallerinden biri hangisi? 🏡", secenekler: ["Birlikte kendi evlerini ve düzenlerini kurmak", "Her şeyi yarım bırakmak", "Ayrı yönlere gitmek"], dogru: 0 }
 ]
 };
@@ -2710,30 +3290,38 @@ isSpinning = false;
 }, 3250);
 }
 
-// OYUN PENCERESİ YÖNETİMİ
+// OYUN & MODAL PENCERE YÖNETİMİ
 let activeWindowType = null;
 
-function openHockeyWindow(){
-activeWindowType = "hockey";
-document.getElementById("gameWindowTitle").innerText = "🏒 Buz Hokeyi";
-document.getElementById("hockeyWindowBody").classList.remove("hidden");
+function hideAllGameBodies(){
+document.getElementById("hockeyWindowBody").classList.add("hidden");
 document.getElementById("triviaWindowBody").classList.add("hidden");
 document.getElementById("hangmanWindowBody").classList.add("hidden");
 document.getElementById("memoryWindowBody").classList.add("hidden");
 document.getElementById("sosWindowBody").classList.add("hidden");
+document.getElementById("catchGameWindowBody").classList.add("hidden");
+document.getElementById("quizWindowBody").classList.add("hidden");
+document.getElementById("wheelWindowBody").classList.add("hidden");
+document.getElementById("extrasWindowBody").classList.add("hidden");
+}
+
+function openHockeyWindow(){
+activeWindowType = "hockey";
+document.getElementById("gameWindowTitle").innerText = "🏒 Buz Hokeyi";
+hideAllGameBodies();
+document.getElementById("hockeyWindowBody").classList.remove("hidden");
 document.getElementById("gameWindowBackdrop").classList.remove("hidden");
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
 resetHockeyGame();
 }
 
 function openTriviaWindow(){
 activeWindowType = "trivia";
 document.getElementById("gameWindowTitle").innerText = "🧠 Bilgi Yarışı";
+hideAllGameBodies();
 document.getElementById("triviaWindowBody").classList.remove("hidden");
-document.getElementById("hockeyWindowBody").classList.add("hidden");
-document.getElementById("hangmanWindowBody").classList.add("hidden");
-document.getElementById("memoryWindowBody").classList.add("hidden");
-document.getElementById("sosWindowBody").classList.add("hidden");
 document.getElementById("gameWindowBackdrop").classList.remove("hidden");
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
 document.getElementById("triviaPoolSizeEl").innerText = ALL_TRIVIA_QUESTIONS.length;
 hideTriviaWinnerBanner();
 syncTriviaClock();
@@ -2742,37 +3330,72 @@ syncTriviaClock();
 function openHangmanWindow(){
 activeWindowType = "hangman";
 document.getElementById("gameWindowTitle").innerText = "🪢 Adam Asmaca";
+hideAllGameBodies();
 document.getElementById("hangmanWindowBody").classList.remove("hidden");
-document.getElementById("hockeyWindowBody").classList.add("hidden");
-document.getElementById("triviaWindowBody").classList.add("hidden");
-document.getElementById("memoryWindowBody").classList.add("hidden");
-document.getElementById("sosWindowBody").classList.add("hidden");
 document.getElementById("gameWindowBackdrop").classList.remove("hidden");
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
 resetHangmanGame();
 }
 
 function openMemoryWindow(){
 activeWindowType = "memory";
 document.getElementById("gameWindowTitle").innerText = "🧩 Hafıza Kapışması";
+hideAllGameBodies();
 document.getElementById("memoryWindowBody").classList.remove("hidden");
-document.getElementById("hockeyWindowBody").classList.add("hidden");
-document.getElementById("triviaWindowBody").classList.add("hidden");
-document.getElementById("hangmanWindowBody").classList.add("hidden");
-document.getElementById("sosWindowBody").classList.add("hidden");
 document.getElementById("gameWindowBackdrop").classList.remove("hidden");
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
 startMemoryGame();
 }
 
 function openSosWindow(){
 activeWindowType = "sos";
 document.getElementById("gameWindowTitle").innerText = "⭕ SOS Mega Strateji";
+hideAllGameBodies();
 document.getElementById("sosWindowBody").classList.remove("hidden");
-document.getElementById("hockeyWindowBody").classList.add("hidden");
-document.getElementById("triviaWindowBody").classList.add("hidden");
-document.getElementById("hangmanWindowBody").classList.add("hidden");
-document.getElementById("memoryWindowBody").classList.add("hidden");
 document.getElementById("gameWindowBackdrop").classList.remove("hidden");
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
 startSosGame();
+}
+
+function openCatchGameModal(){
+activeWindowType = "catch";
+document.getElementById("gameWindowTitle").innerText = "💘 Kalp Yakalama";
+hideAllGameBodies();
+document.getElementById("catchGameWindowBody").classList.remove("hidden");
+document.getElementById("gameWindowBackdrop").classList.remove("hidden");
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
+document.getElementById("catchBest").innerText = catchBest;
+}
+
+function openQuizModal(){
+activeWindowType = "quiz";
+document.getElementById("gameWindowTitle").innerText = "🧠 İlişki Quizi";
+hideAllGameBodies();
+document.getElementById("quizWindowBody").classList.remove("hidden");
+document.getElementById("gameWindowBackdrop").classList.remove("hidden");
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
+backToPlayerSelect();
+}
+
+function openWheelModal(){
+activeWindowType = "wheel";
+document.getElementById("gameWindowTitle").innerText = "🎡 Sürpriz Çarkı";
+hideAllGameBodies();
+document.getElementById("wheelWindowBody").classList.remove("hidden");
+document.getElementById("gameWindowBackdrop").classList.remove("hidden");
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
+}
+
+function openExtrasModal(){
+activeWindowType = "extras";
+document.getElementById("gameWindowTitle").innerText = "✨ Aşk Ölçer & Diğerleri";
+hideAllGameBodies();
+document.getElementById("extrasWindowBody").classList.remove("hidden");
+document.getElementById("gameWindowBackdrop").classList.remove("hidden");
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
+document.getElementById("loveResult").innerText = "";
+document.getElementById("kimSonuc").innerText = "";
+document.getElementById("surprizMesaj").innerText = "";
 }
 
 function closeGameWindow(){
@@ -2791,11 +3414,11 @@ function handleBackdropClick(e){
 if(e.target.id === "gameWindowBackdrop") closeGameWindow();
 }
 
-// KAYDIRMALI BUZ HOKEYİ (BOT, 2 KİŞİLİK & 2 TELEFONDAN CANLI ODA)
+// KAYDIRMALI BUZ HOKEYİ
 const hkCanvas = document.getElementById("hockeyCanvas");
-const hkCtx = hkCanvas.getContext("2d");
-const HK_W = hkCanvas.width;
-const HK_H = hkCanvas.height;
+const hkCtx = hkCanvas ? hkCanvas.getContext("2d") : null;
+const HK_W = 400;
+const HK_H = 540;
 
 let hockeyMode = "bot";
 let botDiff = "medium";
@@ -2826,12 +3449,12 @@ const activePointers = new Map();
 
 function hideHockeyWinnerBanner(){
 const el = document.getElementById("hkWinnerBanner");
-el.classList.add("hidden");
-el.innerHTML = "";
+if(el){ el.classList.add("hidden"); el.innerHTML = ""; }
 }
 
 function showHockeyWinnerBanner(msg){
 const el = document.getElementById("hkWinnerBanner");
+if(!el) return;
 el.innerHTML = msg;
 el.classList.remove("hidden");
 if(!hkCelebrated){
@@ -2932,11 +3555,13 @@ hk.vy = dirY * 5.0;
 }
 
 function updateHockeyScoreUI(){
-document.getElementById("hkScoreBottom").innerText = hk.scoreBottom;
-const topScoreNode = document.getElementById("hkScoreTop");
-if(topScoreNode) topScoreNode.innerText = hk.scoreTop;
+const botEl = document.getElementById("hkScoreBottom");
+const topEl = document.getElementById("hkScoreTop");
+if(botEl) botEl.innerText = hk.scoreBottom;
+if(topEl) topEl.innerText = hk.scoreTop;
 
 const st = document.getElementById("hkStatusBanner");
+if(!st) return;
 if(hk.scoreBottom >= winTarget){
 st.innerText = "🏆 Mavi Kazandı!";
 showHockeyWinnerBanner(`🎆 ŞAMPİYON: 💙 MAVİ (${hk.scoreBottom} - ${hk.scoreTop})! 🎆`);
@@ -3069,6 +3694,7 @@ if(hk.scoreBottom !== prevB || hk.scoreTop !== prevT) updateHockeyScoreUI();
 }
 
 function moveMalletFromClientPoint(clientX, clientY){
+if(!hkCanvas) return;
 const rect = hkCanvas.getBoundingClientRect();
 const x = ((clientX - rect.left) / rect.width) * HK_W;
 const y = ((clientY - rect.top) / rect.height) * HK_H;
@@ -3093,6 +3719,7 @@ hk.bottomY = Math.max(HK_H / 2 + hk.malletR + 8, Math.min(HK_H - hk.malletR - 18
 }
 }
 
+if(hkCanvas){
 hkCanvas.addEventListener("pointerdown", (e) => {
 hkCanvas.setPointerCapture(e.pointerId);
 activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -3111,6 +3738,7 @@ activePointers.delete(e.pointerId);
 hkCanvas.addEventListener("pointercancel", (e) => {
 activePointers.delete(e.pointerId);
 });
+}
 
 function collideMallet(mx, my, pushDown){
 const dx = hk.puckX - mx;
@@ -3129,7 +3757,8 @@ hk.vy = pushDown ? Math.max(3.6, Math.abs(ny) * speed) : -Math.max(3.6, Math.abs
 }
 
 function stepHockeyLoop(){
-if(activeWindowType === "hockey" && hk.scoreBottom < winTarget && hk.scoreTop < winTarget){
+if(activeWindowType === "hockey" && hkCtx){
+if(hk.scoreBottom < winTarget && hk.scoreTop < winTarget){
 const shouldSimulatePhysics = hockeyMode !== "live" || hkLiveSide === "blue";
 
 if(hockeyMode === "bot"){
@@ -3224,12 +3853,13 @@ hkCtx.fillStyle = "#ffd166";
 hkCtx.beginPath();
 hkCtx.arc(hk.puckX, hk.puckY, hk.puckR, 0, Math.PI * 2);
 hkCtx.fill();
+}
 
 requestAnimationFrame(stepHockeyLoop);
 }
-stepHockeyLoop();
+requestAnimationFrame(stepHockeyLoop);
 
-// GENİŞ & SÜREKLİ DEĞİŞEN BİLGİ YARIŞI (300+ SORU)
+// BİLGİ YARIŞI
 const RAW_TRIVIA_BANK = [
 ["Coğrafya","Türkiye'nin başkenti neresidir?",["İstanbul","Ankara","İzmir","Bursa"],1],
 ["Coğrafya","Türkiye'nin en kalabalık şehri hangisidir?",["Ankara","İzmir","İstanbul","Antalya"],2],
@@ -3241,8 +3871,6 @@ const RAW_TRIVIA_BANK = [
 ["Coğrafya","Türkiye'nin en büyük gölü hangisidir?",["Tuz Gölü","Van Gölü","Sapanca Gölü","Beyşehir Gölü"],1],
 ["Coğrafya","Asya ile Avrupa'yı ayıran boğazlarımızdan biri hangisidir?",["Macellan","Hürmüz","İstanbul Boğazı","Cebelitarık"],2],
 ["Coğrafya","En küçük kıta hangisidir?",["Avustralya","Avrupa","Antarktika","Güney Amerika"],0],
-["Coğrafya","Amazon Yağmur Ormanları ağırlıklı olarak hangi ülkededir?",["Peru","Brezilya","Kolombiya","Şili"],1],
-["Coğrafya","Ekvator çizgisi hangi yarım küreleri ayırır?",["Doğu ve Batı","Kuzey ve Güney","İç ve Dış","Yaz ve Kış"],1],
 ["Bilim","Güneş sistemindeki en büyük gezegen hangisidir?",["Mars","Satürn","Jüpiter","Neptün"],2],
 ["Bilim","Kızıl Gezegen olarak bilinen gezegen hangisidir?",["Venüs","Mars","Merkür","Uranüs"],1],
 ["Bilim","Su normal basınçta kaç derecede kaynar?",["90°C","100°C","110°C","80°C"],1],
@@ -3250,11 +3878,8 @@ const RAW_TRIVIA_BANK = [
 ["Bilim","Gümüşün kimyasal sembolü nedir?",["Ag","Au","Hg","Sn"],0],
 ["Bilim","Demirin kimyasal sembolü nedir?",["Ir","Fe","Mg","Zn"],1],
 ["Bilim","İnsan vücudundaki en büyük organ hangisidir?",["Karaciğer","Deri","Akciğer","Kalp"],1],
-["Bilim","Işık hızı vakumda yaklaşık kaç km/saniyedir?",["30.000","150.000","300.000","3.000.000"],2],
 ["Bilim","Suyun kimyasal formülü nedir?",["CO2","H2O","NaCl","O2"],1],
 ["Bilim","Bitkilerin güneş ışığıyla besin üretmesine ne ad verilir?",["Solunum","Fotosentez","Fermantasyon","Buharlaşma"],1],
-["Bilim","Dünya'nın doğal uydusu hangisidir?",["Phobos","Titan","Ay","Europa"],2],
-["Bilim","Periyodik tabloda 'O' sembolü hangi elemente aittir?",["Osmiyum","Oksijen","Altın","Oganesson"],1],
 ["Tarih","Ay'a ilk ayak basan astronot kimdir?",["Yuri Gagarin","Neil Armstrong","Buzz Aldrin","Michael Collins"],1],
 ["Tarih","Uzaya çıkan ilk insan kimdir?",["Yuri Gagarin","Alan Shepard","Valentina Tereşkova","John Glenn"],0],
 ["Tarih","Mona Lisa tablosunun ressamı kimdir?",["Michelangelo","Raphael","Leonardo da Vinci","Donatello"],2],
@@ -3264,155 +3889,12 @@ const RAW_TRIVIA_BANK = [
 ["Sanat & Kültür","İstiklal Marşı'nın şairi kimdir?",["Yahya Kemal","Mehmet Akif Ersoy","Namık Kemal","Ziya Gökalp"],1],
 ["Sanat & Kültür","Küçük Prens eserinin yazarı kimdir?",["Jules Verne","Antoine de Saint-Exupéry","Victor Hugo","Albert Camus"],1],
 ["Sanat & Kültür","Yıldızlı Gece tablosu kime aittir?",["Claude Monet","Vincent van Gogh","Salvador Dali","Pablo Picasso"],1],
-["Sanat & Kültür","Piyanoda kaç adet standart tuş bulunur?",["66","76","88","100"],2],
 ["Matematik & Genel","Bir günde kaç saniye vardır?",["43.200","86.400","24.000","144.000"],1],
 ["Matematik & Genel","Bir üçgenin iç açıları toplamı kaç derecedir?",["90°","180°","270°","360°"],1],
-["Matematik & Genel","Bir yılda kaç hafta vardır?",["48","50","52","54"],2],
-["Matematik & Genel","1 kilometrede kaç metre vardır?",["100","500","1000","10000"],2],
 ["Teknoloji","HTML neyin kısaltmasıdır?",["HyperText Markup Language","High Transfer Machine Logic","Home Tool Markup Link","Hyperlink Text Mode List"],0],
-["Teknoloji","Klavyede en çok kullanılan harf düzeni hangisidir?",["QWERTY","ABCD","DVORAK","COLEMAK"],0],
-["Teknoloji","Bir bayt kaç bitten oluşur?",["4","8","16","32"],1],
 ["Doğa & Hayvanlar","En hızlı kara hayvanı hangisidir?",["Aslan","Çita","At","Geyik"],1],
 ["Doğa & Hayvanlar","Uçabilen tek memeli hangisidir?",["Sincap","Yarasa","Baykuş","Penguen"],1],
-["Doğa & Hayvanlar","Balinalar hangi canlı grubundadır?",["Balık","Memeli","Sürüngen","Amfibi"],1],
-["Spor","Futbolda bir maç normal sürede kaç dakikadır?",["60","80","90","100"],2],
-["Spor","Olimpiyat halkalarında kaç renk/halka vardır?",["4","5","6","7"],1],
-["Gündem & Dünya","Birleşmiş Milletler'in merkezi hangi şehirdedir?",["Londra","Cenevre","New York","Viyana"],2],
-["Gündem & Dünya","Japonya'nın para birimi nedir?",["Yuan","Won","Yen","Ringgit"],2],
-["Gündem & Dünya","İsviçre'nin resmi dillerinden biri hangisidir?",["İspanyolca","Almanca","Portekizce","Lehçe"],1],
-["Gündem & Dünya","Kuzey yarım kürede en uzun gündüz hangi tarihte yaşanır?",["21 Aralık","21 Mart","21 Haziran","23 Eylül"],2],
-["Gündem & Dünya","Gündüz ve gece süresinin eşitlendiği günlere ne denir?",["Gündönümü","Ekinoks","Aphelion","Gelgit"],1],
-["Bilim","En sert doğal madde hangisidir?",["Kuvars","Elmas","Topaz","Korindon"],1],
-["Bilim","Dünya atmosferinde en çok bulunan gaz hangisidir?",["Oksijen","Karbondioksit","Azot","Argon"],2],
-["Bilim","Ses boşlukta yayılır mı?",["Evet","Hayır","Sadece sıcak havada","Sadece gece"],1],
-["Coğrafya","İtalya'nın şekli hangi nesneye benzetilir?",["Çizme","Yıldız","Hilal","Üçgen"],0],
-["Coğrafya","Mısır Piramitleri hangi nehrin yakınındadır?",["Fırat","Dicle","Nil","Tuna"],2],
-["Tarih","Büyük İskender'in hocası kimdir?",["Sokrat","Platon","Aristo","Pisagor"],2],
-["Sanat & Kültür","'Savaş ve Barış' romanının yazarı kimdir?",["Dostoyevski","Tolstoy","Çehov","Gogol"],1],
-["Matematik & Genel","0 sayısının Roma rakamıyla karşılığı nedir?",["V","X","L","Yoktur"],3],
-["Teknoloji","URL neyin kısaltmasıdır?",["Uniform Resource Locator","Universal Routing Link","User Reference Log","Unified Remote Layer"],0],
-["Doğa & Hayvanlar","Bukalemunlar genellikle neyle tanınır?",["Uçmakla","Renk değiştirmekle","Kabuk bağlamakla","Kış uykusuna yatmamakla"],1],
-["Gündem & Dünya","Nobel Ödülleri hangi ülkede verilir?",["Norveç ve İsveç","İsviçre ve Hollanda","Almanya ve Fransa","Kanada ve ABD"],0],
-["Coğrafya","Türkiye'nin en doğusundaki sınır illerinden biri hangisidir?",["Edirne","Iğdır","Çanakkale","Muğla"],1],
-["Bilim","İnsan DNA'sı hangi şekildedir?",["Tek sarmal","Çift sarmal","Düz zincir","Halka"],1],
-["Tarih","Matbaayı Avrupa'da geliştiren kişi kimdir?",["Johannes Gutenberg","Galileo","Kopernik","Kepler"],0],
-["Sanat & Kültür","Keman kaç tellidir?",["3","4","5","6"],1],
-["Matematik & Genel","100 sayısının %25'i kaçtır?",["15","20","25","30"],2],
-["Teknoloji","Wi-Fi hangi amaçla kullanılır?",["Kablosuz ağ bağlantısı","Ekran parlaklığı","Batarya soğutma","Ses kaydı"],0],
-["Doğa & Hayvanlar","Penguenler ağırlıklı olarak hangi yarım kürededir?",["Kuzey","Güney","Ekvator","Kutuplarda yok"],1],
-["Gündem & Dünya","Dünya Sağlık Örgütü'nün (WHO) merkezi hangi şehirdedir?",["Cenevre","Roma","Madrid","Tokyo"],0],
-["Coğrafya","Boğaziçi'ndeki köprülerimizden biri hangisidir?",["15 Temmuz Şehitler Köprüsü","Bosphorus Bridge","Golden Gate","Brooklyn"],0],
-["Bilim","Suyun donma noktası normal şartlarda kaç °C'dir?",["0°C","10°C","-10°C","32°C"],0],
-["Tarih","İlk insanlı Ay uçuşu hangi görevle yapılmıştır?",["Apollo 1","Apollo 11","Gemini 4","Vostok 1"],1],
-["Sanat & Kültür","'Suç ve Ceza' eserinin yazarı kimdir?",["Fyodor Dostoyevski","Lev Tolstoy","Franz Kafka","George Orwell"],0],
-["Matematik & Genel","Bir saatte kaç dakika vardır?",["30","60","90","120"],1],
-["Teknoloji","PDF dosya formatının açılımı nedir?",["Portable Document Format","Personal Data File","Printed Draft Folder","Public Domain Format"],0],
-["Doğa & Hayvanlar","Ahtapotların kaç kolu vardır?",["6","8","10","12"],1],
-["Gündem & Dünya","Türkiye hangi yarım kürededir?",["Güney Yarım Küre","Kuzey Yarım Küre","Batı Yarım Küre","Ekvator Altı"],1],
-["Coğrafya","İzlanda hangi okyanusun kuzeyindedir?",["Hint Okyanusu","Atlas Okyanusu","Büyük Okyanus","Kızıldeniz"],1],
-["Bilim","Güneş'e en yakın gezegen hangisidir?",["Venüs","Merkür","Mars","Dünya"],1],
-["Tarih","Fransız İhtilali hangi yılda başlamıştır?",["1776","1789","1815","1848"],1],
-["Sanat & Kültür","Origami hangi ülkeye özgü kağıt katlama sanatıdır?",["Çin","Japonya","Tayland","Güney Kore"],1],
-["Matematik & Genel","1000 sayısının yarısı kaçtır?",["250","500","750","100"],1],
-["Teknoloji","İnternette güvenli bağlantıyı gösteren protokol hangisidir?",["HTTP","HTTPS","FTP","SMTP"],1],
-["Doğa & Hayvanlar","Kutup ayıları ağırlıklı olarak nerede yaşar?",["Antarktika","Kuzey Kutup Bölgesi","Sahra","Avustralya"],1],
-["Gündem & Dünya","Birleşmiş Milletler Eğitim, Bilim ve Kültür Örgütü kısaltması nedir?",["UNESCO","UNICEF","FAO","WHO"],0],
-["Coğrafya","Hangi deniz Türkiye'nin kuzeyindedir?",["Akdeniz","Ege Denizi","Karadeniz","Marmara Denizi"],2],
-["Bilim","Kanda oksijen taşıyan protein hangisidir?",["İnsülin","Hemoglobin","Keratin","Kolajen"],1],
-["Tarih","İlk telefon patenti kime aittir?",["Thomas Edison","Alexander Graham Bell","Nikola Tesla","Guglielmo Marconi"],1],
-["Sanat & Kültür","'Hamlet' oyununun yazarı kimdir?",["William Shakespeare","Charles Dickens","Mark Twain","Jane Austen"],0],
-["Matematik & Genel","Bir düzine kaç adettir?",["6","10","12","20"],2],
-["Teknoloji","RAM bilgisayarın hangi türü belleğidir?",["Geçici çalışma belleği","Kalıcı optik disk","Güç kaynağı","Ekran kartı"],0],
-["Doğa & Hayvanlar","Develer hörgüçlerinde ne depolar?",["Sadece su","Yağ dokusu","Hava","Kum"],1],
-["Gündem & Dünya","Kuzey kutup yıldızının diğer adı nedir?",["Sirius","Polaris","Vega","Rigel"],1],
-["Coğrafya","Türkiye'nin en batısındaki il hangisidir?",["Çanakkale","Edirne","Balıkesir","Tekirdağ"],0],
-["Bilim","Elektrik akımının SI birimi nedir?",["Volt","Ohm","Amper","Watt"],2],
-["Tarih","Mısır hiyerogliflerinin çözülmesine yardımcı olan ünlü taş hangisidir?",["Rosetta Taşı","Truva Taşı","Obsidyen","Granit"],0],
-["Sanat & Kültür","Gitar genellikle kaç tellidir?",["4","6","8","12"],1],
-["Matematik & Genel","5 x 12 işleminin sonucu kaçtır?",["50","55","60","65"],2],
-["Teknoloji","GIF formatı ne için yaygın kullanılır?",["Kısa döngülü animasyon/görsel","3D modelleme","Ses sıkıştırma","Veritabanı"],0],
-["Doğa & Hayvanlar","Arılar balı hangi maddeden üretir?",["Çiçek nektarı","Ağaç kabuğu","Toprak","Çiy"],0],
-["Gündem & Dünya","Avrupa Birliği'nin ortak para birimi nedir?",["Sterlin","Frank","Euro","Krona"],2],
-["Coğrafya","Dünyanın en kalabalık ülkesi hangisidir?",["Hindistan","Çin","ABD","Endonezya"],0],
-["Coğrafya","Fransa'nın başkenti neresidir?",["Londra","Paris","Berlin","Roma"],1],
-["Coğrafya","Japonya'nın başkenti neresidir?",["Tokyo","Seul","Pekin","Kyoto"],0],
-["Coğrafya","İtalya'nın başkenti neresidir?",["Atina","Madrid","Roma","Lizbon"],2],
-["Coğrafya","Brezilya'nın başkenti neresidir?",["Rio de Janeiro","Brasilia","Sao Paulo","Salvador"],1],
-["Coğrafya","Avustralya'nın başkenti neresidir?",["Sidney","Melbourne","Canberra","Brisbane"],2],
-["Coğrafya","Kanada'nın başkenti neresidir?",["Toronto","Vancouver","Ottawa","Montreal"],2],
-["Coğrafya","Almanya'nın başkenti neresidir?",["Münih","Frankfurt","Berlin","Hamburg"],2],
-["Coğrafya","İspanya'nın başkenti neresidir?",["Barselona","Madrid","Sevilla","Valensiya"],1],
-["Coğrafya","Dünyanın en küçük yüz ölçümüne sahip ülkesi hangisidir?",["Monako","San Marino","Vatikan","Liechtenstein"],2],
-["Coğrafya","Everest Dağı hangi iki ülkenin sınırındadır?",["Çin ve Nepal","Hindistan ve Çin","Pakistan ve Çin","Butan ve Nepal"],0],
-["Coğrafya","Peri Bacaları hangi ilimizdedir?",["Nevşehir","Van","Mardin","Bursa"],0],
-["Coğrafya","Pamukkale Travertenleri hangi ilimizdedir?",["Denizli","Aydın","Muğla","İzmir"],0],
-["Coğrafya","Türkiye'nin en uzun nehri hangisidir?",["Kızılırmak","Fırat","Sakarya","Yeşilırmak"],0],
-["Coğrafya","Van Gölü hangi iki ilimiz arasındaki sınırdadır?",["Van ve Ağrı","Van ve Bitlis","Van ve Hakkari","Van ve Muş"],1],
-["Coğrafya","Galata Kulesi hangi semttedir?",["Beşiktaş","Kadıköy","Beyoğlu","Fatih"],2],
-["Coğrafya","Topkapı Sarayı hangi ilimizdedir?",["Ankara","İstanbul","Edirne","Bursa"],1],
-["Coğrafya","Sümela Manastırı hangi ilimizdedir?",["Rize","Artvin","Trabzon","Ordu"],2],
-["Coğrafya","Dünyanın en uzun nehri hangisidir?",["Amazon","Nil","Yangtze","Mississippi"],1],
-["Coğrafya","Antarktika kıtasının ortalama buz kalınlığı yaklaşık ne kadardır?",["200 metre","1 kilometre","2 kilometre","5 kilometre"],2],
-["Bilim","Suyun kaynama noktası yüksek rakımlı dağlarda neden düşer?",["Basınç azaldığı için","Sıcaklık arttığı için","Rüzgar çok olduğu için","Güneş yakın olduğu için"],0],
-["Bilim","Işığın boşluktaki hızı yaklaşık ne kadardır?",["300.000 km/s","150.000 km/s","3.000 km/s","30.000 km/s"],0],
-["Bilim","Güneş'e en uzak gezegen hangisidir?",["Neptün","Uranüs","Satürn","Jüpiter"],0],
-["Bilim","İnsan vücudundaki en sert doku hangisidir?",["Kemik","Diş minesini oluşturan doku","Kıkırdak","Tırnak"],1],
-["Bilim","Hangi kan grubu bütün gruplara kan verebilir?",["A","B","AB","0 (Sıfır)"],3],
-["Bilim","Hangi kan grubu genel alıcıdır?",["A","B","AB","0"],2],
-["Bilim","Fotosentez sırasında bitki hangi gazı tüketir?",["Oksijen","Karbondioksit","Azot","Hidrojen"],1],
-["Bilim","İnsan iskeletinde yaklaşık kaç kemik vardır?",["206","150","300","250"],0],
-["Bilim","Pusulanın ibresi hangi yönü gösterir?",["Güney Kutbu","Manyetik Kuzey Kutbu","Doğu","Batı"],1],
-["Bilim","Hangi organımız kanı filtreler?",["Kalp","Mide","Böbrek","Karaciğer"],2],
-["Bilim","Mide asidinin temel bileşeni nedir?",["Sülfürik asit","Hidroklorik asit","Asetik asit","Sitrik asit"],1],
-["Bilim","Ses hızı havada yaklaşık kaç m/s'dir?",["340","1200","1500","3000"],0],
-["Bilim","Atmosferin dünyamıza en yakın katmanı hangisidir?",["Stratosfer","Troposfer","İonosfer","Mezosfer"],1],
-["Bilim","Radyoyu icat eden mucit kimdir?",["Edison","Tesla","Marconi","Bell"],2],
-["Bilim","Telefonu icat eden kişi kimdir?",["Alexander Graham Bell","Edison","Marconi","Einstein"],0],
-["Bilim","Ampulü ticari olarak geliştiren ünlü mucit kimdir?",["Tesla","Edison","Newton","Einstein"],1],
-["Bilim","Yerçekimi kanununu bulan ünlü fizikçi kimdir?",["Einstein","Galileo","Isaac Newton","Tesla"],2],
-["Bilim","E = mc² formülü kime aittir?",["Einstein","Newton","Tesla","Hawking"],0],
-["Bilim","Karadelikler konusundaki çalışmalarıyla tanınan İngiliz fizikçi kimdir?",["Stephen Hawking","Einstein","Bohr","Edison"],0],
-["Bilim","Nobel Ödülü alan ilk kadın bilim insanı kimdir?",["Marie Curie","Rosalind Franklin","Ada Lovelace","Lise Meitner"],0],
-["Tarih","Kurtuluş Savaşı hangi antlaşma ile fiilen sona ermiştir?",["Lozan Antlaşması","Mudanya Ateşkesi","Sevr Antlaşması","Ankara Antlaşması"],1],
-["Tarih","Cumhuriyet kaç yılında ilan edilmiştir?",["1920","1923","1925","1930"],1],
-["Tarih","TBMM hangi tarihte açılmıştır?",["23 Nisan 1920","19 Mayıs 1919","29 Ekim 1923","30 Ağustos 1922"],0],
-["Tarih","Büyük Taarruz hangi yıl gerçekleşmiştir?",["1920","1921","1922","1923"],2],
-["Tarih","Çanakkale Savaşı hangi yıl olmuştur?",["1912","1915","1918","1920"],1],
-["Tarih","Osmanlı İmparatorluğu'nun kuruluş yılı kabul edilen tarih nedir?",["1299","1453","1326","1402"],0],
-["Tarih","Malazgirt Savaşı hangi yıl kazanılmıştır?",["1071","1176","1453","1299"],0],
-["Tarih","İstanbul'u kuşatan ilk Osmanlı padişahı kimdir?",["Yıldırım Bayezid","Fatih Sultan Mehmet","I. Murad","Orhan Bey"],0],
-["Tarih","Kanuni Sultan Süleyman tahtta kaç yıl kalmıştır?",["30 yıl","40 yıl","46 yıl","50 yıl"],2],
-["Tarih","Atatürk'ün doğum yılı nedir?",["1881","1885","1890","1875"],0],
-["Sanat & Kültür","'İnce Memed' romanının yazarı kimdir?",["Yaşar Kemal","Orhan Pamuk","Sabahattin Ali","Ahmet Hamdi Tanpınar"],0],
-["Sanat & Kültür","'Kürk Mantolu Madonna' kime aittir?",["Yaşar Kemal","Sabahattin Ali","Reşat Nuri","Halide Edip"],1],
-["Sanat & Kültür","'Nutuk' eserinin yazarı kimdir?",["İsmet İnönü","Mustafa Kemal Atatürk","Kazım Karabekir","Fevzi Çakmak"],1],
-["Sanat & Kültür","Louvre Müzesi hangi şehirdedir?",["Londra","Paris","Roma","Madrid"],1],
-["Sanat & Kültür","Osman Hamdi Bey'in en ünlü tablosu hangisidir?",["Kaplumbağa Terbiyecisi","Hünkar Sofası","İstanbul Hanımefendisi","Gezgin"],0],
-["Sanat & Kültür","Türkiye'nin ilk opera eserini yazan sanatçı kimdir?",["Adnan Saygun","Ulvî Cemal Erkin","Necil Kazım Akses","Itri"],0],
-["Sanat & Kültür","Hacivat ve Karagöz hangi sanat dalımızın örnekleridir?",["Orta oyunu","Karagöz gölge oyunu","Kukla","Tiyatro"],1],
-["Sanat & Kültür","Dünyanın 7 harikasından biri olan Artemis Tapınağı nerededir?",["İzmir / Selçuk","Antalya","Bodrum","Denizli"],0],
-["Sanat & Kültür","Dünyanın en büyük sinema endüstrisi olan Hollywood nerededir?",["Los Angeles, ABD","New York, ABD","Londra, İngiltere","Toronto, Kanada"],0],
-["Sanat & Kültür","Oscar Ödülleri hangi ülkeye aittir?",["İngiltere","Fransa","ABD","İtalya"],2],
-["Teknoloji & Bilgisayar","Python programlama dili adını hangi komedi grubundan almıştır?",["Monty Python","Pink Floyd","The Beatles","Queen"],0],
-["Teknoloji & Bilgisayar","İlk e-posta hangi on yılda gönderilmiştir?",["1960'lar","1970'ler","1980'lar","1990'lar"],1],
-["Teknoloji & Bilgisayar","Google arama motoru hangi yıl kurulmuştur?",["1995","1998","2000","2004"],1],
-["Teknoloji & Bilgisayar","Sosyal medya devi Facebook hangi yıl kurulmuştur?",["2002","2004","2006","2008"],1],
-["Teknoloji & Bilgisayar","Akıllı telefonlarda kullanılan işletim sistemi Android hangi şirkete aittir?",["Apple","Microsoft","Google","IBM"],2],
-["Doğa & Hayvanlar","Dünyanın en uzun boylu kara hayvanı hangisidir?",["Fil","Zürafa","Gergedan","Deve"],1],
-["Doğa & Hayvanlar","Kangurular hangi ülkeye özgüdür?",["Güney Afrika","Avustralya","Brezilya","Yeni Zelanda"],1],
-["Doğa & Hayvanlar","Kuşların uçmasını sağlayan en önemli vücut yapısı nedir?",["Dişleri","Hafif kemikleri ve tüyleri","Ağır kasları","Kalın derileri"],1],
-["Doğa & Hayvanlar","Hangi hayvan su altında günlerce nefes tutabilme yeteneğiyle bilinir?",["Timsah","Balina","Yunus","Köpekbalığı"],0],
-["Doğa & Hayvanlar","Arıların kolonilerinde en çok bulunan bireyler hangileridir?",["Kraliçe arı","Erkek arılar","İşçi arılar","Yavru arılar"],2],
-["Spor","Futbolda bir takım sahada kaç oyuncuyla yer alır?",["9","10","11","12"],2],
-["Spor","Basketbol maçında bir basket kaç sayı değerindedir (normal atış)?",["1","2 veya 3","3 veya 4","4"],1],
-["Spor","Voleybol maçında her takım sahada kaç oyuncu bulundurur?",["5","6","7","8"],1],
-["Spor","Tenis maçlarında 'Ace' ne anlama gelir?",["Servis turunun tekrarlanması","Rakibin hiç dokunamadığı doğrudan servis sayısı","Faul atışı","Hakem kararı"],1],
-["Spor","Olimpiyat bayrağındaki halkalar kaç kıtayı temsil eder?",["4 kıtayı","5 kıtayı","6 kıtayı","7 kıtayı"],1],
-["Gündem & Dünya","Avrupa Birliği'nin merkezi hangi şehirdedir?",["Brüksel","Strazburg","Frankfurt","Lüksemburg"],0],
-["Gündem & Dünya","NATO'nun merkezi nerededir?",["Brüksel, Belçika","Cenevre, İsviçre","Viyana, Avusturya","Paris, Fransa"],0],
-["Gündem & Dünya","Dünya Ticaret Örgütü'nün merkezi nerededir?",["Cenevre","Londra","New York","Berlin"],0],
-["Gündem & Dünya","Kuzey Kutbu hangi okyanusun ortasındadır?",["Arktik Okyanusu","Pasifik","Atlantik","Hint Okyanusu"],0],
-["Gündem & Dünya","Güney Kutbu hangi kıtada yer alır?",["Avustralya","Antarktika","Afrika","Asya"],1]
+["Spor","Futbolda bir maç normal sürede kaç dakikadır?",["60","80","90","100"],2]
 ];
 
 const ALL_TRIVIA_QUESTIONS = RAW_TRIVIA_BANK.map(([cat, q, opts, ans]) => ({ cat, q, opts, ans }));
@@ -3432,12 +3914,12 @@ let liveFinishedCelebrated = false;
 
 function hideTriviaWinnerBanner(){
 const banner = document.getElementById("triviaWinnerBanner");
-banner.classList.add("hidden");
-banner.innerHTML = "";
+if(banner){ banner.classList.add("hidden"); banner.innerHTML = ""; }
 }
 
 function showTriviaWinnerBanner(htmlText){
 const banner = document.getElementById("triviaWinnerBanner");
+if(!banner) return;
 banner.innerHTML = htmlText;
 banner.classList.remove("hidden");
 triggerFireworks(8);
@@ -3581,6 +4063,7 @@ pollLiveTriviaRoom();
 
 function renderLiveOutcome(blueScore, pinkScore){
 const box = document.getElementById("triviaOptsEl");
+if(!box) return;
 box.innerHTML = "";
 document.getElementById("triviaQuestionEl").innerText = "⏱️ Süre Doldu! Yarışma Tamamlandı!";
 
@@ -3594,8 +4077,10 @@ winnerText = `🎆 BERABERE! 💙 Mavi: ${blueScore} · 💖 Pembe: ${pinkScore}
 }
 
 const banner = document.getElementById("triviaWinnerBanner");
+if(banner){
 banner.innerHTML = winnerText;
 banner.classList.remove("hidden");
+}
 
 if(!liveFinishedCelebrated){
 liveFinishedCelebrated = true;
@@ -3763,7 +4248,7 @@ box.appendChild(btn);
 });
 }
 
-// ADAM ASMACA (250+ KELİME & 5 KATEGORİ)
+// ADAM ASMACA
 const HANGMAN_WORDS_BANK = [
 {cat: "city", word: "İSTANBUL", hint: "Türkiye'nin ve boğazın en büyük şehri"},
 {cat: "city", word: "ANKARA", hint: "Türkiye'nin başkenti"},
@@ -3772,69 +4257,28 @@ const HANGMAN_WORDS_BANK = [
 {cat: "city", word: "TOKYO", hint: "Japonya'nın devasa ve teknolojik başkenti"},
 {cat: "city", word: "LONDRA", hint: "Big Ben ve Thames nehrinin şehri"},
 {cat: "city", word: "ROMA", hint: "Kolezyum ve İtalya'nın tarihi başkenti"},
-{cat: "city", word: "NEW YORK", hint: "Hiç uyumayan Özgürlük Heykeli şehri"},
-{cat: "city", word: "AMSTERDAM", hint: "Kanalları ve bisikletleriyle ünlü başkent"},
-{cat: "city", word: "BARSELONA", hint: "İspanya'nın Akdeniz kıyısındaki sanat şehri"},
 {cat: "city", word: "KAPADOKYA", hint: "Peri bacaları ve sıcak hava balonlarıyla ünlü yerimiz"},
 {cat: "city", word: "ANTALYA", hint: "Akdeniz'in turizm cenneti"},
 {cat: "city", word: "İSVİÇRE", hint: "Alpleri ve çikolatalarıyla ünlü Avrupa ülkesi"},
-{cat: "city", word: "JAPONYA", hint: "Uzak doğunun ada ülkesi, sakura diyarı"},
-{cat: "city", word: "İTALYA", hint: "Çizme şeklindeki Akdeniz ülkesi"},
-{cat: "city", word: "İSPANYA", hint: "Flamenko ve boğalarıyla ünlü Akdeniz ülkesi"},
-{cat: "city", word: "FRANSA", hint: "Moda ve şaraplarıyla bilinen Avrupa ülkesi"},
-{cat: "city", word: "ALMANYA", hint: "Otomobilleri ve düzeniyle bilinen ülke"},
-{cat: "city", word: "YUNANİSTAN", hint: "Komşu Ege ülkesi ve antik kalıntılar"},
-{cat: "city", word: "BREZİLYA", hint: "Futbolu ve Rio karnavalıyla ünlü dev ülke"},
 {cat: "nature", word: "KEDİ", hint: "Evimizin tatlı mırıldanan minnoşu"},
 {cat: "nature", word: "KÖPEK", hint: "Sadık dostumuz, hav hav"},
 {cat: "nature", word: "TAVŞAN", hint: "Havuç seven uzun kulaklı tatlı hayvan"},
 {cat: "nature", word: "TİLKİ", hint: "Kurnaz ama bir o kadar tatlı dostumuz"},
-{cat: "nature", word: "ASLAN", hint: "Ormanlar kralı koca yeleli"},
-{cat: "nature", word: "KARTAL", hint: "Gökyüzünün keskin bakışlı hakimi"},
-{cat: "nature", word: "PENGUEN", hint: "Kutupların sevimli paytak kuşu"},
 {cat: "nature", word: "YUNUS", hint: "Denizlerin en akıllı ve güler yüzlü memelisi"},
 {cat: "nature", word: "KELEBEK", hint: "Tırtıldan harika bir kanatlı güzele dönüşen"},
-{cat: "nature", word: "ÇİÇEK", hint: "Baharda açan mis kokulu doğa güzelliği"},
-{cat: "nature", word: "GÜL", hint: "Aşkın ve tutkunun simgesi kırmızı çiçek"},
 {cat: "nature", word: "PAPATYA", hint: "Seviyor sevmiyor diye fallar bakılan"},
-{cat: "nature", word: "ORMAN", hint: "Binbir çeşit ağacın ve kuşun yuvası"},
-{cat: "nature", word: "DENİZ", hint: "Ucu bucağı görünmeyen mavi su kütlesi"},
-{cat: "nature", word: "GÜNEŞ", hint: "Dünyamızı ısıtan ve aydınlatan yıldızımız"},
-{cat: "nature", word: "YILDIZ", hint: "Geceleri gökyüzünde parıldayan minik ışıklar"},
-{cat: "nature", word: "AY", hint: "Gecemizin romantik gümüş küresi"},
-{cat: "nature", word: "BULUT", hint: "Gökyüzünde pamuk gibi dolaşan su buharı"},
-{cat: "nature", word: "YAĞMUR", hint: "Toprağa can veren bereketli su damlaları"},
 {cat: "nature", word: "GÖKKUŞAĞI", hint: "Yağmur sonrası gökte beliren rengarenk köprü"},
-{cat: "sci", word: "BİLİMARAŞTIRMA", hint: "Gerçekleri keşfetmek için yapılan sistematik çalışma"},
 {cat: "sci", word: "ASTRONOT", hint: "Uzaya seyahat eden cesur bilim insanı"},
 {cat: "sci", word: "TELESKOP", hint: "Uzak galaksileri ve yıldızları yakınlaştıran alet"},
-{cat: "sci", word: "ROKET", hint: "Uzay boşluğuna fırlatılan güçlü taşıt"},
-{cat: "sci", word: "GALAKSİ", hint: "Milyarlarca yıldızdan oluşan dev sistem (Samanyolu gibi)"},
+{cat: "sci", word: "GALAKSİ", hint: "Milyarlarca yıldızdan oluşan dev sistem"},
 {cat: "sci", word: "KARADELİK", hint: "Çekiminden ışığın bile kaçamadığı uzay boşluğu"},
-{cat: "sci", word: "YERÇEKİMİ", hint: "Cisimleri yere doğru çeken fiziksel kuvvet"},
-{cat: "sci", word: "FOTOSENTEZ", hint: "Bitkilerin güneş ışığıyla besin üretmesi"},
-{cat: "sci", word: "ATOM", hint: "Maddenin en küçük yapı taşlarından biri"},
-{cat: "sci", word: "DNA", hint: "Genetik şifremizi barındıran sarmal molekül"},
 {cat: "sci", word: "YAPAYZEKA", hint: "Bilgisayarların insan gibi düşünmesini sağlayan teknoloji"},
-{cat: "sci", word: "ROBOT", hint: "Otomatik görevler yapabilen mekanik cihaz"},
-{cat: "sci", word: "KODLAMA", hint: "Bilgisayara ne yapacağını komutlarla anlatma sanatı"},
-{cat: "sci", word: "İNTERNET", hint: "Dünyayı birbirine bağlayan küresel ağ"},
-{cat: "sci", word: "ALGORİTMA", hint: "Bir problemi çözmek için izlenen mantıksal yol"},
 {cat: "life", word: "KAHVE", hint: "Güne başlarken veya sohbet ederken vazgeçilmez içecek"},
 {cat: "life", word: "ÇİKOLATA", hint: "Mutluluk veren en lezzetli tatlı"},
 {cat: "life", word: "MUTLULUK", hint: "İnsanın içini dolduran huzur ve sevinç"},
 {cat: "life", word: "SEVGİ", hint: "Kalpleri birbirine bağlayan en yüce duygu"},
-{cat: "life", word: "AŞK", hint: "İki kalbin aynı anda atması, birbirimiz"},
-{cat: "life", word: "HAYAL", hint: "Gelecekte gerçekleşmesini istediğimiz güzel düşler"},
-{cat: "life", word: "ANILAR", hint: "Geçmişte yaşanan unutulmaz güzel anlar"},
-{cat: "life", word: "YARIN", hint: "Umutla beklediğimiz gelecek günler"},
-{cat: "life", word: "SÜRPRİZ", hint: "Beklenmedik anda gelen tatlı hediyeler"},
-{cat: "life", word: "GÜLÜCÜK", hint: "Yüzümüzde açan en güzel çiçek"},
 {cat: "life", word: "SARILMAK", hint: "Sevdiklerine sıkıca kollarını dolamak"},
-{cat: "life", word: "HUZUR", hint: "Zihnin ve kalbin dinlendiği sakin an"},
-{cat: "life", word: "KİTAP", hint: "Yeni dünyalara açılan sayfalık kapı"},
-{cat: "life", word: "MÜZİK", hint: "Ruhun gıdası, kulaklarımızın pasını silen melodi"},
-{cat: "life", word: "YOLCULUK", hint: "Yeni yerler keşfetmek için yapılan seyahat"}
+{cat: "life", word: "HUZUR", hint: "Zihnin ve kalbin dinlendiği sakin an"}
 ];
 
 let hmCategory = "all";
@@ -3887,8 +4331,7 @@ return `${base}/hangman_rooms/${encodeURIComponent(code)}.json`;
 
 function pickRandomHangmanWord(){
 const filtered = hmCategory === "all" ? HANGMAN_WORDS_BANK : HANGMAN_WORDS_BANK.filter(w => w.cat === hmCategory);
-const item = filtered[Math.floor(Math.random() * filtered.length)] || HANGMAN_WORDS_BANK[0];
-return item;
+return filtered[Math.floor(Math.random() * filtered.length)] || HANGMAN_WORDS_BANK[0];
 }
 
 function resetHangmanGame(){
@@ -3990,12 +4433,12 @@ renderHangmanUI();
 
 function hideHangmanWinnerBanner(){
 const banner = document.getElementById("hmWinnerBanner");
-banner.classList.add("hidden");
-banner.innerHTML = "";
+if(banner){ banner.classList.add("hidden"); banner.innerHTML = ""; }
 }
 
 function showHangmanWinnerBanner(htmlText){
 const banner = document.getElementById("hmWinnerBanner");
+if(!banner) return;
 banner.innerHTML = htmlText;
 banner.classList.remove("hidden");
 if(!hmCelebrated){
@@ -4006,9 +4449,14 @@ spawnConfetti(isMobile ? 16 : 28);
 }
 
 function renderHangmanUI(){
-document.getElementById("hmLivesEl").innerText = hmLives;
-document.getElementById("hmScoreEl").innerText = hmScore;
-document.getElementById("hmHintEl").innerText = `💡 İpucu: ${hmCurrentWordObj ? hmCurrentWordObj.hint : ""}`;
+const lEl = document.getElementById("hmLivesEl");
+const sEl = document.getElementById("hmScoreEl");
+const hEl = document.getElementById("hmHintEl");
+if(!lEl) return;
+
+lEl.innerText = hmLives;
+sEl.innerText = hmScore;
+hEl.innerText = `💡 İpucu: ${hmCurrentWordObj ? hmCurrentWordObj.hint : ""}`;
 
 const catLabels = { all: "Karışık", city: "Şehir & Ülke", nature: "Doğa & Hayvan", sci: "Bilim & Uzay", life: "Günlük & Duygu" };
 document.getElementById("hmCategoryTitleEl").innerText = `Kategori: ${catLabels[hmCategory] || "Mega"}`;
@@ -4099,7 +4547,7 @@ updatedAt: Date.now()
 }
 }
 
-// HAFIZA KAPIŞMASI (4x4, 4x5, 6x6 / 36 KART + 4 TEMA + COMBO + CANLI ODA)
+// HAFIZA KAPIŞMASI
 const MEMORY_THEMES = {
 love: ["❤️", "💖", "💘", "💋", "💍", "🌹", "✨", "🥰", "💌", "⭐", "🌙", "🫶", "🎁", "🕊️", "🌸", "🔥", "🍓", "🥂"],
 nature: ["🐶", "🐱", "🐰", "🦊", "🦁", "🐨", "🐼", "🐯", "🐵", "🦄", "🌸", "🌻", "🍀", "🍎", "🍉", "🐬", "🦋", "🐝"],
@@ -4107,7 +4555,7 @@ space: ["🚀", "🛸", "🌍", "🌕", "⭐", "🪐", "👽", "☄️", "🛰�
 mix: ["❤️", "🚀", "🐶", "🌸", "⭐", "🍕", "🎸", "🐱", "💎", "🎁", "⚽", "🌈", "🎧", "🍀", "🍦", "🎨", "🚗", "🧸"]
 };
 
-let memSize = 20; // 16, 20, 36
+let memSize = 20;
 let memTheme = "love";
 let memMode = "solo";
 let memCards = [];
@@ -4117,7 +4565,7 @@ let memLockBoard = false;
 let memCombo = 0;
 let memScore1 = 0;
 let memScore2 = 0;
-let memTurn = 1; // 1 or 2
+let memTurn = 1;
 
 let memLiveSide = "blue";
 let memRoomCode = "";
@@ -4285,12 +4733,12 @@ renderMemoryUI();
 
 function hideMemoryWinnerBanner(){
 const banner = document.getElementById("memWinnerBanner");
-banner.classList.add("hidden");
-banner.innerHTML = "";
+if(banner){ banner.classList.add("hidden"); banner.innerHTML = ""; }
 }
 
 function showMemoryWinnerBanner(htmlText){
 const banner = document.getElementById("memWinnerBanner");
+if(!banner) return;
 banner.innerHTML = htmlText;
 banner.classList.remove("hidden");
 if(!memCelebrated){
@@ -4302,19 +4750,23 @@ spawnConfetti(isMobile ? 18 : 30);
 
 function renderMemoryUI(){
 const grid = document.getElementById("memGrid");
+if(!grid) return;
 grid.innerHTML = "";
 
 const cols = memSize === 36 ? 6 : 5;
 grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
 
-document.getElementById("memScore1El").innerText = memScore1;
-document.getElementById("memScore2El").innerText = memScore2;
+const s1El = document.getElementById("memScore1El");
+const s2El = document.getElementById("memScore2El");
+const tEl = document.getElementById("memTurnLbl");
+if(s1El) s1El.innerText = memScore1;
+if(s2El) s2El.innerText = memScore2;
 
 const mySideNum = memLiveSide === "blue" ? 1 : 2;
 if(memMode === "live"){
-document.getElementById("memTurnLbl").innerText = memTurn === mySideNum ? "Sıra: Senindii!" : "Sıra: Rakipte...";
+if(tEl) tEl.innerText = memTurn === mySideNum ? "Sıra: Sende!" : "Sıra: Rakipte...";
 }else{
-document.getElementById("memTurnLbl").innerText = `Tek Kişilik (Combo: x${memCombo + 1})`;
+if(tEl) tEl.innerText = `Tek Kişilik (Combo: x${memCombo + 1})`;
 }
 
 memCards.forEach((card, index) => {
@@ -4399,15 +4851,15 @@ if(memMode === "live") pushMemoryLiveState();
 }
 }
 
-// SOS MEGA STRATEJİ (3x3, 5x5, 7x7)
+// SOS MEGA STRATEJİ
 let sosSize = 5;
 let sosMode = "bot";
 let sosChar = "S";
-let sosBoard = []; // 2D array: "", "S", "O"
-let sosTurn = "blue"; // "blue" or "pink"
+let sosBoard = [];
+let sosTurn = "blue";
 let sosBlueScore = 0;
 let sosPinkScore = 0;
-let sosLastHits = []; // highlight cells
+let sosLastHits = [];
 let sosLiveSide = "blue";
 let sosRoomCode = "";
 let sosPollTimer = null;
@@ -4541,12 +4993,12 @@ renderSosUI();
 
 function hideSosWinnerBanner(){
 const banner = document.getElementById("sosWinnerBanner");
-banner.classList.add("hidden");
-banner.innerHTML = "";
+if(banner){ banner.classList.add("hidden"); banner.innerHTML = ""; }
 }
 
 function showSosWinnerBanner(htmlText){
 const banner = document.getElementById("sosWinnerBanner");
+if(!banner) return;
 banner.innerHTML = htmlText;
 banner.classList.remove("hidden");
 if(!sosCelebrated){
@@ -4594,14 +5046,18 @@ return true;
 
 function renderSosUI(){
 const grid = document.getElementById("sosGrid");
+if(!grid) return;
 grid.innerHTML = "";
 grid.style.gridTemplateColumns = `repeat(${sosSize}, minmax(0, 1fr))`;
 
-document.getElementById("sosBlueScoreEl").innerText = sosBlueScore;
-document.getElementById("sosPinkScoreEl").innerText = sosPinkScore;
+const bEl = document.getElementById("sosBlueScoreEl");
+const pEl = document.getElementById("sosPinkScoreEl");
+const tEl = document.getElementById("sosTurnLbl");
+if(bEl) bEl.innerText = sosBlueScore;
+if(pEl) pEl.innerText = sosPinkScore;
 
 const turnName = sosTurn === "blue" ? "Mavi" : (sosMode === "bot" ? "Bot" : "Pembe");
-document.getElementById("sosTurnLbl").innerText = `Sıra: ${turnName} (${sosChar})`;
+if(tEl) tEl.innerText = `Sıra: ${turnName} (${sosChar})`;
 
 for(let r = 0; r < sosSize; r++){
 for(let c = 0; c < sosSize; c++){
@@ -4676,6 +5132,23 @@ sosTurn = "blue";
 renderSosUI();
 }
 
+// GELİŞMİŞ YILDIZ HIZI KONTROLÜ
+let starSpeedMode = 0;
+const starSpeeds = [
+{ name: "Normal", anim: "moveStars 32s linear infinite, twinkleStars 4s ease-in-out infinite alternate" },
+{ name: "Hızlı 🚀", anim: "moveStars 12s linear infinite, twinkleStars 2s ease-in-out infinite alternate" },
+{ name: "Durağan 🌙", anim: "none" }
+];
+
+function toggleStarSpeed(){
+starSpeedMode = (starSpeedMode + 1) % starSpeeds.length;
+const st = starSpeeds[starSpeedMode];
+const starsBg = document.getElementById("starsBg");
+const starSpeedBtn = document.getElementById("starSpeedBtn");
+if(starsBg) starsBg.style.animation = st.anim;
+if(starSpeedBtn) starSpeedBtn.innerText = `🌟 Yıldız Hızı: ${st.name}`;
+}
+
 // Kalpler & Yıldızlar & Galeri & Kaydırma
 setInterval(() => {
 if(document.hidden) return;
@@ -4729,12 +5202,12 @@ setTimeout(() => b.remove(), 860);
 }
 
 document.addEventListener("click", (e) => {
-if(e.target.closest("button, input, select, a, .card, .letter, .cat-nav, .lightbox, .game-window-backdrop")) return;
+if(e.target.closest("button, input, select, textarea, a, label, .card, .letter, .cat-nav, .lightbox, .game-window-backdrop")) return;
 spawnBurst(e.clientX, e.clientY);
 });
 
 const starsBg = document.getElementById("starsBg");
-if(!isMobile){
+if(!isMobile && starsBg){
 document.addEventListener("mousemove", (e) => {
 const moveX = (e.clientX / window.innerWidth - 0.5) * -18;
 const moveY = (e.clientY / window.innerHeight - 0.5) * -18;
@@ -4747,11 +5220,14 @@ const winH = window.innerHeight;
 const docH = document.documentElement.scrollHeight - winH;
 const scrolled = window.scrollY;
 const pct = docH > 0 ? Math.min(100, Math.max(0, (scrolled / docH) * 100)) : 0;
-document.getElementById("progressBar").style.width = pct + "%";
+const prog = document.getElementById("progressBar");
+if(prog) prog.style.width = pct + "%";
 
 const topBtn = document.getElementById("scrollTopBtn");
+if(topBtn){
 if(scrolled > 450) topBtn.classList.add("show");
 else topBtn.classList.remove("show");
+}
 
 document.querySelectorAll(".section").forEach((sec) => {
 if(sec.getBoundingClientRect().top < winH * 0.9) sec.classList.add("visible");
@@ -4770,7 +5246,8 @@ window.addEventListener("scroll", handleScrollReveal, { passive: true });
 window.addEventListener("resize", handleScrollReveal);
 
 function dilek(){
-document.getElementById("dilekSonuc").innerHTML = "❤️‍🩹🫶🏻 Benden başka dileğin olmadığını bende biliyorum aşkımm 😘";
+const dRes = document.getElementById("dilekSonuc");
+if(dRes) dRes.innerHTML = "❤️‍🩹🫶🏻 Benden başka dileğin olmadığını bende biliyorum aşkımm 😘";
 spawnShootingStar();
 spawnBurst(window.innerWidth / 2, window.innerHeight / 2);
 spawnConfetti(isMobile ? 12 : 22);
@@ -4795,18 +5272,22 @@ function guncelleFoto(){
 const imgEl = document.getElementById("galeriFoto");
 const lbImg = document.getElementById("lightboxImg");
 const lbCap = document.getElementById("lightboxCaption");
+if(!imgEl) return;
 imgEl.classList.add("fading");
 setTimeout(() => {
 imgEl.src = fotograflar[aktifFoto];
-document.getElementById("fotoNo").innerText = `${aktifFoto + 1} / ${fotograflar.length}`;
-document.getElementById("fotoAciklama").innerHTML = aciklamalar[aktifFoto];
+const fNo = document.getElementById("fotoNo");
+const fAc = document.getElementById("fotoAciklama");
+if(fNo) fNo.innerText = `${aktifFoto + 1} / ${fotograflar.length}`;
+if(fAc) fAc.innerHTML = aciklamalar[aktifFoto];
 imgEl.classList.remove("fading");
-lbImg.src = fotograflar[aktifFoto];
-lbCap.innerHTML = `${aciklamalar[aktifFoto]} (${aktifFoto + 1}/${fotograflar.length})`;
+if(lbImg) lbImg.src = fotograflar[aktifFoto];
+if(lbCap) lbCap.innerHTML = `${aciklamalar[aktifFoto]} (${aktifFoto + 1}/${fotograflar.length})`;
 }, 160);
 }
 
 function attachSwipe(el){
+if(!el) return;
 let startX = 0;
 let startY = 0;
 el.addEventListener("touchstart", (e) => {
@@ -4831,6 +5312,7 @@ attachSwipe(document.getElementById("lightbox"));
 
 function toggleAutoSlide(){
 const btn = document.getElementById("autoSlideBtn");
+if(!btn) return;
 if(autoSlideTimer){
 clearInterval(autoSlideTimer);
 autoSlideTimer = null;
@@ -4845,24 +5327,35 @@ autoSlideTimer = setInterval(sonrakiFoto, 2800);
 
 function openLightbox(){
 const lb = document.getElementById("lightbox");
-document.getElementById("lightboxImg").src = fotograflar[aktifFoto];
-document.getElementById("lightboxCaption").innerHTML = `${aciklamalar[aktifFoto]} (${aktifFoto + 1}/${fotograflar.length})`;
+const lbImg = document.getElementById("lightboxImg");
+const lbCap = document.getElementById("lightboxCaption");
+if(!lb) return;
+if(lbImg) lbImg.src = fotograflar[aktifFoto];
+if(lbCap) lbCap.innerHTML = `${aciklamalar[aktifFoto]} (${aktifFoto + 1}/${fotograflar.length})`;
 lb.classList.remove("hidden");
 }
 
 function closeLightbox(e){
+const lb = document.getElementById("lightbox");
+if(!lb) return;
 if(e.target.id === "lightbox" || e.target.classList.contains("lightbox-close")){
-document.getElementById("lightbox").classList.add("hidden");
+lb.classList.add("hidden");
 }
 }
 
 document.addEventListener("keydown", (e) => {
-if(document.getElementById("content").classList.contains("hidden")) return;
+const content = document.getElementById("content");
+if(content && content.classList.contains("hidden")) return;
 if(e.key === "ArrowRight") sonrakiFoto();
 if(e.key === "ArrowLeft") oncekiFoto();
 if(e.key === "Escape"){
-document.getElementById("lightbox").classList.add("hidden");
+const lb = document.getElementById("lightbox");
+if(lb) lb.classList.add("hidden");
+closeNotesModal();
+closeCloudGalleryModal();
 closeGameWindow();
+const drop = document.getElementById("controlMenuDropdown");
+if(drop) drop.classList.add("hidden-menu");
 }
 });
 
@@ -4877,6 +5370,8 @@ let aktifTema = 0;
 function temaDegistir(){
 aktifTema = (aktifTema + 1) % temalar.length;
 document.documentElement.style.setProperty("--bg-grad", temalar[aktifTema]);
+const drop = document.getElementById("controlMenuDropdown");
+if(drop) drop.classList.add("hidden-menu");
 }
 </script>
 
