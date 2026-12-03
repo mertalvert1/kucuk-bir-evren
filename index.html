@@ -1688,6 +1688,7 @@ color:#ffd7e6;
 <span style="font-size: 11px; color: #ffd7e6; font-weight: 700; padding: 2px 4px;">🎬 MEDYA & MÜZİK</span>
 <button type="button" class="menu-item-btn" onclick="openMovieModal()">🎬 Dizi & Film Takibi</button>
 <button type="button" class="menu-item-btn" onclick="openMusicUploadModal()">📱 Telefondan Müzik Ekle</button>
+<button type="button" class="menu-item-btn" onclick="openMusicPlayerModal()">🎧 Gelişmiş Müzik Oynatıcı</button>
 
 <div class="menu-divider"></div>
 <span style="font-size: 11px; color: #ffd7e6; font-weight: 700; padding: 2px 4px;">🎮 EĞLENCE & OYUNLAR</span>
@@ -2214,6 +2215,45 @@ Birlikte izlenecek veya izlenen film/dizileri ekleyin, durumunu "İzlendi / İzl
 
 <div id="movieListContainer" style="margin-top:18px;display:flex;flex-direction:column;gap:10px;max-height:360px;overflow-y:auto;text-align:left;">
 <!-- List items loaded dynamically -->
+</div>
+</div>
+</div>
+
+<!-- GELİŞMİŞ MÜZİK OYNATICI & ÇALMA LİSTESİ MODALI -->
+<div id="musicPlayerModalBackdrop" class="game-window-backdrop hidden" onclick="if(event.target.id==='musicPlayerModalBackdrop') closeMusicPlayerModal()">
+<div class="game-window-card" style="max-width:520px;">
+<div class="game-window-top">
+<h2 style="margin:0;font-size:1.45rem;">🎵 Ortak Müzik Oynatıcı</h2>
+<button type="button" class="sub-btn" onclick="closeMusicPlayerModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
+</div>
+<p style="font-size:13.5px;color:#ffd7e6;line-height:1.5;margin-bottom:12px;">
+Favori şarkılarını çal, listeyi yönet veya telefondan yeni MP3 ekle! ✨
+</p>
+
+<!-- Şu an Çalan Bilgisi -->
+<div style="background:rgba(255,95,157,0.15);border:1px solid rgba(255,155,200,0.3);border-radius:16px;padding:16px;text-align:center;margin-bottom:14px;">
+<div id="playerSongTitle" style="font-size:16px;font-weight:700;color:#ff9bc8;margin-bottom:6px;">Rafat Hasanlı - Eriyorum</div>
+<div style="display:flex;justify-content:center;gap:10px;align-items:center;margin-top:10px;">
+<button type="button" class="sub-btn" onclick="playPrevSong()" style="margin-top:0;padding:8px 14px;">⏮️</button>
+<button type="button" class="sub-btn" onclick="toggleMusic()" id="playerPlayPauseBtn" style="margin-top:0;padding:10px 20px;background:var(--accent);color:#fff;">⏸️ Durdur</button>
+<button type="button" class="sub-btn" onclick="playNextSong()" style="margin-top:0;padding:8px 14px;">⏭️</button>
+</div>
+</div>
+
+<!-- Dosya Yükleme Alanı -->
+<div style="margin-bottom:14px;">
+<label for="newMp3FileInput" class="upload-label-btn" style="border-color:#ffd166;color:#ffd166;background:rgba(255,209,102,0.14);width:100%;">
+📱 Telefonda MP3 Seç & Listeye Ekle
+</label>
+<input type="file" id="newMp3FileInput" accept="audio/*" class="hidden" onchange="handleNewMusicUpload(event)">
+</div>
+
+<!-- Çalma Listesi -->
+<div style="text-align:left;">
+<p style="font-size:13.5px;font-weight:700;color:#ffd7e6;margin-bottom:8px;">📋 Çalma Listesi</p>
+<div id="playlistContainer" style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;background:rgba(5,8,22,0.5);padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);">
+<!-- Şarkılar dinamik yüklenecek -->
+</div>
 </div>
 </div>
 </div>
@@ -6219,6 +6259,142 @@ feed.appendChild(bubble);
 feed.scrollTop = feed.scrollHeight;
 }catch(_e){}
 }
+
+// Çalma Listesi Veri Yapısı
+let playlist = [
+  { id: "default_1", name: "Rafat Hasanlı - Eriyorum", src: "Rafat Hasanlı - Eriyorum (320 kbps).mp3" }
+];
+let currentSongIndex = 0;
+
+function openMusicPlayerModal(){
+  document.getElementById("musicPlayerModalBackdrop").classList.remove("hidden");
+  document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
+  loadPlaylistFromStorage();
+}
+
+function closeMusicPlayerModal(){
+  document.getElementById("musicPlayerModalBackdrop").classList.add("hidden");
+}
+
+// Telefonda seçilen MP3'ü Base64'e çevirip kaydetme
+async function handleNewMusicUpload(e){
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+
+  const reader = new FileReader();
+  reader.onload = async function(event){
+    const base64Audio = event.target.result;
+    const newSong = {
+      id: "song_" + Date.now(),
+      name: file.name.replace(/\.[^/.]+$/, ""),
+      src: base64Audio
+    };
+
+    playlist.push(newSong);
+    savePlaylistToStorage();
+    renderPlaylistUI();
+    
+    // Yüklenen şarkıyı hemen çalmaya başla
+    currentSongIndex = playlist.length - 1;
+    playSongAtIndex(currentSongIndex);
+  };
+  reader.readAsDataURL(file);
+}
+
+function savePlaylistToStorage(){
+  try{
+    // Yerel hafızaya kaydet
+    localStorage.setItem("sevgilim_custom_playlist", JSON.stringify(playlist));
+    
+    // Ortak buluta (Firebase) kaydet ki diğer taraf da görebilsin
+    fetch(`${FIREBASE_DB_URL.replace(/\/+$/, "")}/shared_playlist.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(playlist)
+    });
+  }catch(_e){}
+}
+
+async function loadPlaylistFromStorage(){
+  try{
+    // Önce Firebase'den ortak listeyi çekmeyi dene
+    const res = await fetch(`${FIREBASE_DB_URL.replace(/\/+$/, "")}/shared_playlist.json`);
+    const data = await res.json();
+    if(data && Array.isArray(data) && data.length > 0){
+      playlist = data;
+    } else {
+      const local = localStorage.getItem("sevgilim_custom_playlist");
+      if(local) playlist = JSON.parse(local);
+    }
+  }catch(_e){
+    const local = localStorage.getItem("sevgilim_custom_playlist");
+    if(local) playlist = JSON.parse(local);
+  }
+  renderPlaylistUI();
+}
+
+function renderPlaylistUI(){
+  const container = document.getElementById("playlistContainer");
+  if(!container) return;
+  container.innerHTML = "";
+
+  playlist.forEach((song, idx) => {
+    const item = document.createElement("div");
+    item.style.display = "flex";
+    item.style.justifyContent = "space-between";
+    item.style.alignItems = "center";
+    item.style.padding = "8px 12px";
+    item.style.background = idx === currentSongIndex ? "rgba(255,95,157,0.25)" : "rgba(255,255,255,0.05)";
+    item.style.border = idx === currentSongIndex ? "1px solid var(--accent)" : "1px solid rgba(255,255,255,0.1)";
+    item.style.borderRadius = "10px";
+
+    const title = document.createElement("span");
+    title.style.fontSize = "13.5px";
+    title.style.color = idx === currentSongIndex ? "#ff9bc8" : "#fff";
+    title.style.fontWeight = idx === currentSongIndex ? "700" : "500";
+    title.innerText = `${idx + 1}. ${song.name}`;
+
+    const playBtn = document.createElement("button");
+    playBtn.type = "button";
+    playBtn.className = "note-del-btn";
+    playBtn.innerText = idx === currentSongIndex && !music.paused ? "Çalıyor 🎶" : "Çal ▶️";
+    playBtn.onclick = () => {
+      currentSongIndex = idx;
+      playSongAtIndex(idx);
+    };
+
+    item.appendChild(title);
+    item.appendChild(playBtn);
+    container.appendChild(item);
+  });
+}
+
+function playSongAtIndex(idx){
+  if(idx < 0 || idx >= playlist.length) return;
+  const song = playlist[idx];
+  music.src = song.src;
+  music.play().then(() => {
+    syncMusicUI();
+    document.getElementById("playerSongTitle").innerText = song.name;
+    document.getElementById("playerPlayPauseBtn").innerText = "⏸️ Durdur";
+    renderPlaylistUI();
+  }).catch(() => {
+    // Tarayıcı otomatik oynatma engeli durumunda
+  });
+}
+
+function playNextSong(){
+  currentSongIndex = (currentSongIndex + 1) % playlist.length;
+  playSongAtIndex(currentSongIndex);
+}
+
+function playPrevSong(){
+  currentSongIndex = (currentSongIndex - 1 + playlist.length) % playlist.length;
+  playSongAtIndex(currentSongIndex);
+}
+
+// Sayfa ilk açıldığında ortak listeyi arka planda yükle
+loadPlaylistFromStorage();
 
 </script>
 
