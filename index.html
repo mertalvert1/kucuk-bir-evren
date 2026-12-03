@@ -40,7 +40,6 @@
 <div class="menu-divider"></div>
 <span style="font-size: 11px; color: #ffd7e6; font-weight: 700; padding: 2px 4px;">🎬 MEDYA & MÜZİK</span>
 <button type="button" class="menu-item-btn" onclick="openMovieModal()">🎬 Dizi & Film Takibi</button>
-<button type="button" class="menu-item-btn" onclick="openMusicUploadModal()">📱 Telefondan Müzik Ekle</button>
 <button type="button" class="menu-item-btn" onclick="openMusicPlayerModal()">🎧 Gelişmiş Müzik Oynatıcı</button>
 
 <div class="menu-divider"></div>
@@ -562,15 +561,15 @@ Birlikte izlenecek veya izlenen film/dizileri ekleyin, durumunu "İzlendi / İzl
 </div>
 </div>
 
-<!-- GELİŞMİŞ MÜZİK OYNATICI & ÇALMA LİSTESİ MODALI -->
+<!-- TEK VE GELİŞMİŞ MÜZİK OYNATICI & ÇALMA LİSTESİ MODALI -->
 <div id="musicPlayerModalBackdrop" class="game-window-backdrop hidden" onclick="if(event.target.id==='musicPlayerModalBackdrop') closeMusicPlayerModal()">
 <div class="game-window-card" style="max-width:520px;">
 <div class="game-window-top">
-<h2 style="margin:0;font-size:1.45rem;">🎵 Ortak Müzik Oynatıcı</h2>
+<h2 style="margin:0;font-size:1.45rem;">🎵 Müzik Oynatıcı & Ekle</h2>
 <button type="button" class="sub-btn" onclick="closeMusicPlayerModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
 </div>
 <p style="font-size:13.5px;color:#ffd7e6;line-height:1.5;margin-bottom:12px;">
-Favori şarkılarını çal, listeyi yönet veya telefondan yeni MP3 ekle! ✨
+Favori şarkılarını çal, listeyi yönet veya telefondan yeni MP3 ekle (Eklediğin müzikler kalıcı olarak kaydedilir)! ✨
 </p>
 
 <div style="background:rgba(255,95,157,0.15);border:1px solid rgba(255,155,200,0.3);border-radius:16px;padding:16px;text-align:center;margin-bottom:14px;">
@@ -584,7 +583,7 @@ Favori şarkılarını çal, listeyi yönet veya telefondan yeni MP3 ekle! ✨
 
 <div style="margin-bottom:14px;">
 <label for="newMp3FileInput" class="upload-label-btn" style="border-color:#ffd166;color:#ffd166;background:rgba(255,209,102,0.14);width:100%;">
-📱 Telefonda MP3 Seç & Listeye Ekle
+📱 Telefonda MP3 Seç & Listeye Kalıcı Ekle
 </label>
 <input type="file" id="newMp3FileInput" accept="audio/*" class="hidden" onchange="handleNewMusicUpload(event)">
 </div>
@@ -594,24 +593,6 @@ Favori şarkılarını çal, listeyi yönet veya telefondan yeni MP3 ekle! ✨
 <div id="playlistContainer" style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;background:rgba(5,8,22,0.5);padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);">
 </div>
 </div>
-</div>
-</div>
-
-<!-- TELEFONDAN MÜZİK EKLEME PENCERESİ -->
-<div id="musicModalBackdrop" class="game-window-backdrop hidden" onclick="if(event.target.id==='musicModalBackdrop') closeMusicUploadModal()">
-<div class="game-window-card">
-<div class="game-window-top">
-<h2 style="margin:0;font-size:1.45rem;">📱 Telefondan Müzik Ekle</h2>
-<button type="button" class="sub-btn" onclick="closeMusicUploadModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
-</div>
-<p style="font-size:13.5px;color:#ffd7e6;line-height:1.5;">
-Telefonundan istediğin müzik dosyasını (.mp3) seçip arka planda çalmasını sağlayabilirsin! 🎵
-</p>
-<label for="musicFileInput" class="upload-label-btn" style="border-color:#ffd166;color:#ffd166;background:rgba(255,209,102,0.14);margin-top:16px;">
-🎵 Telefondan MP3 Müzik Seç
-</label>
-<input type="file" id="musicFileInput" accept="audio/*" class="hidden" onchange="handleMusicFileUpload(event)">
-<p id="musicUploadStatus" style="font-size:14px;color:#80ed99;margin-top:14px;min-height:22px;"></p>
 </div>
 </div>
 
@@ -917,32 +898,6 @@ Telefondan seçtiğiniz fotoğrafları buraya atın; ikiniz de istediğiniz zama
 <button type="button" class="sub-btn" onclick="startSosGame()">🔄 Oyunu Yeniden Başlat</button>
 </div>
 
-</div>
-</div>
-
-<!-- 1. SENKRONİZE MÜZİK ODASI MODALI -->
-<div id="syncMusicModalBackdrop" class="game-window-backdrop hidden" onclick="if(event.target.id==='syncMusicModalBackdrop') closeSyncMusicModal()">
-<div class="game-window-card">
-<div class="game-window-top">
-<h2 style="margin:0;font-size:1.45rem;">🎧 Senkronize Müzik</h2>
-<button type="button" class="sub-btn" onclick="closeSyncMusicModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
-</div>
-<p style="font-size:13.5px;color:#ffd7e6;line-height:1.5;">
-Aynı oda koduna bağlanarak ikiniz de aynı anda aynı müziği dinleyebilir, şarkı değiştirdiğinizde karşı tarafın müziği de anında senkronize olur! 🎵
-</p>
-<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0;">
-<input type="text" id="syncRoomCodeInput" placeholder="Oda Kodu (örn: muziki27)" style="max-width:190px;margin-top:0;padding:10px;font-size:14px;">
-<button type="button" class="mode-pill-btn active-mode" onclick="joinSyncMusicRoom()" style="background:#00bbf9;color:#050816;">🔗 Odaya Bağlan</button>
-</div>
-<p id="syncRoomStatusText" style="font-size:13px;color:#72efdd;margin-bottom:10px;">Odaya bağlanılmadı</p>
-
-<div style="margin-top:10px;text-align:left;background:rgba(255,255,255,0.06);padding:14px;border-radius:14px;">
-<p style="font-size:14px;font-weight:700;color:#ff9bc8;margin-bottom:6px;">🎵 Oda Çalma Listesi & Kontrol</p>
-<button type="button" class="sub-btn" onclick="syncPlayPresetMusic('Rafat Hasanlı - Eriyorum')" style="margin-top:4px;width:100%;text-align:left;">▶️ Rafat Hasanlı - Eriyorum</button>
-<button type="button" class="sub-btn" onclick="syncPlayPresetMusic('Lo-Fi Romantik Akustik')" style="margin-top:4px;width:100%;text-align:left;">▶️ Lo-Fi Romantik Akustik</button>
-<button type="button" class="sub-btn" onclick="syncTogglePlayPause()" id="syncPlayPauseBtn" style="margin-top:8px;background:var(--accent);color:#fff;width:100%;">Müziği Başlat / Durdur</button>
-<p id="syncNowPlayingText" style="font-size:13px;color:#ffd166;margin-top:8px;">Şu an çalan: Yok</p>
-</div>
 </div>
 </div>
 

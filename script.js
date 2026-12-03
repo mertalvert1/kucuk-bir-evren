@@ -192,37 +192,6 @@ container.appendChild(row);
 }catch(_e){}
 }
 
-/* 3. TELEFONDAN MÜZİK EKLEME (.MP3) */
-function openMusicUploadModal(){
-document.getElementById("musicModalBackdrop").classList.remove("hidden");
-document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
-}
-
-function closeMusicUploadModal(){
-document.getElementById("musicModalBackdrop").classList.add("hidden");
-}
-
-function handleMusicFileUpload(e){
-const file = e.target.files && e.target.files[0];
-const statusEl = document.getElementById("musicUploadStatus");
-if(!file) return;
-
-statusEl.style.color = "#ffd166";
-statusEl.innerText = "Müzik yükleniyor ve çalmaya hazırlanıyor...";
-
-const fileUrl = URL.createObjectURL(file);
-music.src = fileUrl;
-music.play().then(() => {
-syncMusicUI();
-statusEl.style.color = "#80ed99";
-statusEl.innerText = `🎵 Müzik başarıyla eklendi ve çalmaya başladı: ${file.name}`;
-musicTag.innerText = `🎵 ${file.name.substring(0, 15)}...`;
-}).catch(() => {
-statusEl.style.color = "#ff9bc8";
-statusEl.innerText = "Müzik çalınamadı, tarayıcı izni gerekebilir.";
-});
-}
-
 /* ORTAK NOT PANOSU */
 let selectedNoteAuthor = "Mert";
 let pendingNotePhotoBase64 = "";
@@ -2700,7 +2669,7 @@ if(lb) lb.classList.add("hidden");
 closeNotesModal();
 closeCloudGalleryModal();
 closeMovieModal();
-closeMusicUploadModal();
+closeMusicPlayerModal();
 closeGameWindow();
 const drop = document.getElementById("controlMenuDropdown");
 if(drop) drop.classList.add("hidden-menu");
@@ -2720,92 +2689,6 @@ aktifTema = (aktifTema + 1) % temalar.length;
 document.documentElement.style.setProperty("--bg-grad", temalar[aktifTema]);
 const drop = document.getElementById("controlMenuDropdown");
 if(drop) drop.classList.add("hidden-menu");
-}
-
-/* SENKRONİZE MÜZİK ODASI & CANLI SOHBET SCRIPTLERİ */
-let activeSyncRoom = "";
-let syncPollTimer = null;
-let isMyAction = false;
-
-function openSyncMusicModal(){
-document.getElementById("syncMusicModalBackdrop").classList.remove("hidden");
-document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
-}
-
-function closeSyncMusicModal(){
-document.getElementById("syncMusicModalBackdrop").classList.add("hidden");
-}
-
-function syncRoomUrlCustom(code){
-return `${FIREBASE_DB_URL.replace(/\/+$/, "")}/sync_music_rooms/${encodeURIComponent(code)}.json`;
-}
-
-async function joinSyncMusicRoom(){
-const code = (document.getElementById("syncRoomCodeInput").value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
-if(!code){
-document.getElementById("syncRoomStatusText").innerText = "Lütfen bir oda kodu yaz.";
-return;
-}
-activeSyncRoom = code;
-document.getElementById("syncRoomStatusText").innerText = "Odaya bağlanılıyor...";
-
-try{
-const res = await fetch(syncRoomUrlCustom(code));
-let data = await res.json();
-if(!data){
-data = { song: "Rafat Hasanlı - Eriyorum", isPlaying: false, time: Date.now(), updatedBy: "Mert", ts: Date.now() };
-await fetch(syncRoomUrlCustom(code), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-}
-document.getElementById("syncRoomStatusText").innerText = `Oda: ${code} · Bağlandı 🎧`;
-if(syncPollTimer) clearInterval(syncPollTimer);
-syncPollTimer = setInterval(pollSyncMusicRoom, 1200);
-}catch(_e){
-document.getElementById("syncRoomStatusText").innerText = "Bağlantı hatası.";
-}
-}
-
-async function updateSyncRoomState(song, isPlaying){
-if(!activeSyncRoom) return;
-isMyAction = true;
-try{
-await fetch(syncRoomUrlCustom(activeSyncRoom), {
-method: "PATCH",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ song, isPlaying, ts: Date.now() })
-});
-}catch(_e){}
-}
-
-async function pollSyncMusicRoom(){
-if(!activeSyncRoom) return;
-try{
-const res = await fetch(syncRoomUrlCustom(activeSyncRoom));
-const data = await res.json();
-if(!data) return;
-
-document.getElementById("syncNowPlayingText").innerText = `Şu an çalan: ${data.song || "Yok"} (${data.isPlaying ? "Çalıyor 🎶" : "Duraklatıldı ⏸️"})`;
-if(data.song && !isMyAction){
-musicTag.innerText = `🎵 ${data.song}`;
-}
-isMyAction = false;
-}catch(_e){}
-}
-
-function syncPlayPresetMusic(songName){
-document.getElementById("syncNowPlayingText").innerText = `Şu an çalan: ${songName} (Çalıyor 🎶)`;
-musicTag.innerText = `🎵 ${songName}`;
-if(music.paused) music.play().catch(()=>{});
-updateSyncRoomState(songName, true);
-}
-
-function syncTogglePlayPause(){
-if(music.paused){
-music.play().catch(()=>{});
-updateSyncRoomState("Rafat Hasanlı - Eriyorum", true);
-}else{
-music.pause();
-updateSyncRoomState("Rafat Hasanlı - Eriyorum", false);
-}
 }
 
 /* CANLI SOHBET SCRIPTLERİ */
@@ -2910,7 +2793,7 @@ feed.scrollTop = feed.scrollHeight;
 }catch(_e){}
 }
 
-// Çalma Listesi
+// Kalıcı Çalma Listesi ve Müzik Oynatıcı Yönetimi
 let playlist = [
   { id: "default_1", name: "Rafat Hasanlı - Eriyorum", src: "Rafat Hasanlı - Eriyorum (320 kbps).mp3" }
 ];
@@ -2951,7 +2834,10 @@ async function handleNewMusicUpload(e){
 
 function savePlaylistToStorage(){
   try{
+    // LocalStorage'a kalıcı olarak kaydet (Çık gir yapınca gitmesin diye)
     localStorage.setItem("sevgilim_custom_playlist", JSON.stringify(playlist));
+    
+    // Firebase bulutuna da yedekle
     fetch(`${FIREBASE_DB_URL.replace(/\/+$/, "")}/shared_playlist.json`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -2962,15 +2848,18 @@ function savePlaylistToStorage(){
 
 async function loadPlaylistFromStorage(){
   try{
+    // Önce Firebase'den dene
     const res = await fetch(`${FIREBASE_DB_URL.replace(/\/+$/, "")}/shared_playlist.json`);
     const data = await res.json();
     if(data && Array.isArray(data) && data.length > 0){
       playlist = data;
     } else {
+      // Firebase'de yoksa LocalStorage'dan al
       const local = localStorage.getItem("sevgilim_custom_playlist");
       if(local) playlist = JSON.parse(local);
     }
   }catch(_e){
+    // Hata durumunda LocalStorage'a başvur
     const local = localStorage.getItem("sevgilim_custom_playlist");
     if(local) playlist = JSON.parse(local);
   }
@@ -3035,4 +2924,5 @@ function playPrevSong(){
   playSongAtIndex(currentSongIndex);
 }
 
+// Sayfa açıldığında kayıtlı listeyi hafızadan yükle
 loadPlaylistFromStorage();
