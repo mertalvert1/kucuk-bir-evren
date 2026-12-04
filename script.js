@@ -4,6 +4,28 @@ const music = document.getElementById("bgmusic");
 const musicTag = document.getElementById("musicTag");
 const isMobile = window.innerWidth <= 768;
 
+/* SARAY ODALARI ARASI GEÇİŞ SİSTEMİ */
+function enterRoom(roomId){
+  const targetRoom = document.getElementById(roomId);
+  if(!targetRoom) return;
+
+  document.querySelectorAll(".palace-room").forEach((room) => {
+    room.classList.add("hidden");
+    room.classList.remove("active-room");
+  });
+
+  targetRoom.classList.remove("hidden");
+  void targetRoom.offsetWidth;
+  targetRoom.classList.add("active-room");
+
+  document.querySelectorAll(".room-nav-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-room") === roomId);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  handleScrollReveal();
+}
+
 /* HIZLI MENÜ AÇ/KAPA */
 function toggleControlMenu(e){
 e.stopPropagation();
@@ -553,7 +575,7 @@ function recordVisitAndWelcome(){
 const el = document.getElementById("welcomeTitle");
 const subEl = document.getElementById("welcomeSub");
 const visitPill = document.getElementById("visitCounterPill");
-const fullText = "Hoş Geldin Sevgilim ❤️";
+const fullText = "Hoş Geldin Prensesim ❤️";
 
 const lastVisit = localStorage.getItem("sevgilimLastVisit");
 const prevCount = Number(localStorage.getItem("sevgilimVisitCount") || 0);
@@ -565,8 +587,8 @@ day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-d
 localStorage.setItem("sevgilimLastVisit", nowText);
 localStorage.setItem("sevgilimVisitCount", String(currentCount));
 
-if(visitPill) visitPill.innerText = `✨ ${currentCount}. giriş`;
-if(lastVisit) subEl.innerText = `✨ Her geldiğinde seni aynı sevgiyle karşılıyor · Önceki giriş: ${lastVisit}`;
+if(visitPill) visitPill.innerText = `👑 ${currentCount}. saray ziyareti`;
+if(lastVisit) subEl.innerText = `✨ Sarayın kapıları senin için her zaman açık · Önceki geliş: ${lastVisit}`;
 
 el.innerText = "";
 let i = 0;
@@ -580,24 +602,31 @@ if(i >= fullText.length) clearInterval(timer);
 function checkPassword(){
 const pass = document.getElementById("password").value;
 const card = document.getElementById("loginCard");
+const loginScreen = document.getElementById("loginScreen");
 
 if(pass === "031027"){
-document.getElementById("loginScreen").style.display = "none";
+loginScreen.classList.add("doors-open");
+music.play().then(syncMusicUI).catch(() => {});
+triggerFireworks(6);
+
+setTimeout(() => {
+loginScreen.style.display = "none";
 document.getElementById("floatingLiveChatWidget").style.display = "block";
 document.getElementById("content").classList.remove("hidden");
 document.getElementById("catNav").classList.remove("hidden");
 document.getElementById("menuToggleBtn").classList.remove("hidden");
-music.play().then(syncMusicUI).catch(() => {});
+enterRoom("room-taht");
 handleScrollReveal();
 recordVisitAndWelcome();
 loadMood();
 spawnShootingStar();
 spawnConfetti(isMobile ? 14 : 25);
+}, 1050);
 }else{
 card.classList.remove("shake");
 void card.offsetWidth;
 card.classList.add("shake");
-alert("Şifre yanlış ❤️");
+alert("Saray anahtarı yanlış sevgilim ❤️");
 }
 }
 
@@ -689,7 +718,7 @@ updateCounter();
 setInterval(updateCounter, 1000);
 
 function spawnConfetti(count = 24){
-const colors = ["#ff5f9d", "#ffd166", "#ff9bc8", "#80ed99", "#a0c4ff", "#ffffff"];
+const colors = ["#e05697", "#f5cb5c", "#ffc2d4", "#80ed99", "#a0c4ff", "#ffffff"];
 for(let i = 0; i < count; i++){
 const piece = document.createElement("div");
 piece.className = "confetti-piece";
@@ -1228,7 +1257,6 @@ requestAnimationFrame(stepHockeyLoop);
 
 // BİLGİ YARIŞI
 const RAW_TRIVIA_BANK = [
-  // COĞRAFYA
   ["Coğrafya", "Dünyanın en derin okyanus çukuru olan Mariana Çukuru hangi okyanusta yer alır?", ["Atlas Okyanusu", "Hint Okyanusu", "Büyük Okyanus (Pasifik)", "Arktik Okyanusu"], 2],
   ["Coğrafya", "Karasal iklimin en belirgin özellikleri arasında yer alan ve yıllık sıcaklık farkının en fazla olduğu bölgemiz hangisidir?", ["İç Anadolu", "Doğu Anadolu", "Güneydoğu Anadolu", "İç Ege"], 1],
   ["Coğrafya", "Hangi iki kıtayı birbirinden ayıran Ural Dağları, Rusya coğrafyasında doğal bir sınır oluşturur?", ["Asya - Avrupa", "Afrika - Asya", "Kuzey Amerika - Güney Amerika", "Avrupa - Afrika"], 0],
@@ -1242,13 +1270,11 @@ const RAW_TRIVIA_BANK = [
   ["Coğrafya", "Türkiye'nin en büyük yüz ölçümüne sahip ili hangisidir?", ["Ankara", "Sivas", "Konya", "Erzurum"], 2],
   ["Coğrafya", "Japonya'nın başkenti Tokyo hangi ada üzerinde yer alır?", ["Honshu", "Hokkaido", "Kyushu", "Shikoku"], 0],
   ["Coğrafya", "Avustralya'nın başkenti Sydney mi yoksa Canberra mı?", ["Sydney", "Melbourne", "Canberra", "Brisbane"], 2],
-  ["Coğrafya", "Mısır'ın başkenti Kahri hangi nehrin kıyısında kurulmuştur?", ["Amazon", "Fırat", "Nil", "Dicle"], 2],
+  ["Coğrafya", "Mısır'ın başkenti Kahire hangi nehrin kıyısında kurulmuştur?", ["Amazon", "Fırat", "Nil", "Dicle"], 2],
   ["Coğrafya", "Hangi ülkenin bayrağında akçaağaç yaprağı bulunur?", ["ABD", "Kanada", "İsveç", "Norveç"], 1],
-
-  // TARİH
   ["Tarih", "Osmanlı İmparatorluğu'nun kuruluş dönemi başkenti olan ve Bursa'dan önceki ilk idari merkezi hangisidir?", ["İznik", "Söğüt / Bilecik", "Edirne", "İstanbul"], 1],
   ["Tarih", "Fransız İhtilali hangi yıl gerçekleşmiştir?", ["1683", "1789", "1848", "1914"], 1],
-  ["Tarih", "İstanbul hangi yıl feth edilmiştir?", ["1453", "1402", "1516", "1299"], 0],
+  ["Tarih", "İstanbul hangi yıl fethedilmiştir?", ["1453", "1402", "1516", "1299"], 0],
   ["Tarih", "Türkiye Cumhuriyeti'nin ilk başbakanı kimdir?", ["İsmet İnönü", "Fevzi Çakmak", "Kazım Karabekir", "Celal Bayar"], 0],
   ["Tarih", "İkinci Dünya Savaşı hangi yıllar arasında gerçekleşmiştir?", ["1914-1918", "1939-1945", "1929-1933", "1950-1953"], 1],
   ["Tarih", "Mısır piramitlerini inşa eden antik uygarlık hangisidir?", ["Romalılar", "Yunanlar", "Antik Mısırlılar", "Persler"], 2],
@@ -1257,14 +1283,12 @@ const RAW_TRIVIA_BANK = [
   ["Tarih", "İlk çağda yazıyı icat eden medeniyet hangisidir?", ["Sümerler", "Hititler", "Lidyalılar", "Frigler"], 0],
   ["Tarih", "Parayı ilk defa ticaret amacıyla kullanan uygarlık hangisidir?", ["Lidyalılar", "İyonlar", "Urartular", "Sümerler"], 0],
   ["Tarih", "Mustafa Kemal Atatürk'e 'Gazi' unvanı hangi savaştan sonra verilmiştir?", ["Çanakkale Savaşı", "Sakarya Meydan Muharebesi", "Büyük Taarruz", "I. İnönü Savaşı"], 1],
-  ["Tarih", "Roma İmparatorluğu'nu Doğu ve Batı olarak ikiye ayıran imparator kimdir?", ["Jil Sezar", "I. Theodosius", "Augustus", "Neron"], 1],
+  ["Tarih", "Roma İmparatorluğu'nu Doğu ve Batı olarak ikiye ayıran imparator kimdir?", ["Jül Sezar", "I. Theodosius", "Augustus", "Neron"], 1],
   ["Tarih", "Malazgirt Savaşı hangi yıl yapılmıştır?", ["1071", "1176", "1243", "1453"], 0],
   ["Tarih", "Lale Devri'nin padişahı kimdir?", ["III. Ahmed", "IV. Murad", "Kanuni Sultan Süleyman", "II. Mahmud"], 0],
   ["Tarih", "Birinci Dünya Savaşı'nı bitiren anlaşma hangisidir?", ["Lozan Anlaşması", "Versay Antlaşması", "Sevr Antlaşması", "Paris Antlaşması"], 1],
-
-  // BİLİF & TEKNOLOJİ
   ["Bilim", "Genetik kodun temel yapı taşı olan DNA'nın ikili sarmal yapısını 1953 yılında çözen bilim insanları kimlerdir?", ["Albert Einstein ve Max Planck", "James Watson ve Francis Crick", "Marie Curie ve Pierre Curie", "Charles Darwin ve Alfred Wallace"], 1],
-  ["Bilim", "Radyaktiviteyi keşfeden ve Nobel Ödülü kazanan ilk kadın bilim insanı kimdir?", ["Rosalind Franklin", "Ada Lovelace", "Marie Curie", "Lise Meitner"], 2],
+  ["Bilim", "Radyoaktiviteyi keşfeden ve Nobel Ödülü kazanan ilk kadın bilim insanı kimdir?", ["Rosalind Franklin", "Ada Lovelace", "Marie Curie", "Lise Meitner"], 2],
   ["Bilim", "Güneş sistemindeki en büyük gezegen hangisidir?", ["Satürn", "Jüpiter", "Mars", "Neptün"], 1],
   ["Bilim", "Suyun kimyasal formülü nedir?", ["CO2", "H2O", "NaCl", "O2"], 1],
   ["Bilim", "Işığın boşluktaki hızı yaklaşık olarak saniyede kaç kilometredir?", ["300.000", "150.000", "1.000.000", "30.000"], 0],
@@ -1278,8 +1302,6 @@ const RAW_TRIVIA_BANK = [
   ["Bilim", "Periyodik tablonun ilk elementi olan hafif gaz hangisidir?", ["Helyum", "Hidrojen", "Oksijen", "Azot"], 1],
   ["Bilim", "Yapay zeka çalışmalarında çığır açan 'Turing Testi'ni geliştiren matematikçi kimdir?", ["Alan Turing", "Stephen Hawking", "John von Neumann", "Blaise Pascal"], 0],
   ["Bilim", "Mikroskopla hücreyi ilk kez gözlemleyen ve 'hücre' adını veren bilim insanı kimdir?", ["Robert Hooke", "Antonie van Leeuwenhoek", "Louis Pasteur", "Gregor Mendel"], 0],
-
-  // SANAT & EDEBİYAT
   ["Sanat", "Mona Lisa tablosunun dünyaca ünlü ressamı kimdir?", ["Vincent van Gogh", "Leonardo da Vinci", "Pablo Picasso", "Claude Monet"], 1],
   ["Sanat", "İstiklal Marşı'mızın şairi kimdir?", ["Mehmet Akif Ersoy", "Orhan Veli", "Nazım Hikmet", "Ahmet Hamdi Tanpınar"], 0],
   ["Sanat", "Çalıkuşu romanının yazarı kimdir?", ["Reşat Nuri Güntekin", "Halide Edip Adıvar", "Yaşar Kemal", "Peyami Safa"], 0],
@@ -1289,9 +1311,7 @@ const RAW_TRIVIA_BANK = [
   ["Sanat", "Kaplumbağa Terbiyecisi tablosunun ünlü Türk ressamı kimdir?", ["Osman Hamdi Bey", "Şeker Ahmed Paşa", "İbrahim Çallı", "Hoca Ali Rıza"], 0],
   ["Sanat", "Sefiller romanının yazarı kimdir?", ["Honoré de Balzac", "Victor Hugo", "Alexandre Dumas", "Albert Camus"], 1],
   ["Sanat", "Nobel Edebiyat Ödülü'nü kazanan ilk Türk yazar kimdir?", ["Yaşar Kemal", "Orhan Pamuk", "Aziz Nesin", "Ahmet Ümit"], 1],
-  ["Sanat", "Kürk Mantout Madonna kitabının yazarı kimdir?", ["Sabahattin Ali", "Orhan Kemal", "Yakup Kadri", "Refik Halit Karay"], 0],
-
-  // SİNEMA & DİZİ & KÜLTÜR
+  ["Sanat", "Kürk Mantolu Madonna kitabının yazarı kimdir?", ["Sabahattin Ali", "Orhan Kemal", "Yakup Kadri", "Refik Halit Karay"], 0],
   ["Kültür", "Yüzüklerin Efendisi serisinde Tek Yüzük'ü yok etmek için yola çıkan kahraman hobbit kimdir?", ["Bilbo Baggins", "Frodo Baggins", "Samwise Gamgee", "Gandalf"], 1],
   ["Kültür", "Harry Potter serisinde büyücülük okulunun adı nedir?", ["Hogwarts", "Beauxbatons", "Durmstrang", "Ilvermorny"], 0],
   ["Kültür", "Oscar Ödülleri'ni veren kurum hangi ülkededir?", ["İngiltere", "Fransa", "Amerika Birleşik Devletleri", "İtalya"], 2],
@@ -1302,8 +1322,6 @@ const RAW_TRIVIA_BANK = [
   ["Kültür", "Sherlock Holmes'un dedektiflik yaptığı ve dedektiflik ofisinin bulunduğu ünlü Londra sokağı hangisidir?", ["Baker Street", "Abbey Road", "Downing Street", "Wall Street"], 0],
   ["Kültür", "Animasyon devi stüdyo Ghibli'nin kurucularından olan ve 'Ruhların Kaçışı' filmiyle Oscar alan yönetmen kimdir?", ["Hayao Miyazaki", "Makoto Shinkai", "Satoshi Kon", "Mamoru Hosoda"], 0],
   ["Kültür", "Türk sinemasının unutulmaz karakteri İnek Şaban'ı canlandıran efsane oyuncu kimdir?", ["Şener Şen", "Kemal Sunal", "İlyas Salman", "Tarık Akan"], 1],
-
-  // SPOR
   ["Spor", "Futbolda bir takım sahada aynı anda en fazla kaç oyuncu bulundurabilir?", ["9", "10", "11", "12"], 2],
   ["Spor", "Modern Olimpiyat Oyunları'nın ilk kez düzenlendiği şehir hangisidir?", ["Paris", "Atina", "Roma", "Londra"], 1],
   ["Spor", "NBA tarihinde 'Kral' lakabıyla bilinen ve tüm zamanların en çok sayı atan basketbolcularından biri olan yıldız kimdir?", ["Michael Jordan", "Kobe Bryant", "LeBron James", "Stephen Curry"], 2],
@@ -1314,8 +1332,6 @@ const RAW_TRIVIA_BANK = [
   ["Spor", "Milli atletimiz Naim Süleymanoğlu hangi branşta dünya ve olimpiyat rekorları kırmıştır?", ["Halter", "Atletizm", "Güreş", "Boks"], 0],
   ["Spor", "Formula 1 yarışlarında en çok dünya şampiyonluğu kazanan pilotlardan biri olan İngiliz efsane kimdir?", ["Max Verstappen", "Lewis Hamilton", "Michael Schumacher", "Ayrton Senna"], 1],
   ["Spor", "Satranç oyununda başlangıçta her oyuncunun kaç piyonu bulunur?", ["6", "8", "10", "16"], 1],
-
-  // GENEL KÜLTÜR & MÜZİK
   ["Müzik", "Dörtlü müzik grubu The Beatles hangi ülkenin şehrinden çıkmıştır?", ["ABD", "İngiltere", "İsveç", "Kanada"], 1],
   ["Müzik", "Piyanonun kaç tane tuşu vardır?", ["72", "82", "88", "96"], 2],
   ["Müzik", "Türk halk müziğinin efsanevi ismi ve bağlama üstadı 'Neşet Ertaş' hangi yörenin sanatçısıdır?", ["Kırşehir", "Sivas", "Erzurum", "Trabzon"], 0],
@@ -2591,210 +2607,329 @@ star.style.left = (55 + Math.random() * 45) + "vw";
 document.body.appendChild(star);
 setTimeout(() => star.remove(), 1450);
 }
-setInterval(spawnShootingStar, 6000);
+
+setInterval(() => {
+if(!document.hidden) spawnShootingStar();
+}, isMobile ? 8000 : 4800);
 
 function spawnBurst(x, y){
-const icons = ["❤️", "💖", "✨", "🫶"];
-const count = isMobile ? 4 : 6;
+const icons = ["❤️", "💖", "✨", "💕"];
+const count = isMobile ? 5 : 8;
 for(let i = 0; i < count; i++){
-const b = document.createElement("span");
-b.className = "burst-heart";
-b.innerHTML = icons[i % icons.length];
-b.style.left = x + "px";
-b.style.top = y + "px";
+const el = document.createElement("span");
+el.className = "burst-heart";
+el.innerText = icons[i % icons.length];
+el.style.left = x + "px";
+el.style.top = y + "px";
 const angle = (Math.PI * 2 / count) * i;
-const dist = 42 + Math.random() * 30;
-b.style.setProperty("--dx", Math.cos(angle) * dist + "px");
-b.style.setProperty("--dy", Math.sin(angle) * dist + "px");
-document.body.appendChild(b);
-setTimeout(() => b.remove(), 860);
+const dist = 42 + Math.random() * 42;
+el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+el.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+document.body.appendChild(el);
+setTimeout(() => el.remove(), 900);
 }
 }
 
 document.addEventListener("click", (e) => {
-if(e.target.closest("button, input, select, textarea, a, label, .card, .letter, .cat-nav, .lightbox, .game-window-backdrop")) return;
+if(e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
 spawnBurst(e.clientX, e.clientY);
 });
 
-const starsBg = document.getElementById("starsBg");
-if(!isMobile && starsBg){
-document.addEventListener("mousemove", (e) => {
-const moveX = (e.clientX / window.innerWidth - 0.5) * -18;
-const moveY = (e.clientY / window.innerHeight - 0.5) * -18;
-starsBg.style.transform = `translate(${moveX}px, ${moveY}px)`;
-});
-}
-
-function handleScrollReveal(){
-const winH = window.innerHeight;
-const docH = document.documentElement.scrollHeight - winH;
-const scrolled = window.scrollY;
-const pct = docH > 0 ? Math.min(100, Math.max(0, (scrolled / docH) * 100)) : 0;
-const prog = document.getElementById("progressBar");
-if(prog) prog.style.width = pct + "%";
-
-const topBtn = document.getElementById("scrollTopBtn");
-if(topBtn){
-if(scrolled > 450) topBtn.classList.add("show");
-else topBtn.classList.remove("show");
-}
-
-document.querySelectorAll(".section").forEach((sec) => {
-if(sec.getBoundingClientRect().top < winH * 0.9) sec.classList.add("visible");
-});
-
-const navLinks = document.querySelectorAll("#catNav a");
-let currentId = "sec-biz";
-navLinks.forEach((link) => {
-const target = document.querySelector(link.getAttribute("href"));
-if(target && target.getBoundingClientRect().top <= winH * 0.4) currentId = target.id;
-});
-navLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === "#" + currentId));
-}
-
-window.addEventListener("scroll", handleScrollReveal, { passive: true });
-window.addEventListener("resize", handleScrollReveal);
-
-function dilek(){
-const dRes = document.getElementById("dilekSonuc");
-if(dRes) dRes.innerHTML = "❤️‍🩹🫶🏻 Benden başka dileğin olmadığını bende biliyorum aşkımm 😘";
-spawnShootingStar();
-spawnBurst(window.innerWidth / 2, window.innerHeight / 2);
-spawnConfetti(isMobile ? 12 : 22);
-}
-
-const fotograflar = ["FOTO1.jpg", "FOTO2.jpg", "FOTO3.jpg", "FOTO4.jpg", "FOTO5.jpg", "FOTO6.jpg"];
-const aciklamalar = [
-"📸 Bir Özlemin Başlangıcı ❤️",
-"🌙 Birlikte Geçen Güzel Bir Gün",
-"💍 En Sevdiğim Kare",
-"🫶 Seninle",
-"✨ Gülüşünü Seviyorum",
-"❤️ Biz"
+const temalar = [
+"radial-gradient(circle at 20% 10%, #2a1238 0%, #150924 50%, #090412 100%)",
+"radial-gradient(circle at 20% 10%, #1e1b4b 0%, #0f172a 55%, #060914 100%)",
+"radial-gradient(circle at 20% 10%, #3b122b 0%, #1d0918 50%, #0b0309 100%)",
+"radial-gradient(circle at 20% 10%, #0f2f2b 0%, #081c1a 55%, #040d0c 100%)"
 ];
-let aktifFoto = 0;
+let temaIndex = 0;
+function temaDegistir(){
+temaIndex = (temaIndex + 1) % temalar.length;
+document.body.style.background = temalar[temaIndex];
+}
+
+const dilekler = [
+"İlayda ile bir ömür mutlu olmak ❤️",
+"Birlikte dünyanın en güzel yerlerini gezmek 🌍",
+"Her sabah ona sarılmak 🥰",
+"Gelecekte güzel bir yuva kurmak 🏡",
+"Gözlerinin her zaman böyle parlamasını görmek ✨",
+"Yaşlandığımızda bile el ele yürümek 👵👴❤️"
+];
+function dilek(){
+const sec = dilekler[Math.floor(Math.random() * dilekler.length)];
+document.getElementById("dilekSonuc").innerText = "✨ Dileğin: " + sec;
+spawnShootingStar();
+}
+
+const galeriList = [
+{ foto: "FOTO1.jpg", yazi: "📸 Bir Özlemin Başlangıcı ❤️" },
+{ foto: "FOTO2.jpg", yazi: "✨ Birlikte Çok Daha Güzeliz" },
+{ foto: "FOTO3.jpg", yazi: "😊 Gülüşün Dünyam" },
+{ foto: "FOTO4.jpg", yazi: "💫 Seninle Her An Özel" },
+{ foto: "FOTO5.jpg", yazi: "🌟 İyi Ki Varsın" },
+{ foto: "FOTO6.jpg", yazi: "💍 Sonsuza Kadar Biz ❤️" }
+];
+
+let galeriIndex = 0;
 let autoSlideTimer = null;
 
-function sonrakiFoto(){ aktifFoto = (aktifFoto + 1) % fotograflar.length; guncelleFoto(); }
-function oncekiFoto(){ aktifFoto = (aktifFoto - 1 + fotograflar.length) % fotograflar.length; guncelleFoto(); }
-
-function guncelleFoto(){
-const imgEl = document.getElementById("galeriFoto");
-const lbImg = document.getElementById("lightboxImg");
-const lbCap = document.getElementById("lightboxCaption");
-if(!imgEl) return;
-imgEl.classList.add("fading");
+function fotoGoster(){
+const img = document.getElementById("galeriFoto");
+if(!img) return;
+img.classList.add("fading");
 setTimeout(() => {
-imgEl.src = fotograflar[aktifFoto];
-const fNo = document.getElementById("fotoNo");
-const fAc = document.getElementById("fotoAciklama");
-if(fNo) fNo.innerText = `${aktifFoto + 1} / ${fotograflar.length}`;
-if(fAc) fAc.innerHTML = aciklamalar[aktifFoto];
-imgEl.classList.remove("fading");
-if(lbImg) lbImg.src = fotograflar[aktifFoto];
-if(lbCap) lbCap.innerHTML = `${aciklamalar[aktifFoto]} (${aktifFoto + 1}/${fotograflar.length})`;
-}, 160);
+img.src = galeriList[galeriIndex].foto;
+document.getElementById("fotoNo").innerText = (galeriIndex + 1) + " / " + galeriList.length;
+document.getElementById("fotoAciklama").innerText = galeriList[galeriIndex].yazi;
+img.classList.remove("fading");
+}, 180);
 }
 
-function attachSwipe(el){
-if(!el) return;
-let startX = 0;
-let startY = 0;
-el.addEventListener("touchstart", (e) => {
-if(!e.touches || e.touches.length === 0) return;
-startX = e.touches[0].clientX;
-startY = e.touches[0].clientY;
-}, { passive: true });
-
-el.addEventListener("touchend", (e) => {
-if(!e.changedTouches || e.changedTouches.length === 0) return;
-const dx = e.changedTouches[0].clientX - startX;
-const dy = e.changedTouches[0].clientY - startY;
-if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2){
-if(dx < 0) sonrakiFoto();
-else oncekiFoto();
-}
-}, { passive: true });
+function sonrakiFoto(){
+galeriIndex = (galeriIndex + 1) % galeriList.length;
+fotoGoster();
 }
 
-attachSwipe(document.getElementById("galleryBox"));
-attachSwipe(document.getElementById("lightbox"));
+function oncekiFoto(){
+galeriIndex = (galeriIndex - 1 + galeriList.length) % galeriList.length;
+fotoGoster();
+}
 
 function toggleAutoSlide(){
 const btn = document.getElementById("autoSlideBtn");
-if(!btn) return;
 if(autoSlideTimer){
 clearInterval(autoSlideTimer);
 autoSlideTimer = null;
-btn.classList.remove("active-slide");
 btn.innerText = "▶️ Otomatik Slayt";
+btn.classList.remove("active-slide");
 }else{
-btn.classList.add("active-slide");
+autoSlideTimer = setInterval(sonrakiFoto, 3000);
 btn.innerText = "⏸️ Slaytı Durdur";
-autoSlideTimer = setInterval(sonrakiFoto, 2800);
+btn.classList.add("active-slide");
 }
 }
 
 function openLightbox(){
 const lb = document.getElementById("lightbox");
-const lbImg = document.getElementById("lightboxImg");
-const lbCap = document.getElementById("lightboxCaption");
-if(!lb) return;
-if(lbImg) lbImg.src = fotograflar[aktifFoto];
-if(lbCap) lbCap.innerHTML = `${aciklamalar[aktifFoto]} (${aktifFoto + 1}/${fotograflar.length})`;
+document.getElementById("lightboxImg").src = galeriList[galeriIndex].foto;
+document.getElementById("lightboxCaption").innerText = galeriList[galeriIndex].yazi;
 lb.classList.remove("hidden");
 }
 
 function closeLightbox(e){
-const lb = document.getElementById("lightbox");
-if(!lb) return;
 if(e.target.id === "lightbox" || e.target.classList.contains("lightbox-close")){
-lb.classList.add("hidden");
+document.getElementById("lightbox").classList.add("hidden");
 }
+}
+
+const galleryBox = document.getElementById("galleryBox");
+let touchStartX = 0;
+if(galleryBox){
+galleryBox.addEventListener("touchstart", (e) => {
+touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+galleryBox.addEventListener("touchend", (e) => {
+const diff = e.changedTouches[0].screenX - touchStartX;
+if(Math.abs(diff) > 45){
+if(diff < 0) sonrakiFoto();
+else oncekiFoto();
+}
+}, { passive: true });
+}
+
+function handleScrollReveal(){
+const scrollTop = window.scrollY;
+const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+document.getElementById("progressBar").style.width = progress + "%";
+
+const topBtn = document.getElementById("scrollTopBtn");
+if(scrollTop > 320) topBtn.classList.add("show");
+else topBtn.classList.remove("show");
+}
+
+window.addEventListener("scroll", handleScrollReveal, { passive: true });
+
+if(!isMobile){
+window.addEventListener("mousemove", (e) => {
+const x = (e.clientX / window.innerWidth - 0.5) * -16;
+const y = (e.clientY / window.innerHeight - 0.5) * -16;
+document.getElementById("starsBg").style.transform = `translate(${x}px, ${y}px)`;
+}, { passive: true });
 }
 
 document.addEventListener("keydown", (e) => {
-const content = document.getElementById("content");
-if(content && content.classList.contains("hidden")) return;
+if(!document.getElementById("lightbox").classList.contains("hidden")){
+if(e.key === "Escape") document.getElementById("lightbox").classList.add("hidden");
 if(e.key === "ArrowRight") sonrakiFoto();
 if(e.key === "ArrowLeft") oncekiFoto();
-if(e.key === "Escape"){
-const lb = document.getElementById("lightbox");
-if(lb) lb.classList.add("hidden");
-closeNotesModal();
-closeCloudGalleryModal();
-closeMovieModal();
-closeMusicPlayerModal();
-closeGameWindow();
-const drop = document.getElementById("controlMenuDropdown");
-if(drop) drop.classList.add("hidden-menu");
+}
+if(!document.getElementById("gameWindowBackdrop").classList.contains("hidden")){
+if(e.key === "Escape") closeGameWindow();
+}
+if(!document.getElementById("notesModalBackdrop").classList.contains("hidden")){
+if(e.key === "Escape") closeNotesModal();
+}
+if(!document.getElementById("cloudGalleryBackdrop").classList.contains("hidden")){
+if(e.key === "Escape") closeCloudGalleryModal();
+}
+if(!document.getElementById("liveChatModalBackdrop").classList.contains("hidden")){
+if(e.key === "Escape") closeLiveChatModal();
 }
 });
 
-const temalar = [
-  "radial-gradient(circle at 15% 15%, #2b0f26 0%, #140818 48%, #09040e 100%)", // Gece Kadifesi (Varsayılan)
-  "radial-gradient(circle at 80% 10%, #3d0c24 0%, #1f0514 55%, #0d0208 100%)", // Yakut & Gül Altını
-  "radial-gradient(circle at 20% 80%, #1b1538 0%, #0d0a1f 55%, #060410 100%)", // Gece Safiri & Şampanya
-  "radial-gradient(circle at 50% 20%, #2c1623 0%, #170a12 60%, #0a0408 100%)"  // Mürdüm Rüyası
+/* GELİŞMİŞ MÜZİK OYNATICI & YENİ MP3 EKLEME */
+let playlistSongs = [
+{ id: "default_1", title: "Rafat Hasanlı - Eriyorum", src: "Rafat Hasanlı - Eriyorum (320 kbps).mp3" }
 ];
-let aktifTema = 0;
+let currentSongIndex = 0;
 
-function temaDegistir(){
-aktifTema = (aktifTema + 1) % temalar.length;
-document.documentElement.style.setProperty("--bg-grad", temalar[aktifTema]);
-const drop = document.getElementById("controlMenuDropdown");
-if(drop) drop.classList.add("hidden-menu");
+function openMusicPlayerModal(){
+document.getElementById("musicPlayerModalBackdrop").classList.remove("hidden");
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
+loadPlaylistFromCloud();
+updatePlayerDisplay();
 }
 
-/* CANLI SOHBET SCRIPTLERİ */
-let activeLiveChatRoom = "";
+function closeMusicPlayerModal(){
+document.getElementById("musicPlayerModalBackdrop").classList.add("hidden");
+}
+
+function updatePlayerDisplay(){
+const song = playlistSongs[currentSongIndex];
+if(!song) return;
+const titleEl = document.getElementById("playerSongTitle");
+if(titleEl) titleEl.innerText = song.title;
+const tagEl = document.getElementById("musicTag");
+if(tagEl) tagEl.innerText = "🎵 " + song.title;
+const btn = document.getElementById("playerPlayPauseBtn");
+if(btn) btn.innerHTML = music.paused ? "▶️ Başlat" : "⏸️ Durdur";
+}
+
+const origToggleMusic = toggleMusic;
+toggleMusic = function(){
+origToggleMusic();
+setTimeout(updatePlayerDisplay, 100);
+};
+
+function playSongAtIndex(idx){
+if(idx < 0 || idx >= playlistSongs.length) return;
+currentSongIndex = idx;
+const song = playlistSongs[currentSongIndex];
+music.src = song.src;
+music.play().then(() => {
+syncMusicUI();
+updatePlayerDisplay();
+renderPlaylistUI();
+}).catch(() => {});
+}
+
+function playNextSong(){
+const nextIdx = (currentSongIndex + 1) % playlistSongs.length;
+playSongAtIndex(nextIdx);
+}
+
+function playPrevSong(){
+const prevIdx = (currentSongIndex - 1 + playlistSongs.length) % playlistSongs.length;
+playSongAtIndex(prevIdx);
+}
+
+function renderPlaylistUI(){
+const container = document.getElementById("playlistContainer");
+if(!container) return;
+container.innerHTML = "";
+
+playlistSongs.forEach((song, idx) => {
+const row = document.createElement("div");
+row.style.display = "flex";
+row.style.justifyContent = "space-between";
+row.style.alignItems = "center";
+row.style.padding = "8px 12px";
+row.style.background = idx === currentSongIndex ? "rgba(224,86,151,0.22)" : "rgba(255,255,255,0.05)";
+row.style.border = idx === currentSongIndex ? "1px solid var(--accent-gold)" : "1px solid rgba(255,255,255,0.08)";
+row.style.borderRadius = "10px";
+row.style.cursor = "pointer";
+
+const span = document.createElement("span");
+span.style.fontSize = "13.5px";
+span.style.fontWeight = idx === currentSongIndex ? "700" : "500";
+span.style.color = idx === currentSongIndex ? "var(--accent-gold)" : "#fff";
+span.innerText = (idx === currentSongIndex ? "🔊 " : "🎵 ") + song.title;
+span.onclick = () => playSongAtIndex(idx);
+
+row.appendChild(span);
+
+if(song.id !== "default_1"){
+const delBtn = document.createElement("button");
+delBtn.type = "button";
+delBtn.className = "note-del-btn";
+delBtn.innerText = "Sil";
+delBtn.onclick = (e) => {
+e.stopPropagation();
+deleteSongFromCloud(song.id);
+};
+row.appendChild(delBtn);
+}
+
+container.appendChild(row);
+});
+}
+
+async function handleNewMusicUpload(e){
+const file = e.target.files && e.target.files[0];
+if(!file) return;
+
+const title = file.name.replace(/\.[^/.]+$/, "");
+const reader = new FileReader();
+reader.onload = async (ev) => {
+const base64Audio = ev.target.result;
+try{
+await fetch(`${FIREBASE_DB_URL.replace(/\/+$/, "")}/playlist_songs.json`, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ title, src: base64Audio, ts: Date.now() })
+});
+await loadPlaylistFromCloud();
+playSongAtIndex(playlistSongs.length - 1);
+}catch(_e){}
+};
+reader.readAsDataURL(file);
+e.target.value = "";
+}
+
+async function deleteSongFromCloud(id){
+try{
+await fetch(`${FIREBASE_DB_URL.replace(/\/+$/, "")}/playlist_songs/${encodeURIComponent(id)}.json`, {
+method: "DELETE"
+});
+await loadPlaylistFromCloud();
+}catch(_e){}
+}
+
+async function loadPlaylistFromCloud(){
+try{
+const res = await fetch(`${FIREBASE_DB_URL.replace(/\/+$/, "")}/playlist_songs.json`);
+const data = await res.json();
+playlistSongs = [
+{ id: "default_1", title: "Rafat Hasanlı - Eriyorum", src: "Rafat Hasanlı - Eriyorum (320 kbps).mp3" }
+];
+if(data){
+Object.entries(data).forEach(([id, item]) => {
+if(item && item.src) playlistSongs.push({ id, title: item.title || "Özel Şarkı", src: item.src });
+});
+}
+renderPlaylistUI();
+updatePlayerDisplay();
+}catch(_e){}
+}
+
+/* CANLI SOHBET ODASI */
+let liveChatRoom = "";
 let liveChatPollTimer = null;
 
 function openLiveChatModal(){
 document.getElementById("liveChatModalBackdrop").classList.remove("hidden");
-const menu = document.getElementById("controlMenuDropdown");
-if(menu) menu.classList.add("hidden-menu");
-if(activeLiveChatRoom) pollLiveChatData();
+document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
 }
 
 function closeLiveChatModal(){
@@ -2802,222 +2937,68 @@ document.getElementById("liveChatModalBackdrop").classList.add("hidden");
 }
 
 function liveChatUrl(code){
-return `${FIREBASE_DB_URL.replace(/\/+$/, "")}/live_chat_rooms_v1/${encodeURIComponent(code)}.json`;
+const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+return `${base}/live_chat_rooms/${encodeURIComponent(code)}.json`;
 }
 
 async function joinLiveChatRoom(){
-const code = (document.getElementById("liveChatRoomInput").value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
-if(!code){
-document.getElementById("liveChatStatusText").innerText = "Lütfen bir oda kodu yaz.";
-return;
-}
-activeLiveChatRoom = code;
-document.getElementById("liveChatStatusText").innerText = "Odaya bağlanılıyor...";
+const raw = (document.getElementById("liveChatRoomInput").value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+if(!raw) return;
+liveChatRoom = raw;
+document.getElementById("liveChatStatusText").innerText = `🟢 Bağlı Oda: ${liveChatRoom} · Sohbet Aktif`;
 
-try{
-let res = await fetch(liveChatUrl(code));
-let data = await res.json();
-if(!data){
-data = {
-messages: [
-{ id: "m1", author: "Mert", text: "Canlı sohbet odasına hoş geldin sevgilim ❤️", time: "17:00" }
-],
-updatedAt: Date.now()
-};
-await fetch(liveChatUrl(code), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-}
-document.getElementById("liveChatStatusText").innerText = `Oda: ${code} · Bağlandı 💬`;
 if(liveChatPollTimer) clearInterval(liveChatPollTimer);
-liveChatPollTimer = setInterval(pollLiveChatData, 1500);
-pollLiveChatData();
-}catch(_e){
-document.getElementById("liveChatStatusText").innerText = "Bağlantı hatası.";
-}
+await pollLiveChatRoom();
+liveChatPollTimer = setInterval(pollLiveChatRoom, 2000);
 }
 
 async function sendLiveChatMessage(){
+if(!liveChatRoom){
+alert("Önce yukarıdan oda koduna bağlanın!");
+return;
+}
 const input = document.getElementById("liveChatMsgInput");
 const text = (input.value || "").trim();
-if(!text || !activeLiveChatRoom) return;
-input.value = "";
+if(!text) return;
 
+const author = typeof selectedNoteAuthor !== "undefined" ? selectedNoteAuthor : "Mert";
 const timeStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-const newMsg = {
-id: "msg_" + Math.random().toString(36).substring(2, 8),
-author: "Anonim 💌",
-text,
-time: timeStr
-};
 
+input.value = "";
 try{
-const res = await fetch(liveChatUrl(activeLiveChatRoom));
-const data = await res.json() || { messages: [] };
-const messages = data.messages || [];
-messages.push(newMsg);
-if(messages.length > 50) messages.shift();
-
-await fetch(liveChatUrl(activeLiveChatRoom), {
-method: "PATCH",
+await fetch(liveChatUrl(liveChatRoom), {
+method: "POST",
 headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ messages, updatedAt: Date.now() })
+body: JSON.stringify({ author, text, time: timeStr, ts: Date.now() })
 });
-pollLiveChatData();
+await pollLiveChatRoom();
 }catch(_e){}
 }
 
-async function pollLiveChatData(){
-if(!activeLiveChatRoom) return;
+async function pollLiveChatRoom(){
+if(!liveChatRoom) return;
 try{
-const res = await fetch(liveChatUrl(activeLiveChatRoom));
+const res = await fetch(liveChatUrl(liveChatRoom));
 const data = await res.json();
-if(!data) return;
-
 const feed = document.getElementById("liveChatFeed");
+if(!feed) return;
+
+if(!data){
+feed.innerHTML = "<p style='font-size:12px;opacity:0.6;text-align:center;'>Henüz mesaj yok. İlk mesajı sen gönder! 💌</p>";
+return;
+}
+
+const list = Object.values(data).sort((a,b) => (a.ts || 0) - (b.ts || 0));
 feed.innerHTML = "";
-(data.messages || []).forEach(msg => {
-const bubble = document.createElement("div");
-bubble.style.padding = "7px 11px";
-bubble.style.borderRadius = "10px";
-bubble.style.background = "rgba(255, 95, 157, 0.16)";
-bubble.style.fontSize = "13px";
-bubble.style.lineHeight = "1.45";
-bubble.innerHTML = `<span style="font-weight:700;color:#ff5f9d;">Anonim 💌</span> <span style="opacity:0.6;font-size:11px;">(${msg.time})</span><br>${msg.text}`;
-feed.appendChild(bubble);
+list.forEach(item => {
+const row = document.createElement("div");
+row.style.padding = "7px 11px";
+row.style.borderRadius = "11px";
+row.style.background = item.author === "Mert" ? "rgba(76, 201, 240, 0.16)" : "rgba(224, 86, 151, 0.2)";
+row.style.fontSize = "13.5px";
+row.innerHTML = `<b style="color:${item.author === "Mert" ? "#72efdd" : "#ffc2d4"};">${item.author}</b> <small style="opacity:0.65;">${item.time || ""}</small><br>${escapeNoteHtml(item.text)}`;
+feed.appendChild(row);
 });
 feed.scrollTop = feed.scrollHeight;
 }catch(_e){}
 }
-
-// Kalıcı Çalma Listesi ve Müzik Oynatıcı Yönetimi
-let playlist = [
-  { id: "default_1", name: "Rafat Hasanlı - Eriyorum", src: "Rafat Hasanlı - Eriyorum (320 kbps).mp3" }
-];
-let currentSongIndex = 0;
-
-function openMusicPlayerModal(){
-  document.getElementById("musicPlayerModalBackdrop").classList.remove("hidden");
-  document.getElementById("controlMenuDropdown").classList.add("hidden-menu");
-  loadPlaylistFromStorage();
-}
-
-function closeMusicPlayerModal(){
-  document.getElementById("musicPlayerModalBackdrop").classList.add("hidden");
-}
-
-async function handleNewMusicUpload(e){
-  const file = e.target.files && e.target.files[0];
-  if(!file) return;
-
-  const reader = new FileReader();
-  reader.onload = async function(event){
-    const base64Audio = event.target.result;
-    const newSong = {
-      id: "song_" + Date.now(),
-      name: file.name.replace(/\.[^/.]+$/, ""),
-      src: base64Audio
-    };
-
-    playlist.push(newSong);
-    savePlaylistToStorage();
-    renderPlaylistUI();
-    
-    currentSongIndex = playlist.length - 1;
-    playSongAtIndex(currentSongIndex);
-  };
-  reader.readAsDataURL(file);
-}
-
-function savePlaylistToStorage(){
-  try{
-    // LocalStorage'a kalıcı olarak kaydet (Çık gir yapınca gitmesin diye)
-    localStorage.setItem("sevgilim_custom_playlist", JSON.stringify(playlist));
-    
-    // Firebase bulutuna da yedekle
-    fetch(`${FIREBASE_DB_URL.replace(/\/+$/, "")}/shared_playlist.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(playlist)
-    });
-  }catch(_e){}
-}
-
-async function loadPlaylistFromStorage(){
-  try{
-    // Önce Firebase'den dene
-    const res = await fetch(`${FIREBASE_DB_URL.replace(/\/+$/, "")}/shared_playlist.json`);
-    const data = await res.json();
-    if(data && Array.isArray(data) && data.length > 0){
-      playlist = data;
-    } else {
-      // Firebase'de yoksa LocalStorage'dan al
-      const local = localStorage.getItem("sevgilim_custom_playlist");
-      if(local) playlist = JSON.parse(local);
-    }
-  }catch(_e){
-    // Hata durumunda LocalStorage'a başvur
-    const local = localStorage.getItem("sevgilim_custom_playlist");
-    if(local) playlist = JSON.parse(local);
-  }
-  renderPlaylistUI();
-}
-
-function renderPlaylistUI(){
-  const container = document.getElementById("playlistContainer");
-  if(!container) return;
-  container.innerHTML = "";
-
-  playlist.forEach((song, idx) => {
-    const item = document.createElement("div");
-    item.style.display = "flex";
-    item.style.justifyContent = "space-between";
-    item.style.alignItems = "center";
-    item.style.padding = "8px 12px";
-    item.style.background = idx === currentSongIndex ? "rgba(255,95,157,0.25)" : "rgba(255,255,255,0.05)";
-    item.style.border = idx === currentSongIndex ? "1px solid var(--accent)" : "1px solid rgba(255,255,255,0.1)";
-    item.style.borderRadius = "10px";
-
-    const title = document.createElement("span");
-    title.style.fontSize = "13.5px";
-    title.style.color = idx === currentSongIndex ? "#ff9bc8" : "#fff";
-    title.style.fontWeight = idx === currentSongIndex ? "700" : "500";
-    title.innerText = `${idx + 1}. ${song.name}`;
-
-    const playBtn = document.createElement("button");
-    playBtn.type = "button";
-    playBtn.className = "note-del-btn";
-    playBtn.innerText = idx === currentSongIndex && !music.paused ? "Çalıyor 🎶" : "Çal ▶️";
-    playBtn.onclick = () => {
-      currentSongIndex = idx;
-      playSongAtIndex(idx);
-    };
-
-    item.appendChild(title);
-    item.appendChild(playBtn);
-    container.appendChild(item);
-  });
-}
-
-function playSongAtIndex(idx){
-  if(idx < 0 || idx >= playlist.length) return;
-  const song = playlist[idx];
-  music.src = song.src;
-  music.play().then(() => {
-    syncMusicUI();
-    document.getElementById("playerSongTitle").innerText = song.name;
-    document.getElementById("playerPlayPauseBtn").innerText = "⏸️ Durdur";
-    renderPlaylistUI();
-  }).catch(() => {});
-}
-
-function playNextSong(){
-  currentSongIndex = (currentSongIndex + 1) % playlist.length;
-  playSongAtIndex(currentSongIndex);
-}
-
-function playPrevSong(){
-  currentSongIndex = (currentSongIndex - 1 + playlist.length) % playlist.length;
-  playSongAtIndex(currentSongIndex);
-}
-
-// Sayfa açıldığında kayıtlı listeyi hafızadan yükle
-loadPlaylistFromStorage();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hoş Geldin Sevgilim ❤️</title>
+<title>Prenses İlayda'nın Sarayı 👑❤️</title>
 <link rel="stylesheet" href="style.css">
 </head>
 
@@ -18,23 +18,32 @@
 
 <div class="stars" id="starsBg"></div>
 
-<!-- ORTALANMIŞ MODERN CAM NAVİGASYON -->
+<!-- SARAY ODALARI NAVİGASYONU -->
 <nav class="cat-nav hidden" id="catNav">
-<a href="#sec-biz" class="active">❤️ Biz</a>
-<a href="#sec-mektup">💌 Mektup</a>
-<a href="#sec-hisler">💖 Hislerim</a>
-<a href="#sec-zaman">⏳ Zaman Tüneli</a>
-<a href="#sec-hayaller">🌍 Hayaller</a>
-<a href="#sec-hatira">🦊 Hatıralar</a>
-<a href="#sec-galeri">📸 Galeri</a>
+<button type="button" class="room-nav-btn active" data-room="room-taht" onclick="enterRoom('room-taht')">👑 Taht Salonu</button>
+<button type="button" class="room-nav-btn" data-room="room-kutuphane" onclick="enterRoom('room-kutuphane')">📜 Kütüphane</button>
+<button type="button" class="room-nav-btn" data-room="room-zaman" onclick="enterRoom('room-zaman')">⏳ Zaman Kulesi</button>
+<button type="button" class="room-nav-btn" data-room="room-gozlem" onclick="enterRoom('room-gozlem')">🔭 Gözlem Kulesi</button>
+<button type="button" class="room-nav-btn" data-room="room-hatira" onclick="enterRoom('room-hatira')">🦊 Hatıra Bahçesi</button>
+<button type="button" class="room-nav-btn" data-room="room-galeri" onclick="enterRoom('room-galeri')">🖼️ Sanat Galerisi</button>
+<button type="button" class="room-nav-btn" data-room="room-oyun" onclick="enterRoom('room-oyun')">🎮 Oyun Salonu</button>
 </nav>
 
 <!-- SAĞ ÜST HIZLI KONTROL & OYUN MENÜSÜ -->
 <div class="top-controls">
 <span class="music-tag hidden" id="musicTag">🎵 Eriyorum</span>
-<button class="icon-btn hidden" id="menuToggleBtn" onclick="toggleControlMenu(event)" title="Hızlı Menü & Kontroller">✨</button>
+<button class="icon-btn hidden" id="menuToggleBtn" onclick="toggleControlMenu(event)" title="Saray Menüsü & Kontroller">✨</button>
 
 <div class="menu-dropdown-box hidden-menu" id="controlMenuDropdown">
+<span class="menu-group-title">🏰 SARAY ODALARI</span>
+<button type="button" class="menu-item-btn" onclick="enterRoom('room-taht'); document.getElementById('controlMenuDropdown').classList.add('hidden-menu');">👑 Taht Salonu</button>
+<button type="button" class="menu-item-btn" onclick="enterRoom('room-kutuphane'); document.getElementById('controlMenuDropdown').classList.add('hidden-menu');">📜 Kütüphane</button>
+<button type="button" class="menu-item-btn" onclick="enterRoom('room-zaman'); document.getElementById('controlMenuDropdown').classList.add('hidden-menu');">⏳ Zaman Kulesi</button>
+<button type="button" class="menu-item-btn" onclick="enterRoom('room-gozlem'); document.getElementById('controlMenuDropdown').classList.add('hidden-menu');">🔭 Gözlem Kulesi</button>
+<button type="button" class="menu-item-btn" onclick="enterRoom('room-hatira'); document.getElementById('controlMenuDropdown').classList.add('hidden-menu');">🦊 Hatıra Bahçesi</button>
+<button type="button" class="menu-item-btn" onclick="enterRoom('room-galeri'); document.getElementById('controlMenuDropdown').classList.add('hidden-menu');">🖼️ Sanat Galerisi</button>
+<button type="button" class="menu-item-btn" onclick="enterRoom('room-oyun'); document.getElementById('controlMenuDropdown').classList.add('hidden-menu');">🎮 Oyun Salonu</button>
+<div class="menu-divider"></div>
 <span class="menu-group-title">💌 ANILAR & NOTLAR</span>
 <button type="button" class="menu-item-btn" onclick="openLiveChatModal()">💬 Canlı Sohbet Odası</button>
 <button type="button" class="menu-item-btn" onclick="openNotesModal()">💌 Ortak Not Panosu</button>
@@ -52,7 +61,7 @@
 <button type="button" class="menu-item-btn" onclick="openSosWindow()">⭕ SOS Mega</button>
 <div class="menu-divider"></div>
 <button type="button" class="menu-item-btn" id="menuMusicBtn" onclick="toggleMusic()">🎵 Müziği Aç / Kapat</button>
-<button type="button" class="menu-item-btn" onclick="temaDegistir()">🎨 Tema Değiştir</button>
+<button type="button" class="menu-item-btn" onclick="temaDegistir()">🎨 Saray Atmosferi Değiştir</button>
 </div>
 </div>
 
@@ -65,37 +74,42 @@
 <p class="lightbox-caption" id="lightboxCaption"></p>
 </div>
 
-<!-- ŞİFRE EKRANI -->
-<div class="screen" id="loginScreen">
-<div class="card login-premium-card" id="loginCard">
-<div class="login-badge">✨ ÖZEL GİRİŞ ✨</div>
+<!-- KALE KAPISI (ŞİFRE EKRANI) -->
+<div class="screen castle-gate-screen" id="loginScreen">
+<div class="castle-door left-door"></div>
+<div class="castle-door right-door"></div>
+
+<div class="card login-premium-card castle-gate-lock" id="loginCard">
+<div class="castle-crown">🏰👑🏰</div>
+<div class="login-badge">✨ PRENSES İLAYDA'NIN SARAYI ✨</div>
 <h1>Hoş Geldin Sevgilim ❤️</h1>
 <p id="buyukMesaj" class="login-highlight">
-⭐ Bu sitedeki her şey senin için hazırlandı.
+⭐ Bu sarayın her bir odası senin için inşa edildi.
 </p>
 <p class="login-desc">
-Bu sayfa sadece fotoğraflardan oluşmuyor.<br>
-Birlikte geçen zamanın, biriken anıların ve kurulan hayallerin küçük bir hatırası...
+Büyük saray kapılarını açmak için kalbimizin gizli anahtarını (şifremizi) gir sevgilim...
 </p>
 
 <div class="login-form-box">
-<input type="password" id="password" placeholder="Şifremizi gir sevgilim..." onkeydown="if(event.key==='Enter') checkPassword()">
-<button onclick="checkPassword()">Kalbine Giriş Yap ❤️</button>
+<input type="password" id="password" placeholder="Saray anahtarını gir..." onkeydown="if(event.key==='Enter') checkPassword()">
+<button onclick="checkPassword()">🗝️ Saray Kapılarını Aç ❤️</button>
 </div>
 </div>
 </div>
 
-<!-- ANA İÇERİK -->
-<div id="content" class="hidden">
+<!-- SARAY İÇİ (ODA ODA KEŞİF) -->
+<div id="content" class="hidden palace-interior">
 
-<!-- BÖLÜM 1: BENTO HERO KARTI -->
-<section class="screen" id="sec-biz" style="opacity:1;transform:none;scroll-margin-top:70px;">
+<!-- ODA 1: TAHT SALONU (ANA SALON & HARİTA) -->
+<div class="palace-room active-room" id="room-taht">
+<section class="screen" id="sec-biz" style="opacity:1;transform:none;padding-top:86px;">
 <div class="card hero-bento-card">
 
 <div class="hero-header">
 <span class="visit-pill" id="visitCounterPill">✨ 1. giriş</span>
+<div class="section-tag">👑 ANA SALON</div>
 <h1 id="welcomeTitle">Hoş Geldin Sevgilim ❤️</h1>
-<p class="welcome-sub" id="welcomeSub">✨ Her geldiğinde seni aynı sevgiyle karşılıyor.</p>
+<p class="welcome-sub" id="welcomeSub">✨ Sarayın kapıları senin için her zaman açık.</p>
 </div>
 
 <div class="hero-grid">
@@ -140,13 +154,56 @@ Bazen kocaman bir hikâyenin başladığı yer olur.<br><br>
 <div class="milestone-badge" id="milestoneBadge">🏆 Birlikte geçen her gün yeni bir kilometre taşı</div>
 </div>
 
+<!-- SARAY ODALARI KROKİSİ / HIZLI KAPI GEÇİŞLERİ -->
+<div class="palace-doors-section">
+<div class="section-tag" style="margin-top:28px;">🏰 SARAY ODALARINI KEŞFET</div>
+<p style="font-size:14px;color:var(--text-muted);margin-bottom:16px;">Girmek istediğin odanın kapısına dokun sevgilim ✨</p>
+<div class="palace-doors-grid">
+<div class="door-card" onclick="enterRoom('room-kutuphane')">
+<div class="door-icon">📜</div>
+<div class="door-title">Kütüphane</div>
+<div class="door-desc">Sana Mektubum & Hislerim</div>
+</div>
+<div class="door-card" onclick="enterRoom('room-zaman')">
+<div class="door-icon">⏳</div>
+<div class="door-title">Zaman Kulesi</div>
+<div class="door-desc">Zaman Tüneli & Özel Sayaçlar</div>
+</div>
+<div class="door-card" onclick="enterRoom('room-gozlem')">
+<div class="door-icon">🔭</div>
+<div class="door-title">Gözlem Kulesi</div>
+<div class="door-desc">Hayallerimiz & Dilek Yıldızı</div>
+</div>
+<div class="door-card" onclick="enterRoom('room-hatira')">
+<div class="door-icon">🦊</div>
+<div class="door-title">Hatıra Bahçesi</div>
+<div class="door-desc">Tilki & Tavşan, Ruh Hali</div>
+</div>
+<div class="door-card" onclick="enterRoom('room-galeri')">
+<div class="door-icon">🖼️</div>
+<div class="door-title">Sanat Galerisi</div>
+<div class="door-desc">En Güzel Karelerimiz</div>
+</div>
+<div class="door-card" onclick="enterRoom('room-oyun')">
+<div class="door-icon">🎮</div>
+<div class="door-title">Oyun Salonu</div>
+<div class="door-desc">Birlikte Oynayacağımız Oyunlar</div>
+</div>
+</div>
+</div>
+
 </div>
 </section>
+</div>
 
-<div class="section-divider"><span>✨ ❤️ ✨</span></div>
+<!-- ODA 2: KÜTÜPHANE (MEKTUP & HİSLERİM) -->
+<div class="palace-room hidden" id="room-kutuphane">
+<section class="section visible" id="sec-mektup">
+<div class="room-top-bar">
+<button type="button" class="sub-btn" onclick="enterRoom('room-taht')">🏰 Taht Salonuna Dön</button>
+<span class="room-badge">📜 SARAY KÜTÜPHANESİ</span>
+</div>
 
-<!-- BÖLÜM 2: MEKTUP & MÜHÜRLÜ ZARF -->
-<section class="section" id="sec-mektup">
 <div class="section-tag">ÖZEL SATIRLAR</div>
 <h2>💌 Sana Bir Mektubum Var</h2>
 <div class="letter editorial-letter">
@@ -177,12 +234,9 @@ Ne zaman canın sıkılsa ya da kendini yorgun hissetsen bu zarfı aç ve unutma
 </div>
 </div>
 </div>
-</section>
 
 <div class="section-divider"><span>✨ 💕 ✨</span></div>
 
-<!-- BÖLÜM 3: HİSLERİM -->
-<section class="section" id="sec-hisler">
 <div class="section-tag">KALBİMDEN DÖKÜLENLER</div>
 <h2>❤️ Sana Karşı Hissettiklerim</h2>
 <div class="letter editorial-letter">
@@ -198,12 +252,21 @@ Bütün olumsuzluklara rağmen, bütün zorluklara rağmen, seni bulduğum için
 Sen benim iyikimsin. En güzel tesadüfümsün. En kıymetlimsin.<br><br>
 İyi ki varsın sevgilim. ❤️
 </div>
+
+<div style="margin-top:28px;">
+<button type="button" class="sub-btn" onclick="enterRoom('room-zaman')">Sonraki Oda: ⏳ Zaman Kulesi ❯</button>
+</div>
 </section>
+</div>
 
-<div class="section-divider"><span>✨ 🌟 ✨</span></div>
+<!-- ODA 3: ZAMAN KULESİ -->
+<div class="palace-room hidden" id="room-zaman">
+<section class="section visible" id="sec-zaman">
+<div class="room-top-bar">
+<button type="button" class="sub-btn" onclick="enterRoom('room-taht')">🏰 Taht Salonuna Dön</button>
+<span class="room-badge">⏳ ZAMAN KULESİ</span>
+</div>
 
-<!-- BÖLÜM 4: ZAMAN TÜNELİ & SAYAÇLAR -->
-<section class="section" id="sec-zaman">
 <div class="section-tag">HİKÂYEMİZİN ADIMLARI</div>
 <h2>⏳ Bizim Zaman Tünelimiz</h2>
 <div class="letter">
@@ -279,12 +342,21 @@ Sen benim iyikimsin. En güzel tesadüfümsün. En kıymetlimsin.<br><br>
 </div>
 </div>
 </div>
+
+<div style="margin-top:28px;">
+<button type="button" class="sub-btn" onclick="enterRoom('room-gozlem')">Sonraki Oda: 🔭 Gözlem Kulesi ❯</button>
+</div>
 </section>
+</div>
 
-<div class="section-divider"><span>✨ 🌍 ✨</span></div>
+<!-- ODA 4: GÖZLEM KULESİ (HAYALLERİMİZ & DİLEK YILDIZI) -->
+<div class="palace-room hidden" id="room-gozlem">
+<section class="section visible" id="sec-hayaller">
+<div class="room-top-bar">
+<button type="button" class="sub-btn" onclick="enterRoom('room-taht')">🏰 Taht Salonuna Dön</button>
+<span class="room-badge">🔭 GÖZLEM KULESİ</span>
+</div>
 
-<!-- BÖLÜM 5: HAYALLERİMİZ (2 SÜTUNLU BENTO GRID) -->
-<section class="section" id="sec-hayaller">
 <div class="section-tag">GELECEK PLANLARIMIZ</div>
 <h2>🌍 Bir Gün Birlikte</h2>
 <div class="letter">
@@ -301,12 +373,42 @@ Sen benim iyikimsin. En güzel tesadüfümsün. En kıymetlimsin.<br><br>
 <div class="dream-item dream-featured" onclick="toggleDream(this)">✅ Bir gün kendi evimizin kapısını birlikte açmak (En önemlisi) ❤️‍🩹</div>
 </div>
 </div>
+
+<div class="section-divider"><span>✨ ⭐ ✨</span></div>
+
+<div class="dual-editorial-grid">
+<div class="letter wish-card">
+<h2 style="font-size:1.9rem;">⭐ Dilek Yıldızı</h2>
+<p>Kule penceresinden yıldızlara bak... Gözlerini kapat ve kalbinden geçeni dile...</p>
+<button onclick="dilek()">⭐ Dilek Tut</button>
+<p id="dilekSonuc" style="margin-top:16px;font-size:16.5px;color:var(--accent-gold);font-weight:600;"></p>
+</div>
+
+<div class="letter future-card">
+<h2 style="font-size:1.9rem;">💍 Geleceğe Doğru</h2>
+<p>
+Belki bugün hâlâ yolun başındayız. Ama yıllar sonra dönüp baktığımızda, bu hikâyenin en güzel kısmının birbirimizi bulmak olduğunu hatırlayacağız.<br><br>
+Sen benim iyikimsin, en güzel tesadüfümsün.<br><br>
+<b style="font-size:20px;color:var(--accent-gold);">Seni her şeyden ve herkesten çok seviyorum. ❤️</b><br>
+<b>- Mert</b>
+</p>
+</div>
+</div>
+
+<div style="margin-top:28px;">
+<button type="button" class="sub-btn" onclick="enterRoom('room-hatira')">Sonraki Oda: 🦊 Hatıra Bahçesi ❯</button>
+</div>
 </section>
+</div>
 
-<div class="section-divider"><span>✨ 🦊 ✨</span></div>
+<!-- ODA 5: HATIRA BAHÇESİ -->
+<div class="palace-room hidden" id="room-hatira">
+<section class="section visible" id="sec-hatira">
+<div class="room-top-bar">
+<button type="button" class="sub-btn" onclick="enterRoom('room-taht')">🏰 Taht Salonuna Dön</button>
+<span class="room-badge">🦊 HATIRA BAHÇESİ</span>
+</div>
 
-<!-- BÖLÜM 6: HATIRALAR -->
-<section class="section" id="sec-hatira">
 <div class="section-tag">BİZE ÖZEL SEMBOL</div>
 <h2>🦊🐰 Küçük Şeylerin Hatırası</h2>
 <div class="letter">
@@ -321,12 +423,55 @@ Bazı şeylerin değeri fiyatında değil, hatırlattığı anıdadır. Bu yüzd
 <img src="tavsan.jpg" alt="Tavşan">
 </div>
 </div>
+
+<div class="section-divider"><span>✨ 💖 ✨</span></div>
+
+<div class="section-tag">ANLIK DUYGULAR</div>
+<h2 style="font-size:2.1rem;margin-bottom:14px;">💖 Günün Ruh Hali</h2>
+<div class="letter" style="max-width:650px;margin:0 auto;text-align:center;">
+<p style="font-size:15px;color:var(--text-muted);margin-bottom:14px;">Şu an içinden geçen veya hissettiğin ruh halini seç ya da yaz:</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;">
+<button type="button" class="sub-btn" onclick="setMood('🥰 Çok Mutlu')">🥰 Çok Mutlu</button>
+<button type="button" class="sub-btn" onclick="setMood('🫠 Özledim')">🫠 Özledim</button>
+<button type="button" class="sub-btn" onclick="setMood('😴 Yorgun ama Huzurlu')">😴 Yorgun</button>
+<button type="button" class="sub-btn" onclick="setMood('❤️ Kalbim Seninle')">❤️ Seninle</button>
+</div>
+<input type="text" id="customMoodInput" placeholder="Veya kendi ruh halini yaz (örn: Kahve keyfi yapıyorum ☕)" style="margin-top:0;">
+<button type="button" onclick="saveMood()" style="margin-top:12px;padding:11px 24px;font-size:15px;">Ruh Halini Güncelle ✨</button>
+<p id="currentMoodDisplay" style="margin-top:14px;font-size:17.5px;font-weight:700;color:var(--accent-gold);min-height:26px;"></p>
+
+<div class="menu-divider" style="margin:22px 0;"></div>
+
+<p style="font-size:13.5px;color:var(--text-muted);margin-bottom:10px;">✨ Saray Atmosferi & Görsel Efekt Kontrolü:</p>
+<div class="theme-panel">
+<button class="sub-btn" onclick="temaDegistir()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">🎨 Saray Renkleri</button>
+<button class="sub-btn" onclick="toggleStarSpeed()" id="starSpeedBtn" style="margin-top:0;padding:8px 14px;font-size:13.5px;">🌟 Yıldız Hızı: Normal</button>
+<button class="sub-btn" onclick="spawnShootingStar()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">🌠 Kayan Yıldız Fırlat</button>
+</div>
+
+<button onclick="surprizAc()" style="margin-top:22px;">
+❤️ Sana Küçük Bir Sürpriz
+</button>
+
+<p id="gizliMesaj" style="display:none;margin-top:18px;font-size:19px;color:var(--accent-gold);font-weight:600;">
+Sen bu evrenin, bu dünyanın ve en önemlisi benim en güzel sevgilimsin ❤️
+</p>
+</div>
+
+<div style="margin-top:28px;">
+<button type="button" class="sub-btn" onclick="enterRoom('room-galeri')">Sonraki Oda: 🖼️ Sanat Galerisi ❯</button>
+</div>
 </section>
+</div>
 
-<div class="section-divider"><span>✨ 📸 ✨</span></div>
+<!-- ODA 6: SANAT GALERİSİ -->
+<div class="palace-room hidden" id="room-galeri">
+<section class="section visible" id="sec-galeri">
+<div class="room-top-bar">
+<button type="button" class="sub-btn" onclick="enterRoom('room-taht')">🏰 Taht Salonuna Dön</button>
+<span class="room-badge">🖼️ SARAY SANAT GALERİSİ</span>
+</div>
 
-<!-- BÖLÜM 7: GALERİ -->
-<section class="section" id="sec-galeri">
 <div class="section-tag">EN GÜZEL KARELERİMİZ</div>
 <h2>📸 Hayatımı Güzelleştirdiğin Kareler ❤️</h2>
 <div class="letter">
@@ -348,66 +493,73 @@ Bazı fotoğraflar sadece fotoğraf değildir. Bir günü, bir gülüşü, bir s
 <button class="sub-btn gold-outline-btn" onclick="openCloudGalleryModal()">🖼️ Telefondan Fotoğraf Ekle / Ortak Galeri</button>
 </div>
 </div>
+
+<div style="margin-top:28px;">
+<button type="button" class="sub-btn" onclick="enterRoom('room-oyun')">Sonraki Oda: 🎮 Oyun Salonu ❯</button>
+</div>
 </section>
-
-<div class="section-divider"><span>✨ ⭐ ✨</span></div>
-
-<!-- BÖLÜM 8 & 9: DİLEK YILDIZI & GELECEĞE DOĞRU -->
-<section class="section">
-<div class="dual-editorial-grid">
-<div class="letter wish-card">
-<h2 style="font-size:1.9rem;">⭐ Dilek Yıldızı</h2>
-<p>Bu yıldız sadece bize ait. Gözlerini kapat ve kalbinden geçeni dile...</p>
-<button onclick="dilek()">⭐ Dilek Tut</button>
-<p id="dilekSonuc" style="margin-top:16px;font-size:16.5px;color:var(--accent-gold);font-weight:600;"></p>
 </div>
 
-<div class="letter future-card">
-<h2 style="font-size:1.9rem;">💍 Geleceğe Doğru</h2>
-<p>
-Belki bugün hâlâ yolun başındayız. Ama yıllar sonra dönüp baktığımızda, bu hikâyenin en güzel kısmının birbirimizi bulmak olduğunu hatırlayacağız.<br><br>
-Sen benim iyikimsin, en güzel tesadüfümsün.<br><br>
-<b style="font-size:20px;color:var(--accent-gold);">Seni her şeyden ve herkesten çok seviyorum. ❤️</b><br>
-<b>- Mert</b>
+<!-- ODA 7: SARAY OYUN & ETKİLEŞİM SALONU -->
+<div class="palace-room hidden" id="room-oyun">
+<section class="section visible" id="sec-oyun">
+<div class="room-top-bar">
+<button type="button" class="sub-btn" onclick="enterRoom('room-taht')">🏰 Taht Salonuna Dön</button>
+<span class="room-badge">🎮 SARAY OYUN SALONU</span>
+</div>
+
+<div class="section-tag">EĞLENCE & ANILAR</div>
+<h2>👑 Saray Eğlence & Ortak Alanları</h2>
+<div class="letter">
+<p style="font-size:15px;color:var(--text-muted);margin-bottom:22px;">
+İster birlikte oyun oynayın, ister birbirinize not bırakın, ister film listenizi düzenleyin! ✨
 </p>
+
+<div class="palace-doors-grid">
+<div class="door-card" onclick="openHockeyWindow()">
+<div class="door-icon">🏒</div>
+<div class="door-title">Buz Hokeyi</div>
+<div class="door-desc">Bot, 2 Kişilik & Canlı Oda</div>
+</div>
+<div class="door-card" onclick="openTriviaWindow()">
+<div class="door-icon">🧠</div>
+<div class="door-title">Bilgi Yarışı</div>
+<div class="door-desc">Süreli & Canlı Kapışma</div>
+</div>
+<div class="door-card" onclick="openHangmanWindow()">
+<div class="door-icon">🪢</div>
+<div class="door-title">Adam Asmaca</div>
+<div class="door-desc">Kelime Tahmin Oyunu</div>
+</div>
+<div class="door-card" onclick="openMemoryWindow()">
+<div class="door-icon">🧩</div>
+<div class="door-title">Hafıza Kapışması</div>
+<div class="door-desc">Kart Eşleştirme & Combo</div>
+</div>
+<div class="door-card" onclick="openSosWindow()">
+<div class="door-icon">⭕</div>
+<div class="door-title">SOS Mega Strateji</div>
+<div class="door-desc">3x3, 5x5 & 7x7 Tahta</div>
+</div>
+<div class="door-card" onclick="openNotesModal()">
+<div class="door-icon">💌</div>
+<div class="door-title">Ortak Not Panosu</div>
+<div class="door-desc">Birbirinize Not & Foto Bırakın</div>
+</div>
+<div class="door-card" onclick="openMovieModal()">
+<div class="door-icon">🎬</div>
+<div class="door-title">Dizi & Film Listesi</div>
+<div class="door-desc">Birlikte İzlenecekler</div>
+</div>
+<div class="door-card" onclick="openMusicPlayerModal()">
+<div class="door-icon">🎧</div>
+<div class="door-title">Müzik Oynatıcı</div>
+<div class="door-desc">MP3 Ekle & Çalma Listesi</div>
+</div>
 </div>
 </div>
 </section>
-
-<!-- BÖLÜM 10: RUH HALİ & KONTROL PANELİ -->
-<section class="section" style="padding-bottom:100px;">
-<div class="section-tag">ANLIK DUYGULAR</div>
-<h2 style="font-size:2.1rem;margin-bottom:14px;">💖 Günün Ruh Hali</h2>
-<div class="letter" style="max-width:650px;margin:0 auto;text-align:center;">
-<p style="font-size:15px;color:var(--text-muted);margin-bottom:14px;">Şu an içinden geçen veya hissettiğin ruh halini seç ya da yaz:</p>
-<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;">
-<button type="button" class="sub-btn" onclick="setMood('🥰 Çok Mutlu')">🥰 Çok Mutlu</button>
-<button type="button" class="sub-btn" onclick="setMood('🫠 Özledim')">🫠 Özledim</button>
-<button type="button" class="sub-btn" onclick="setMood('😴 Yorgun ama Huzurlu')">😴 Yorgun</button>
-<button type="button" class="sub-btn" onclick="setMood('❤️ Kalbim Seninle')">❤️ Seninle</button>
 </div>
-<input type="text" id="customMoodInput" placeholder="Veya kendi ruh halini yaz (örn: Kahve keyfi yapıyorum ☕)" style="margin-top:0;">
-<button type="button" onclick="saveMood()" style="margin-top:12px;padding:11px 24px;font-size:15px;">Ruh Halini Güncelle ✨</button>
-<p id="currentMoodDisplay" style="margin-top:14px;font-size:17.5px;font-weight:700;color:var(--accent-gold);min-height:26px;"></p>
-
-<div class="menu-divider" style="margin:22px 0;"></div>
-
-<p style="font-size:13.5px;color:var(--text-muted);margin-bottom:10px;">✨ Atmosfer & Görsel Efekt Kontrolü:</p>
-<div class="theme-panel">
-<button class="sub-btn" onclick="temaDegistir()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">🎨 Renk Paleti</button>
-<button class="sub-btn" onclick="toggleStarSpeed()" id="starSpeedBtn" style="margin-top:0;padding:8px 14px;font-size:13.5px;">🌟 Yıldız Hızı: Normal</button>
-<button class="sub-btn" onclick="spawnShootingStar()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">🌠 Kayan Yıldız Fırlat</button>
-</div>
-
-<button onclick="surprizAc()" style="margin-top:22px;">
-❤️ Sana Küçük Bir Sürpriz
-</button>
-
-<p id="gizliMesaj" style="display:none;margin-top:18px;font-size:19px;color:var(--accent-gold);font-weight:600;">
-Sen bu evrenin, bu dünyanın ve en önemlisi benim en güzel sevgilimsin ❤️
-</p>
-</div>
-</section>
 
 </div>
 
@@ -764,7 +916,7 @@ Aynı oda koduyla bağlanarak anlık mesajlaşabilirsiniz! ❤️
 </div>
 
 <footer class="premium-footer">
-<p>✨ 27.03.2026'dan sonsuzluğa... ❤️✨</p>
+<p>✨ Prenses İlayda'nın Sarayı · 27.03.2026'dan sonsuzluğa... 👑❤️✨</p>
 </footer>
 
 <script src="script.js"></script>
