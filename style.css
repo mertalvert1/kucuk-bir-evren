@@ -1301,10 +1301,17 @@ img:hover{ transform:scale(1.02); }
     margin-bottom: 4px !important;
   }
 
-  /* Üst kategori çubuğu sağ üstteki ✨ butonuyla çakışmasın */
-  .cat-nav {
-    top: 56px !important;
-    max-width: calc(100vw - 20px) !important;
+ .cat-nav {
+    top: auto !important;
+    bottom: 12px !important;
+    left: 12px !important;
+    right: 68px !important;
+    transform: none !important;
+    height: 46px !important;
+    max-height: 46px !important;
+    max-width: none !important;
+    padding: 5px 10px !important;
+    border-radius: 999px !important;
     z-index: 9990 !important;
   }
 
