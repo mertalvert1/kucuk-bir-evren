@@ -1228,14 +1228,109 @@ requestAnimationFrame(stepHockeyLoop);
 
 // BİLGİ YARIŞI
 const RAW_TRIVIA_BANK = [
-["Coğrafya","Dünyanın en derin okyanus çukuru olan Mariana Çukuru hangi okyanusta yer alır?",["Atlas Okyanusu", "Hint Okyanusu", "Büyük Okyanus (Pasifik)", "Arktik Okyanusu"],2],
-["Coğrafya","Karasal iklimin en belirgin özellikleri arasında yer alan ve yıllık sıcaklık farkının en fazla olduğu şehir hangisidir?",["Ankara", "Erzurum", "Kars", "Sivas"],1],
-["Coğrafya","Hangi iki kıtayı birbirinden ayıran Ural Dağları, Rusya coğrafyasında doğal bir sınır oluşturur?",["Asya - Avrupa", "Afrika - Asya", "Kuzey Amerika - Güney Amerika", "Avrupa - Afrika"],0],
-["Coğrafya","Dünyanın en yüksek şelalesi olan Angel Şelalesi hangi ülkede yer alır?",["Brezilya", "Venezuela", "Arjantin", "Kanada"],1],
-["Coğrafya","Yüzölçümü bakımından dünyanın en küçük bağımsız devleti hangisidir?",["Monako", "San Marino", "Vatikan", "Liechtenstein"],2],
-["Bilim","Genetik kodun temel yapı taşı olan DNA'nın ikili sarmal yapısını 1953 yılında çözen bilim insanları kimlerdir?",["Albert Einstein ve Max Planck", "James Watson ve Francis Crick", "Marie Curie ve Pierre Curie", "Charles Darwin ve Alfred Wallace"],1],
-["Tarih","Osmanlı İmparatorluğu'nun kuruluş dönemi başkenti olan ve Bursa'dan önceki ilk idari merkezi hangisidir?",["İznik", "Söğüt / Bilecik", "Edirne", "İstanbul"],1],
-["Tarih","Fransız İhtilali hangi yıl gerçekleşmiştir?",["1683", "1789", "1848", "1914"],1]
+  // COĞRAFYA
+  ["Coğrafya", "Dünyanın en derin okyanus çukuru olan Mariana Çukuru hangi okyanusta yer alır?", ["Atlas Okyanusu", "Hint Okyanusu", "Büyük Okyanus (Pasifik)", "Arktik Okyanusu"], 2],
+  ["Coğrafya", "Karasal iklimin en belirgin özellikleri arasında yer alan ve yıllık sıcaklık farkının en fazla olduğu bölgemiz hangisidir?", ["İç Anadolu", "Doğu Anadolu", "Güneydoğu Anadolu", "İç Ege"], 1],
+  ["Coğrafya", "Hangi iki kıtayı birbirinden ayıran Ural Dağları, Rusya coğrafyasında doğal bir sınır oluşturur?", ["Asya - Avrupa", "Afrika - Asya", "Kuzey Amerika - Güney Amerika", "Avrupa - Afrika"], 0],
+  ["Coğrafya", "Dünyanın en yüksek şelalesi olan Angel Şelalesi hangi ülkede yer alır?", ["Brezilya", "Venezuela", "Arjantin", "Kanada"], 1],
+  ["Coğrafya", "Yüzölçümü bakımından dünyanın en küçük bağımsız devleti hangisidir?", ["Monako", "San Marino", "Vatikan", "Liechtenstein"], 2],
+  ["Coğrafya", "Türkiye'nin en çok komşuya sahip olan şehri hangisidir?", ["Artvin", "Edirne", "Van", "Hakkari"], 1],
+  ["Coğrafya", "Dünyanın en uzun nehirleri listesinde birinci sırada yer alan Nil Nehri hangi kıtadadır?", ["Asya", "Afrika", "Güney Amerika", "Kuzey Amerika"], 1],
+  ["Coğrafya", "Brezilya'nın başkenti hangi şehirdir?", ["Rio de Janeiro", "Sao Paulo", "Brasilia", "Salvador"], 2],
+  ["Coğrafya", "Dünyanın en büyük çölü olan Sahra Çölü hangi kıtada yer alır?", ["Asya", "Afrika", "Avustralya", "Güney Amerika"], 1],
+  ["Coğrafya", "İtalya'nın başkenti Roma'nın içinde yer alan bağımsız şehir devlet hangisidir?", ["San Marino", "Vatikan", "Malta", "Monako"], 1],
+  ["Coğrafya", "Türkiye'nin en büyük yüz ölçümüne sahip ili hangisidir?", ["Ankara", "Sivas", "Konya", "Erzurum"], 2],
+  ["Coğrafya", "Japonya'nın başkenti Tokyo hangi ada üzerinde yer alır?", ["Honshu", "Hokkaido", "Kyushu", "Shikoku"], 0],
+  ["Coğrafya", "Avustralya'nın başkenti Sydney mi yoksa Canberra mı?", ["Sydney", "Melbourne", "Canberra", "Brisbane"], 2],
+  ["Coğrafya", "Mısır'ın başkenti Kahri hangi nehrin kıyısında kurulmuştur?", ["Amazon", "Fırat", "Nil", "Dicle"], 2],
+  ["Coğrafya", "Hangi ülkenin bayrağında akçaağaç yaprağı bulunur?", ["ABD", "Kanada", "İsveç", "Norveç"], 1],
+
+  // TARİH
+  ["Tarih", "Osmanlı İmparatorluğu'nun kuruluş dönemi başkenti olan ve Bursa'dan önceki ilk idari merkezi hangisidir?", ["İznik", "Söğüt / Bilecik", "Edirne", "İstanbul"], 1],
+  ["Tarih", "Fransız İhtilali hangi yıl gerçekleşmiştir?", ["1683", "1789", "1848", "1914"], 1],
+  ["Tarih", "İstanbul hangi yıl feth edilmiştir?", ["1453", "1402", "1516", "1299"], 0],
+  ["Tarih", "Türkiye Cumhuriyeti'nin ilk başbakanı kimdir?", ["İsmet İnönü", "Fevzi Çakmak", "Kazım Karabekir", "Celal Bayar"], 0],
+  ["Tarih", "İkinci Dünya Savaşı hangi yıllar arasında gerçekleşmiştir?", ["1914-1918", "1939-1945", "1929-1933", "1950-1953"], 1],
+  ["Tarih", "Mısır piramitlerini inşa eden antik uygarlık hangisidir?", ["Romalılar", "Yunanlar", "Antik Mısırlılar", "Persler"], 2],
+  ["Tarih", "Anadolu'da kurulan ilk Türk beyliklerinden olan Saltuklular hangi ilimizde kurulmuştur?", ["Erzurum", "Sivas", "İzmir", "Trabzon"], 0],
+  ["Tarih", "Cumhuriyet kaç yılında ilan edilmiştir?", ["1920", "1922", "1923", "1924"], 2],
+  ["Tarih", "İlk çağda yazıyı icat eden medeniyet hangisidir?", ["Sümerler", "Hititler", "Lidyalılar", "Frigler"], 0],
+  ["Tarih", "Parayı ilk defa ticaret amacıyla kullanan uygarlık hangisidir?", ["Lidyalılar", "İyonlar", "Urartular", "Sümerler"], 0],
+  ["Tarih", "Mustafa Kemal Atatürk'e 'Gazi' unvanı hangi savaştan sonra verilmiştir?", ["Çanakkale Savaşı", "Sakarya Meydan Muharebesi", "Büyük Taarruz", "I. İnönü Savaşı"], 1],
+  ["Tarih", "Roma İmparatorluğu'nu Doğu ve Batı olarak ikiye ayıran imparator kimdir?", ["Jil Sezar", "I. Theodosius", "Augustus", "Neron"], 1],
+  ["Tarih", "Malazgirt Savaşı hangi yıl yapılmıştır?", ["1071", "1176", "1243", "1453"], 0],
+  ["Tarih", "Lale Devri'nin padişahı kimdir?", ["III. Ahmed", "IV. Murad", "Kanuni Sultan Süleyman", "II. Mahmud"], 0],
+  ["Tarih", "Birinci Dünya Savaşı'nı bitiren anlaşma hangisidir?", ["Lozan Anlaşması", "Versay Antlaşması", "Sevr Antlaşması", "Paris Antlaşması"], 1],
+
+  // BİLİF & TEKNOLOJİ
+  ["Bilim", "Genetik kodun temel yapı taşı olan DNA'nın ikili sarmal yapısını 1953 yılında çözen bilim insanları kimlerdir?", ["Albert Einstein ve Max Planck", "James Watson ve Francis Crick", "Marie Curie ve Pierre Curie", "Charles Darwin ve Alfred Wallace"], 1],
+  ["Bilim", "Radyaktiviteyi keşfeden ve Nobel Ödülü kazanan ilk kadın bilim insanı kimdir?", ["Rosalind Franklin", "Ada Lovelace", "Marie Curie", "Lise Meitner"], 2],
+  ["Bilim", "Güneş sistemindeki en büyük gezegen hangisidir?", ["Satürn", "Jüpiter", "Mars", "Neptün"], 1],
+  ["Bilim", "Suyun kimyasal formülü nedir?", ["CO2", "H2O", "NaCl", "O2"], 1],
+  ["Bilim", "Işığın boşluktaki hızı yaklaşık olarak saniyede kaç kilometredir?", ["300.000", "150.000", "1.000.000", "30.000"], 0],
+  ["Bilim", "İnsan vücudundaki en büyük organ hangisidir?", ["Karaciğer", "Kalp", "Deri (Cilt)", "Akciğer"], 2],
+  ["Bilim", "Telefonu icat eden mucit kimdir?", ["Thomas Edison", "Nikola Tesla", "Alexander Graham Bell", "Guglielmo Marconi"], 2],
+  ["Bilim", "Düşen elmayı gözlemleyerek yer çekimi kanununu bulan fizikçi kimdir?", ["Isaac Newton", "Galileo Galilei", "Albert Einstein", "Nikola Tesla"], 0],
+  ["Bilim", "Hangi kan grubu bütün kan gruplarına kan verebilir (genel verici olarak bilinir)?", ["0 (Sıfır)", "A", "B", "AB"], 0],
+  ["Bilim", "Hangi elementin simgesi 'Fe'dir?", ["Fosfor", "Demir", "Flor", "Fermiyum"], 1],
+  ["Bilim", "Kırmızı gezegen olarak bilinen gezegen hangisidir?", ["Venüs", "Jüpiter", "Mars", "Satürn"], 2],
+  ["Bilim", "Atmosferin en alt katmanı ve hava olaylarının görüldüğü katman hangisidir?", ["Stratosfer", "Troposfer", "Mezosfer", "İyonosfer"], 1],
+  ["Bilim", "Periyodik tablonun ilk elementi olan hafif gaz hangisidir?", ["Helyum", "Hidrojen", "Oksijen", "Azot"], 1],
+  ["Bilim", "Yapay zeka çalışmalarında çığır açan 'Turing Testi'ni geliştiren matematikçi kimdir?", ["Alan Turing", "Stephen Hawking", "John von Neumann", "Blaise Pascal"], 0],
+  ["Bilim", "Mikroskopla hücreyi ilk kez gözlemleyen ve 'hücre' adını veren bilim insanı kimdir?", ["Robert Hooke", "Antonie van Leeuwenhoek", "Louis Pasteur", "Gregor Mendel"], 0],
+
+  // SANAT & EDEBİYAT
+  ["Sanat", "Mona Lisa tablosunun dünyaca ünlü ressamı kimdir?", ["Vincent van Gogh", "Leonardo da Vinci", "Pablo Picasso", "Claude Monet"], 1],
+  ["Sanat", "İstiklal Marşı'mızın şairi kimdir?", ["Mehmet Akif Ersoy", "Orhan Veli", "Nazım Hikmet", "Ahmet Hamdi Tanpınar"], 0],
+  ["Sanat", "Çalıkuşu romanının yazarı kimdir?", ["Reşat Nuri Güntekin", "Halide Edip Adıvar", "Yaşar Kemal", "Peyami Safa"], 0],
+  ["Sanat", "Yıldızlı Gece tablosuyla tanınan Hollandalı ressam kimdir?", ["Rembrandt", "Vincent van Gogh", "Johannes Vermeer", "Edvard Munch"], 1],
+  ["Sanat", "Nutuk adlı eserin yazarı kimdir?", ["İsmet İnönü", "Mustafa Kemal Atatürk", "Kazım Karabekir", "Halil İnalcık"], 1],
+  ["Sanat", "Dünyaca ünlü Hamlet tiyatro oyununun yazarı kimdir?", ["William Shakespeare", "Victor Hugo", "Dostoyevski", "Tolstoy"], 0],
+  ["Sanat", "Kaplumbağa Terbiyecisi tablosunun ünlü Türk ressamı kimdir?", ["Osman Hamdi Bey", "Şeker Ahmed Paşa", "İbrahim Çallı", "Hoca Ali Rıza"], 0],
+  ["Sanat", "Sefiller romanının yazarı kimdir?", ["Honoré de Balzac", "Victor Hugo", "Alexandre Dumas", "Albert Camus"], 1],
+  ["Sanat", "Nobel Edebiyat Ödülü'nü kazanan ilk Türk yazar kimdir?", ["Yaşar Kemal", "Orhan Pamuk", "Aziz Nesin", "Ahmet Ümit"], 1],
+  ["Sanat", "Kürk Mantout Madonna kitabının yazarı kimdir?", ["Sabahattin Ali", "Orhan Kemal", "Yakup Kadri", "Refik Halit Karay"], 0],
+
+  // SİNEMA & DİZİ & KÜLTÜR
+  ["Kültür", "Yüzüklerin Efendisi serisinde Tek Yüzük'ü yok etmek için yola çıkan kahraman hobbit kimdir?", ["Bilbo Baggins", "Frodo Baggins", "Samwise Gamgee", "Gandalf"], 1],
+  ["Kültür", "Harry Potter serisinde büyücülük okulunun adı nedir?", ["Hogwarts", "Beauxbatons", "Durmstrang", "Ilvermorny"], 0],
+  ["Kültür", "Oscar Ödülleri'ni veren kurum hangi ülkededir?", ["İngiltere", "Fransa", "Amerika Birleşik Devletleri", "İtalya"], 2],
+  ["Kültür", "Matrix filminde Neo karakterine kırmızı hapı sunan bilge karakter kimdir?", ["Trinity", "Morpheus", "Cypher", "Agent Smith"], 1],
+  ["Kültür", "Game of Thrones dizisindeki meşhur slogan 'Winter is Coming' hangi hanenin sözüdür?", ["Lannister", "Stark", "Targaryen", "Baratheon"], 1],
+  ["Kültür", "Yıldız Savaşları (Star Wars) evreninde Jedi'ların kullandığı enerji kılıcının adı nedir?", ["Laser Blade", "Lightsaber", "Plasma Sword", "Energy Dagger"], 1],
+  ["Kültür", "Marvel evreninde 'Demir Adam' (Iron Man) karakterinin gerçek adı nedir?", ["Steve Rogers", "Bruce Banner", "Tony Stark", "Peter Parker"], 2],
+  ["Kültür", "Sherlock Holmes'un dedektiflik yaptığı ve dedektiflik ofisinin bulunduğu ünlü Londra sokağı hangisidir?", ["Baker Street", "Abbey Road", "Downing Street", "Wall Street"], 0],
+  ["Kültür", "Animasyon devi stüdyo Ghibli'nin kurucularından olan ve 'Ruhların Kaçışı' filmiyle Oscar alan yönetmen kimdir?", ["Hayao Miyazaki", "Makoto Shinkai", "Satoshi Kon", "Mamoru Hosoda"], 0],
+  ["Kültür", "Türk sinemasının unutulmaz karakteri İnek Şaban'ı canlandıran efsane oyuncu kimdir?", ["Şener Şen", "Kemal Sunal", "İlyas Salman", "Tarık Akan"], 1],
+
+  // SPOR
+  ["Spor", "Futbolda bir takım sahada aynı anda en fazla kaç oyuncu bulundurabilir?", ["9", "10", "11", "12"], 2],
+  ["Spor", "Modern Olimpiyat Oyunları'nın ilk kez düzenlendiği şehir hangisidir?", ["Paris", "Atina", "Roma", "Londra"], 1],
+  ["Spor", "NBA tarihinde 'Kral' lakabıyla bilinen ve tüm zamanların en çok sayı atan basketbolcularından biri olan yıldız kimdir?", ["Michael Jordan", "Kobe Bryant", "LeBron James", "Stephen Curry"], 2],
+  ["Spor", "Tenis turnuvalarından biri olan Wimbledon hangi ülkede düzenlenmektedir?", ["Fransa", "ABD", "İngiltere", "Avustralya"], 2],
+  ["Spor", "Basketbolda serbest atış (faul atışı) kaç puan değerindedir?", ["1", "2", "3", "4"], 0],
+  ["Spor", "Dünya Kupası'nı en çok kazanan futbol milli takımı hangisidir?", ["Almanya", "Arjantin", "Brezilya", "İtalya"], 2],
+  ["Spor", "Voleybolda bir takımın sahasında topa en fazla kaç kez dokunma hakkı vardır?", ["2", "3", "4", "5"], 1],
+  ["Spor", "Milli atletimiz Naim Süleymanoğlu hangi branşta dünya ve olimpiyat rekorları kırmıştır?", ["Halter", "Atletizm", "Güreş", "Boks"], 0],
+  ["Spor", "Formula 1 yarışlarında en çok dünya şampiyonluğu kazanan pilotlardan biri olan İngiliz efsane kimdir?", ["Max Verstappen", "Lewis Hamilton", "Michael Schumacher", "Ayrton Senna"], 1],
+  ["Spor", "Satranç oyununda başlangıçta her oyuncunun kaç piyonu bulunur?", ["6", "8", "10", "16"], 1],
+
+  // GENEL KÜLTÜR & MÜZİK
+  ["Müzik", "Dörtlü müzik grubu The Beatles hangi ülkenin şehrinden çıkmıştır?", ["ABD", "İngiltere", "İsveç", "Kanada"], 1],
+  ["Müzik", "Piyanonun kaç tane tuşu vardır?", ["72", "82", "88", "96"], 2],
+  ["Müzik", "Türk halk müziğinin efsanevi ismi ve bağlama üstadı 'Neşet Ertaş' hangi yörenin sanatçısıdır?", ["Kırşehir", "Sivas", "Erzurum", "Trabzon"], 0],
+  ["Müzik", "Klasik batı müziği dâhisi Beethoven kulakları sağır olmasına rağmen hangi ünlü senfoniyi bestelemiştir?", ["3. Senfoni", "5. Senfoni", "9. Senfoni", "7. Senfoni"], 2],
+  ["Genel", "Güneş Sistemi'ndeki halkalarıyla ünlü en büyük ikinci gezegen hangisidir?", ["Jüpiter", "Satürn", "Uranüs", "Neptün"], 1],
+  ["Genel", "Türk alfabesinde kaç harf bulunmaktadır?", ["26", "28", "29", "31"], 2],
+  ["Genel", "İnsan vücudunda kaç tane temel duyu organı vardır?", ["4", "5", "6", "7"], 1],
+  ["Genel", "Hangi ay 28 veya 29 gün çeken tek aydır?", ["Ocak", "Şubat", "Mart", "Nisan"], 1],
+  ["Genel", "Türkiye'nin resmi para birimi nedir?", ["Dolar", "Euro", "Türk Lirası", "Sterlin"], 2],
+  ["Genel", "Hangi hayvanlar memeliler sınıfında yer almasına rağmen uçabilen tek canlıdır?", ["Kuşlar", "Yarasa", "Uçan Balık", "Kelebek"], 1],
+  ["Genel", "Dünya'nın uydusu olan gök cismi hangisidir?", ["Güneş", "Ay", "Mars", "Yıldız"], 1],
+  ["Genel", "Türkiye'nin başkenti neresidir?", ["İstanbul", "İzmir", "Ankara", "Bursa"], 2],
+  ["Genel", "Hangi renk kırmızı ve mavinin karışımından elde edilir?", ["Yeşil", "Mor", "Turuncu", "Sarı"], 1],
+  ["Genel", "Bir yılda kaç mevsim vardır?", ["2", "3", "4", "6"], 2],
+  ["Genel", "Yarım kilo kaç gramdır?", ["250", "500", "750", "1000"], 1]
 ];
 
 const ALL_TRIVIA_QUESTIONS = RAW_TRIVIA_BANK.map(([cat, q, opts, ans]) => ({ cat, q, opts, ans }));
@@ -2677,10 +2772,10 @@ if(drop) drop.classList.add("hidden-menu");
 });
 
 const temalar = [
-"linear-gradient(180deg,#050816 0%,#0a102b 45%,#151f4d 100%)",
-"linear-gradient(180deg,#240046,#5a189a,#7b2cbf)",
-"linear-gradient(180deg,#7a1c4b,#c92a6d,#ff758f)",
-"linear-gradient(180deg,#03045e,#023e8a,#0077b6)"
+  "radial-gradient(circle at 15% 15%, #2b0f26 0%, #140818 48%, #09040e 100%)", // Gece Kadifesi (Varsayılan)
+  "radial-gradient(circle at 80% 10%, #3d0c24 0%, #1f0514 55%, #0d0208 100%)", // Yakut & Gül Altını
+  "radial-gradient(circle at 20% 80%, #1b1538 0%, #0d0a1f 55%, #060410 100%)", // Gece Safiri & Şampanya
+  "radial-gradient(circle at 50% 20%, #2c1623 0%, #170a12 60%, #0a0408 100%)"  // Mürdüm Rüyası
 ];
 let aktifTema = 0;
 
