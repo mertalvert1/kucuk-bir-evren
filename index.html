@@ -12,9 +12,7 @@
 <div id="progressBar"></div>
 <div id="fireworksLayer"></div>
 
-<audio id="bgmusic" preload="metadata">
-<source src="Rafat Hasanlı - Eriyorum (320 kbps).mp3" type="audio/mpeg">
-</audio>
+<audio id="bgmusic" src="Rafat Hasanlı - Eriyorum (320 kbps).mp3" preload="metadata"></audio>
 
 <div class="stars" id="starsBg"></div>
 
@@ -645,10 +643,10 @@ Eklediğin şarkılar kalıcı olarak ortak listeye kaydedilir ve iki telefondan
 </div>
 
 <div style="margin-bottom:14px;">
-<label for="newMp3FileInput" class="upload-label-btn" style="width:100%;">
+<button type="button" class="upload-label-btn" style="width:100%;margin-top:0;" onclick="triggerMusicFilePicker()">
 📱 Cihazdan Müzik Seç & Kalıcı Ekle (Boyut Sınırı Yok)
-</label>
-<input type="file" id="newMp3FileInput" accept="audio/*" class="hidden" onchange="handleNewMusicUpload(event)">
+</button>
+<input type="file" id="newMp3FileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" style="position:fixed;left:-9999px;top:-9999px;opacity:0;" onchange="handleNewMusicUpload(event)">
 <div id="musicUploadProgressWrap" class="hidden" style="margin-top:10px;">
   <div style="width:100%;height:7px;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden;">
     <div id="musicUploadProgressBar" style="width:0%;height:100%;background:linear-gradient(90deg,#ff4d79,#f6bd60);transition:width 0.2s ease;"></div>

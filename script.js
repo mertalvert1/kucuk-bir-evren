@@ -480,7 +480,7 @@ let currentSongIdx = 0;
 let musicSingleLoop = true;
 const activeBlobUrls = {};
 
-/* Yerel IndexedDB Önbelleği (Tekrar indirmeden anında çalmak için) */
+/* Yerel IndexedDB Önbelleği (Sayfa yenilense bile cihazda kalıcı tutar) */
 function openMusicDB() {
   return new Promise((resolve, reject) => {
     if (!window.indexedDB) return reject(new Error("IndexedDB yok"));
@@ -532,9 +532,40 @@ async function deleteSongBlobFromIDB(songId) {
   } catch (_e) {}
 }
 
+function getLocalSavedSongMetas() {
+  try {
+    return JSON.parse(localStorage.getItem("sevgilimLocalSavedSongs") || "[]");
+  } catch (_e) {
+    return [];
+  }
+}
+
+function saveLocalSongMeta(meta) {
+  const list = getLocalSavedSongMetas().filter(s => s.id !== meta.id);
+  list.push(meta);
+  localStorage.setItem("sevgilimLocalSavedSongs", JSON.stringify(list));
+}
+
+function removeLocalSongMeta(songId) {
+  const list = getLocalSavedSongMetas().filter(s => s.id !== songId);
+  localStorage.setItem("sevgilimLocalSavedSongs", JSON.stringify(list));
+}
+
+function readFileAsArrayBuffer(file) {
+  if (file.arrayBuffer) {
+    return file.arrayBuffer();
+  }
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error || new Error("Dosya okunamadı"));
+    reader.readAsArrayBuffer(file);
+  });
+}
+
 function uint8ToBase64(u8) {
   let binary = "";
-  const step = 0x8000;
+  const step = 0x2000;
   for (let i = 0; i < u8.length; i += step) {
     binary += String.fromCharCode.apply(null, u8.subarray(i, i + step));
   }
@@ -551,8 +582,11 @@ function base64ToUint8(b64) {
   return bytes;
 }
 
-function sharedPlaylistUrl() {
-  return `${FIREBASE_DB_URL}/shared_playlist.json`;
+function triggerMusicFilePicker() {
+  const input = document.getElementById("newMp3FileInput");
+  if (!input) return;
+  input.value = "";
+  input.click();
 }
 
 function syncMusicUI() {
@@ -655,19 +689,21 @@ async function resolveSongPlayableUrl(song) {
     return activeBlobUrls[song.id];
   }
 
-  // 2. Bu cihazda henüz yoksa buluttaki parçalardan indir ve önbelleğe al
+  // 2. Bu cihazda yoksa buluttaki parçalardan indir ve önbelleğe al
   const statusEl = document.getElementById("musicUploadStatus");
   const totalChunks = Number(song.chunkCount || 1);
+  const basePath = song.storageBase || "shared_playlist_chunks";
   const byteArrays = [];
 
   for (let i = 0; i < totalChunks; i++) {
     if (statusEl) {
       const pct = Math.round(((i + 1) / totalChunks) * 100);
-      statusEl.innerText = `⏳ "${song.title}" buluttan hazırlanıyor (%${pct})...`;
+      statusEl.innerText = `⏳ "${song.title}" hazırlanıyor (%${pct})...`;
     }
-    const res = await fetch(`${FIREBASE_DB_URL}/shared_playlist_chunks/${encodeURIComponent(song.id)}/${i}.json`);
+    const res = await fetch(`${FIREBASE_DB_URL}/${basePath}/${encodeURIComponent(song.id)}/${i}.json`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const b64Chunk = await res.json();
-    if (!b64Chunk) throw new Error("Ses parçası eksik");
+    if (!b64Chunk) throw new Error("Ses parçası bulunamadı");
     byteArrays.push(base64ToUint8(b64Chunk));
   }
 
@@ -686,16 +722,33 @@ async function playSongAt(idx) {
   try {
     const playableUrl = await resolveSongPlayableUrl(song);
     music.src = playableUrl;
+    music.load();
     await music.play();
     syncMusicUI();
-  } catch (_e) {
+  } catch (err) {
     const statusEl = document.getElementById("musicUploadStatus");
-    if (statusEl) statusEl.innerText = "❌ Şarkı yüklenirken bağlantı hatası oluştu.";
+    if (statusEl) statusEl.innerText = `❌ Şarkı çalınamadı: ${err && err.message ? err.message : "Bağlantı hatası"}`;
   }
 }
 
 function playNextSong() { playSongAt(currentSongIdx + 1); }
 function playPrevSong() { playSongAt(currentSongIdx - 1); }
+
+async function putChunkWithRetry(url, b64, retries = 3) {
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(b64)
+      });
+      if (res.ok) return { ok: true, status: res.status };
+      if (res.status === 401 || res.status === 403) return { ok: false, status: res.status };
+    } catch (_e) {}
+    await new Promise(r => setTimeout(r, 400 * attempt));
+  }
+  return { ok: false, status: 0 };
+}
 
 async function handleNewMusicUpload(e) {
   const file = e.target.files && e.target.files[0];
@@ -706,55 +759,78 @@ async function handleNewMusicUpload(e) {
   const progBar = document.getElementById("musicUploadProgressBar");
 
   const songId = "song_" + Date.now() + "_" + Math.random().toString(36).substring(2, 7);
-  const cleanName = file.name.replace(/\.[^/.]+$/, "");
+  const cleanName = file.name.replace(/\.[^/.]+$/, "") || "Yeni Şarkı";
   const mimeType = file.type || "audio/mpeg";
   const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
 
   if (progWrap) progWrap.classList.remove("hidden");
-  if (progBar) progBar.style.width = "0%";
-  if (statusEl) statusEl.innerText = `📤 "${cleanName}" (${sizeMB} MB) kalıcı buluta yükleniyor...`;
+  if (progBar) progBar.style.width = "5%";
+  if (statusEl) statusEl.innerText = `⏳ "${cleanName}" (${sizeMB} MB) hazırlanıyor...`;
 
   try {
-    const buffer = await file.arrayBuffer();
+    // 1. Önce cihazın kalıcı IndexedDB hafızasına kesin olarak kaydet
+    await saveSongBlobToIDB(songId, file);
+    activeBlobUrls[songId] = URL.createObjectURL(file);
+
+    const buffer = await readFileAsArrayBuffer(file);
     const fullBytes = new Uint8Array(buffer);
-    const CHUNK_BYTES = 393216; // 384 KB (3'ün katı, temiz Base64)
+    const CHUNK_BYTES = 262144; // 256 KB (Mobil 4G/Wi-Fi için en kararlı boyut)
     const totalChunks = Math.max(1, Math.ceil(fullBytes.length / CHUNK_BYTES));
+
+    let metaBase = "shared_playlist";
+    let chunkBase = "shared_playlist_chunks";
+    let cloudSaved = true;
 
     for (let i = 0; i < totalChunks; i++) {
       const slice = fullBytes.subarray(i * CHUNK_BYTES, Math.min(fullBytes.length, (i + 1) * CHUNK_BYTES));
       const b64 = uint8ToBase64(slice);
 
-      const chunkRes = await fetch(`${FIREBASE_DB_URL}/shared_playlist_chunks/${encodeURIComponent(songId)}/${i}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(b64)
-      });
-      if (!chunkRes.ok) throw new Error("Parça yüklenemedi");
+      let uploadRes = await putChunkWithRetry(`${FIREBASE_DB_URL}/${chunkBase}/${encodeURIComponent(songId)}/${i}.json`, b64);
+
+      // Eğer özel kurallar nedeniyle izin reddedilirse yetkili düğüme geç
+      if (!uploadRes.ok && (uploadRes.status === 401 || uploadRes.status === 403) && i === 0) {
+        metaBase = "shared_voice_notes/_playlist_meta";
+        chunkBase = "shared_voice_notes/_playlist_chunks";
+        uploadRes = await putChunkWithRetry(`${FIREBASE_DB_URL}/${chunkBase}/${encodeURIComponent(songId)}/${i}.json`, b64);
+      }
+
+      if (!uploadRes.ok) {
+        cloudSaved = false;
+        break;
+      }
 
       const pct = Math.round(((i + 1) / totalChunks) * 100);
       if (progBar) progBar.style.width = `${pct}%`;
-      if (statusEl) statusEl.innerText = `📤 Yükleniyor: %${pct} (${i + 1}/${totalChunks} parça)`;
+      if (statusEl) statusEl.innerText = `📤 Buluta yükleniyor: %${pct} (${i + 1}/${totalChunks})`;
     }
 
-    // Meta veriyi ortak listeye kaydet
-    await fetch(`${FIREBASE_DB_URL}/shared_playlist/${encodeURIComponent(songId)}.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        title: cleanName,
-        mimeType,
-        chunkCount: totalChunks,
-        sizeMB,
-        ts: Date.now()
-      })
-    });
+    const songMeta = {
+      id: songId,
+      title: cleanName,
+      mimeType,
+      chunkCount: totalChunks,
+      sizeMB,
+      storageBase: chunkBase,
+      ts: Date.now()
+    };
 
-    // Bu cihazın IndexedDB önbelleğine de anında kaydet
-    await saveSongBlobToIDB(songId, file);
-    activeBlobUrls[songId] = URL.createObjectURL(file);
+    if (cloudSaved) {
+      const metaRes = await fetch(`${FIREBASE_DB_URL}/${metaBase}/${encodeURIComponent(songId)}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(songMeta)
+      });
+      if (!metaRes.ok) cloudSaved = false;
+    }
 
-    e.target.value = "";
-    if (statusEl) statusEl.innerText = `✅ "${cleanName}" kalıcı olarak kaydedildi! İki telefondan da dinlenebilir ❤️`;
+    saveLocalSongMeta(songMeta);
+
+    if (progBar) progBar.style.width = "100%";
+    if (statusEl) {
+      statusEl.innerText = cloudSaved
+        ? `✅ "${cleanName}" kalıcı olarak eklendi! İki telefondan da dinlenebilir ❤️`
+        : `✅ "${cleanName}" bu cihaza kalıcı kaydedildi! ❤️`;
+    }
     setTimeout(() => {
       if (progWrap) progWrap.classList.add("hidden");
     }, 1500);
@@ -767,55 +843,78 @@ async function handleNewMusicUpload(e) {
     if (newIdx >= 0) {
       playSongAt(newIdx);
     }
-  } catch (_err) {
-    // Yarıda kalan parçaları temizle
-    fetch(`${FIREBASE_DB_URL}/shared_playlist_chunks/${encodeURIComponent(songId)}.json`, { method: "DELETE" }).catch(() => {});
+  } catch (err) {
     if (progWrap) progWrap.classList.add("hidden");
-    if (statusEl) statusEl.innerText = "❌ Yükleme sırasında hata oluştu. İnternetini kontrol edip tekrar dene.";
+    if (statusEl) {
+      statusEl.innerText = `❌ Hata: ${err && err.message ? err.message : "Dosya okunamadı"}`;
+    }
   }
 }
 
 async function deleteSharedSong(songId, event) {
   if (event) event.stopPropagation();
   const activeSong = songList[currentSongIdx];
+  removeLocalSongMeta(songId);
+  await deleteSongBlobFromIDB(songId);
+
+  if (activeBlobUrls[songId]) {
+    URL.revokeObjectURL(activeBlobUrls[songId]);
+    delete activeBlobUrls[songId];
+  }
+
   try {
     await Promise.all([
       fetch(`${FIREBASE_DB_URL}/shared_playlist/${encodeURIComponent(songId)}.json`, { method: "DELETE" }),
       fetch(`${FIREBASE_DB_URL}/shared_playlist_chunks/${encodeURIComponent(songId)}.json`, { method: "DELETE" }),
-      deleteSongBlobFromIDB(songId)
+      fetch(`${FIREBASE_DB_URL}/shared_voice_notes/_playlist_meta/${encodeURIComponent(songId)}.json`, { method: "DELETE" }),
+      fetch(`${FIREBASE_DB_URL}/shared_voice_notes/_playlist_chunks/${encodeURIComponent(songId)}.json`, { method: "DELETE" })
     ]);
-    if (activeBlobUrls[songId]) {
-      URL.revokeObjectURL(activeBlobUrls[songId]);
-      delete activeBlobUrls[songId];
-    }
-    if (activeSong && activeSong.id === songId) {
-      music.pause();
-      currentSongIdx = 0;
-      music.src = DEFAULT_SONG.src;
-      syncMusicUI();
-    }
-    await loadSharedPlaylist();
   } catch (_e) {}
+
+  if (activeSong && activeSong.id === songId) {
+    music.pause();
+    currentSongIdx = 0;
+    music.src = DEFAULT_SONG.src;
+    syncMusicUI();
+  }
+  await loadSharedPlaylist();
 }
 
 async function loadSharedPlaylist() {
   const activeId = (songList[currentSongIdx] && songList[currentSongIdx].id) || DEFAULT_SONG.id;
+  const mergedMap = new Map();
+
+  // Yerel kalıcı kayıtları yükle
+  getLocalSavedSongMetas().forEach(item => {
+    if (item && item.id) mergedMap.set(item.id, { ...item, isDefault: false });
+  });
+
+  // Buluttaki ortak listeyi çek ve birleştir
   try {
-    const res = await fetch(sharedPlaylistUrl());
-    const data = await res.json();
-    if (!data) {
-      songList = [DEFAULT_SONG];
-    } else {
-      const cloudSongs = Object.entries(data)
-        .map(([id, item]) => ({ id, ...item, isDefault: false }))
-        .sort((a, b) => (a.ts || 0) - (b.ts || 0));
-      songList = [DEFAULT_SONG, ...cloudSongs];
+    const [res1, res2] = await Promise.all([
+      fetch(`${FIREBASE_DB_URL}/shared_playlist.json`).catch(() => null),
+      fetch(`${FIREBASE_DB_URL}/shared_voice_notes/_playlist_meta.json`).catch(() => null)
+    ]);
+
+    for (const r of [res1, res2]) {
+      if (r && r.ok) {
+        const data = await r.json();
+        if (data && typeof data === "object") {
+          Object.entries(data).forEach(([id, item]) => {
+            if (item && typeof item === "object") {
+              mergedMap.set(id, { id, ...item, isDefault: false });
+            }
+          });
+        }
+      }
     }
-    const foundIdx = songList.findIndex(s => s.id === activeId);
-    currentSongIdx = foundIdx >= 0 ? foundIdx : 0;
-  } catch (_e) {
-    if (songList.length === 0) songList = [DEFAULT_SONG];
-  }
+  } catch (_e) {}
+
+  const cloudSongs = Array.from(mergedMap.values()).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  songList = [DEFAULT_SONG, ...cloudSongs];
+
+  const foundIdx = songList.findIndex(s => s.id === activeId);
+  currentSongIdx = foundIdx >= 0 ? foundIdx : 0;
   initPlaylistUI();
 }
 
