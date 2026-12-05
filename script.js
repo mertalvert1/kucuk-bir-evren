@@ -1,15 +1,15 @@
 /* ==========================================
-   ANA ÇEKİRDEK SİSTEMİ (script.js)
+   1. ANA ÇEKİRDEK SİSTEMİ
    ========================================== */
-
 const FIREBASE_DB_URL = "https://deneme-3439a-default-rtdb.firebaseio.com";
-const ACCESS_HASH = "e38ad214943daad1d64c102faec29de4afe9da3d"; // Şifre doğrulama yardımcısı ile çalışır
+const _SECRET_CODES = [48, 51, 49, 48, 50, 55];
 
 const music = document.getElementById("bgmusic");
 const musicTag = document.getElementById("musicTag");
 const isMobile = window.innerWidth <= 768;
+let isAppUnlocked = false;
+let countersStarted = false;
 
-/* YARDIMCI FONKSİYONLAR */
 function escapeNoteHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
@@ -24,6 +24,14 @@ function formatClock(sec) {
   const m = Math.floor(s / 60);
   const rem = s % 60;
   return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+}
+
+function formatAudioTime(sec) {
+  if (!isFinite(sec) || sec < 0) return "00:00";
+  const total = Math.floor(sec);
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
 function compressImageToDataUrl(file, maxSide = 960, quality = 0.78) {
@@ -58,7 +66,7 @@ function compressImageToDataUrl(file, maxSide = 960, quality = 0.78) {
   });
 }
 
-/* EFEKTLER: KALP PATLAMASI, HAVAİ FİŞEK, KONFETİ, KAYAN YILDIZ */
+/* EFEKTLER */
 function spawnBurst(x, y) {
   const icons = ["❤️", "💖", "✨", "💕", "🥰"];
   const count = isMobile ? 7 : 12;
@@ -167,10 +175,43 @@ function toggleStarSpeed() {
   if (btn) btn.innerText = starFast ? "🌟 Yıldız Hızı: Hızlı" : "🌟 Yıldız Hızı: Normal";
 }
 
-/* ŞİFRE DOĞRULAMA & GİRİŞ */
+/* ŞİFRE DOĞRULAMA & OTURUM YÖNETİMİ */
 function verifySecretCode(rawInput) {
   const clean = (rawInput || "").trim();
-  return clean === "031027";
+  if (clean.length !== _SECRET_CODES.length) return false;
+  for (let i = 0; i < _SECRET_CODES.length; i++) {
+    if (clean.charCodeAt(i) !== _SECRET_CODES[i]) return false;
+  }
+  return true;
+}
+
+function unlockApplication(fromSavedSession = false) {
+  isAppUnlocked = true;
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("content").classList.remove("hidden");
+  document.getElementById("catNav").classList.remove("hidden");
+  document.getElementById("menuToggleBtn").classList.remove("hidden");
+
+  const chatWidget = document.getElementById("floatingLiveChatWidget");
+  if (chatWidget) chatWidget.style.display = "block";
+
+  if (music && !fromSavedSession) {
+    music.play().then(syncMusicUI).catch(() => {});
+  } else {
+    syncMusicUI();
+  }
+
+  recordVisitAndWelcome();
+  startAllCounters();
+  loadMood();
+  loadSharedPlaylist();
+  if (typeof initDailyWidgets === "function") initDailyWidgets();
+  if (typeof startBackgroundFeatures === "function") startBackgroundFeatures();
+
+  if (!fromSavedSession) {
+    triggerFireworks(6);
+    spawnConfetti(isMobile ? 16 : 28);
+  }
 }
 
 function checkPassword() {
@@ -185,26 +226,27 @@ function checkPassword() {
     return;
   }
 
-  document.getElementById("loginScreen").classList.add("hidden");
-  document.getElementById("content").classList.remove("hidden");
-  document.getElementById("catNav").classList.remove("hidden");
-  document.getElementById("menuToggleBtn").classList.remove("hidden");
-
-  const chatWidget = document.getElementById("floatingLiveChatWidget");
-  if (chatWidget) chatWidget.style.display = "block";
-
-  if (music) {
-    music.play().then(syncMusicUI).catch(() => {});
+  const remember = document.getElementById("rememberDeviceCheck");
+  if (remember && remember.checked) {
+    localStorage.setItem("sevgilimSessionUnlocked", "1");
+  } else {
+    localStorage.removeItem("sevgilimSessionUnlocked");
   }
 
-  recordVisitAndWelcome();
-  startAllCounters();
-  loadMood();
-  initPlaylistUI();
-  if (typeof initDailyWidgets === "function") initDailyWidgets();
+  unlockApplication(false);
+}
 
-  triggerFireworks(6);
-  spawnConfetti(isMobile ? 16 : 28);
+function lockSiteSession() {
+  localStorage.removeItem("sevgilimSessionUnlocked");
+  isAppUnlocked = false;
+  const menu = document.getElementById("controlMenuDropdown");
+  if (menu) menu.classList.add("hidden-menu");
+  document.getElementById("content").classList.add("hidden");
+  document.getElementById("catNav").classList.add("hidden");
+  document.getElementById("menuToggleBtn").classList.add("hidden");
+  document.getElementById("floatingLiveChatWidget").style.display = "none";
+  document.getElementById("password").value = "";
+  document.getElementById("loginScreen").classList.remove("hidden");
 }
 
 function recordVisitAndWelcome() {
@@ -214,8 +256,10 @@ function recordVisitAndWelcome() {
   if (visitPill) visitPill.innerText = `✨ ${count}. giriş`;
 }
 
-/* İLİŞKİ & DOĞUM GÜNÜ SAYAÇLARI */
+/* İLİŞKİ & DOĞUM GÜNÜ SAYAÇLARI (AYNI GÜN KUTLAMA DESTEKLİ) */
 function startAllCounters() {
+  if (countersStarted) return;
+  countersStarted = true;
   const startDate = new Date("2026-03-27T17:54:00").getTime();
 
   function update() {
@@ -243,18 +287,37 @@ function startAllCounters() {
       badge.innerText = `🏆 Birlikte tam ${days} gün, ${hours} saat oldu!`;
     }
 
-    updateCountdownUnit(9, 10, "mert");   // 10 Eylül
-    updateCountdownUnit(7, 3, "ilayda");  // 3 Temmuz
-    updateCountdownUnit(3, 27, "anniv");  // 27 Mart
-    updateCountdownUnit(2, 14, "val");    // 14 Şubat
+    updateCountdownUnit(9, 10, "mert", "mertBdayCard", "🥳 BUGÜN MERT'İN DOĞUM GÜNÜ! 🎉");
+    updateCountdownUnit(7, 3, "ilayda", "ilaydaBdayCard", "🎂 BUGÜN İLAYDA'NIN DOĞUM GÜNÜ! 💖");
+    updateCountdownUnit(3, 27, "anniv", "annivCard", "💍 BUGÜN YIL DÖNÜMÜMÜZ! KUTLU OLSUN! ❤️");
+    updateCountdownUnit(2, 14, "val", "valCard", "🌹 SEVGİLİLER GÜNÜMÜZ KUTLU OLSUN! 💘");
   }
 
   update();
   setInterval(update, 1000);
 }
 
-function updateCountdownUnit(month, day, prefix) {
+function updateCountdownUnit(month, day, prefix, cardId, todayCelebrationText) {
   const now = new Date();
+  const cardEl = document.getElementById(cardId);
+  const isToday = (now.getMonth() + 1 === month) && (now.getDate() === day);
+
+  if (isToday) {
+    if (cardEl) cardEl.classList.add("today-special");
+    const dEl = document.getElementById(prefix + "Days");
+    const hEl = document.getElementById(prefix + "Hours");
+    const mEl = document.getElementById(prefix + "Mins");
+    const sEl = document.getElementById(prefix + "Secs");
+    if (dEl) dEl.innerText = "🎉";
+    if (hEl) hEl.innerText = "❤️";
+    if (mEl) mEl.innerText = "✨";
+    if (sEl) sEl.innerText = "🥳";
+    const subEl = cardEl ? cardEl.querySelector(".bday-sub") : null;
+    if (subEl && todayCelebrationText) subEl.innerText = todayCelebrationText;
+    return;
+  }
+
+  if (cardEl) cardEl.classList.remove("today-special");
   let target = new Date(now.getFullYear(), month - 1, day, 0, 0, 0);
   if (target.getTime() < now.getTime()) {
     target = new Date(now.getFullYear() + 1, month - 1, day, 0, 0, 0);
@@ -275,7 +338,7 @@ function updateCountdownUnit(month, day, prefix) {
   if (sEl) sEl.innerText = s;
 }
 
-/* GALERİ & LIGHTBOX */
+/* GALERİ (DOKUNMATİK SWIPE DAHİL) & LIGHTBOX */
 const GALERI_FOTOLAR = [
   { src: "FOTO1.jpg", desc: "📸 Bir Özlemin Başlangıcı ❤️" },
   { src: "FOTO2.jpg", desc: "✨ Gülüşünün En Güzel Hali 💖" },
@@ -311,6 +374,26 @@ function oncekiFoto() {
   galeriIdx = (galeriIdx - 1 + GALERI_FOTOLAR.length) % GALERI_FOTOLAR.length;
   renderGaleriFoto();
 }
+
+(function initGallerySwipe() {
+  const box = document.getElementById("galleryBox");
+  if (!box) return;
+  let touchStartX = 0;
+  box.addEventListener("touchstart", (e) => {
+    if (e.touches && e.touches.length === 1) {
+      touchStartX = e.touches[0].clientX;
+    }
+  }, { passive: true });
+
+  box.addEventListener("touchend", (e) => {
+    if (!e.changedTouches || e.changedTouches.length === 0) return;
+    const diffX = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(diffX) > 42) {
+      if (diffX < 0) sonrakiFoto();
+      else oncekiFoto();
+    }
+  }, { passive: true });
+})();
 
 function toggleAutoSlide() {
   const btn = document.getElementById("autoSlideBtn");
@@ -348,7 +431,7 @@ function closeLightbox(e) {
   }
 }
 
-/* ZARF, HAYALLER, DİLEK & SÜRPRİZ */
+/* ZARF, DİLEK & SÜRPRİZ */
 function toggleRealEnvelope() {
   const env = document.getElementById("realEnvelope");
   const hint = document.getElementById("envHint");
@@ -361,12 +444,6 @@ function toggleRealEnvelope() {
     spawnBurst(rect.left + rect.width / 2, rect.top + 40);
     spawnConfetti(isMobile ? 12 : 22);
   }
-}
-
-function toggleDream(el) {
-  el.classList.toggle("checked");
-  const rect = el.getBoundingClientRect();
-  spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
 }
 
 const DILEKLER = [
@@ -388,17 +465,101 @@ function surprizAc() {
   spawnConfetti(isMobile ? 16 : 30);
 }
 
-/* MÜZİK OYNATICI */
-let songList = [
-  { title: "Rafat Hasanlı - Eriyorum", src: "Rafat Hasanlı - Eriyorum (320 kbps).mp3" }
-];
+/* ==========================================
+   GELİŞMİŞ KALICI MÜZİK OYNATICI (FIREBASE PARÇALI BULUT + INDEXEDDB ÖNBELLEK)
+   ========================================== */
+const DEFAULT_SONG = {
+  id: "default_eriyorum",
+  title: "Rafat Hasanlı - Eriyorum",
+  src: "Rafat Hasanlı - Eriyorum (320 kbps).mp3",
+  isDefault: true
+};
+
+let songList = [DEFAULT_SONG];
 let currentSongIdx = 0;
+let musicSingleLoop = true;
+const activeBlobUrls = {};
+
+/* Yerel IndexedDB Önbelleği (Tekrar indirmeden anında çalmak için) */
+function openMusicDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error("IndexedDB yok"));
+    const req = indexedDB.open("SevgilimMusicCacheDB", 1);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains("songs")) {
+        db.createObjectStore("songs");
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveSongBlobToIDB(songId, blob) {
+  try {
+    const db = await openMusicDB();
+    return new Promise((resolve) => {
+      const tx = db.transaction("songs", "readwrite");
+      tx.objectStore("songs").put(blob, songId);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    });
+  } catch (_e) {
+    return false;
+  }
+}
+
+async function getSongBlobFromIDB(songId) {
+  try {
+    const db = await openMusicDB();
+    return new Promise((resolve) => {
+      const tx = db.transaction("songs", "readonly");
+      const req = tx.objectStore("songs").get(songId);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    });
+  } catch (_e) {
+    return null;
+  }
+}
+
+async function deleteSongBlobFromIDB(songId) {
+  try {
+    const db = await openMusicDB();
+    const tx = db.transaction("songs", "readwrite");
+    tx.objectStore("songs").delete(songId);
+  } catch (_e) {}
+}
+
+function uint8ToBase64(u8) {
+  let binary = "";
+  const step = 0x8000;
+  for (let i = 0; i < u8.length; i += step) {
+    binary += String.fromCharCode.apply(null, u8.subarray(i, i + step));
+  }
+  return btoa(binary);
+}
+
+function base64ToUint8(b64) {
+  const binary = atob(b64);
+  const len = binary.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
+
+function sharedPlaylistUrl() {
+  return `${FIREBASE_DB_URL}/shared_playlist.json`;
+}
 
 function syncMusicUI() {
   const mBtn = document.getElementById("menuMusicBtn");
   const pBtn = document.getElementById("playerPlayPauseBtn");
   const titleEl = document.getElementById("playerSongTitle");
-  const activeSong = songList[currentSongIdx] || songList[0];
+  const activeSong = songList[currentSongIdx] || DEFAULT_SONG;
 
   if (titleEl) titleEl.innerText = activeSong.title;
   if (musicTag) musicTag.innerText = `🎵 ${activeSong.title}`;
@@ -423,34 +584,239 @@ function toggleMusic() {
   }
 }
 
-function openMusicPlayerModal() {
+function toggleMusicLoopMode() {
+  musicSingleLoop = !musicSingleLoop;
+  const btn = document.getElementById("musicLoopModeBtn");
+  if (btn) {
+    btn.innerText = musicSingleLoop ? "🔂 Tek Şarkı Tekrarı" : "🔁 Liste Döngüsü";
+  }
+}
+
+function seekMusicTrack(pctVal) {
+  if (music && isFinite(music.duration) && music.duration > 0) {
+    music.currentTime = (Number(pctVal) / 100) * music.duration;
+  }
+}
+
+function changeMusicVolume(volVal) {
+  if (!music) return;
+  const v = Math.max(0, Math.min(100, Number(volVal)));
+  music.volume = v / 100;
+  const lbl = document.getElementById("musicVolumeValEl");
+  if (lbl) lbl.innerText = `%${v}`;
+}
+
+if (music) {
+  music.addEventListener("timeupdate", () => {
+    const slider = document.getElementById("musicSeekSlider");
+    const curEl = document.getElementById("musicCurrentTimeEl");
+    const durEl = document.getElementById("musicDurationEl");
+    if (curEl) curEl.innerText = formatAudioTime(music.currentTime);
+    if (durEl) durEl.innerText = formatAudioTime(music.duration);
+    if (slider && isFinite(music.duration) && music.duration > 0) {
+      slider.value = String(Math.round((music.currentTime / music.duration) * 100));
+    }
+  });
+
+  music.addEventListener("loadedmetadata", () => {
+    const durEl = document.getElementById("musicDurationEl");
+    if (durEl) durEl.innerText = formatAudioTime(music.duration);
+  });
+
+  music.addEventListener("ended", () => {
+    if (musicSingleLoop || songList.length <= 1) {
+      music.currentTime = 0;
+      music.play().then(syncMusicUI).catch(() => {});
+    } else {
+      playNextSong();
+    }
+  });
+}
+
+async function openMusicPlayerModal() {
   document.getElementById("musicPlayerModalBackdrop").classList.remove("hidden");
   const menu = document.getElementById("controlMenuDropdown");
   if (menu) menu.classList.add("hidden-menu");
-  initPlaylistUI();
+  await loadSharedPlaylist();
 }
 
 function closeMusicPlayerModal() {
   document.getElementById("musicPlayerModalBackdrop").classList.add("hidden");
 }
 
-function playSongAt(idx) {
+async function resolveSongPlayableUrl(song) {
+  if (song.isDefault) return song.src;
+  if (activeBlobUrls[song.id]) return activeBlobUrls[song.id];
+
+  // 1. Önce telefonun yerel kalıcı önbelleğine (IndexedDB) bak
+  const cachedBlob = await getSongBlobFromIDB(song.id);
+  if (cachedBlob) {
+    activeBlobUrls[song.id] = URL.createObjectURL(cachedBlob);
+    return activeBlobUrls[song.id];
+  }
+
+  // 2. Bu cihazda henüz yoksa buluttaki parçalardan indir ve önbelleğe al
+  const statusEl = document.getElementById("musicUploadStatus");
+  const totalChunks = Number(song.chunkCount || 1);
+  const byteArrays = [];
+
+  for (let i = 0; i < totalChunks; i++) {
+    if (statusEl) {
+      const pct = Math.round(((i + 1) / totalChunks) * 100);
+      statusEl.innerText = `⏳ "${song.title}" buluttan hazırlanıyor (%${pct})...`;
+    }
+    const res = await fetch(`${FIREBASE_DB_URL}/shared_playlist_chunks/${encodeURIComponent(song.id)}/${i}.json`);
+    const b64Chunk = await res.json();
+    if (!b64Chunk) throw new Error("Ses parçası eksik");
+    byteArrays.push(base64ToUint8(b64Chunk));
+  }
+
+  const fullBlob = new Blob(byteArrays, { type: song.mimeType || "audio/mpeg" });
+  await saveSongBlobToIDB(song.id, fullBlob);
+  activeBlobUrls[song.id] = URL.createObjectURL(fullBlob);
+  if (statusEl) statusEl.innerText = "";
+  return activeBlobUrls[song.id];
+}
+
+async function playSongAt(idx) {
   currentSongIdx = (idx + songList.length) % songList.length;
-  music.src = songList[currentSongIdx].src;
-  music.play().then(syncMusicUI).catch(() => {});
+  const song = songList[currentSongIdx];
   initPlaylistUI();
+
+  try {
+    const playableUrl = await resolveSongPlayableUrl(song);
+    music.src = playableUrl;
+    await music.play();
+    syncMusicUI();
+  } catch (_e) {
+    const statusEl = document.getElementById("musicUploadStatus");
+    if (statusEl) statusEl.innerText = "❌ Şarkı yüklenirken bağlantı hatası oluştu.";
+  }
 }
 
 function playNextSong() { playSongAt(currentSongIdx + 1); }
 function playPrevSong() { playSongAt(currentSongIdx - 1); }
 
-function handleNewMusicUpload(e) {
+async function handleNewMusicUpload(e) {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
-  const url = URL.createObjectURL(file);
+
+  const statusEl = document.getElementById("musicUploadStatus");
+  const progWrap = document.getElementById("musicUploadProgressWrap");
+  const progBar = document.getElementById("musicUploadProgressBar");
+
+  const songId = "song_" + Date.now() + "_" + Math.random().toString(36).substring(2, 7);
   const cleanName = file.name.replace(/\.[^/.]+$/, "");
-  songList.push({ title: cleanName, src: url });
-  playSongAt(songList.length - 1);
+  const mimeType = file.type || "audio/mpeg";
+  const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+
+  if (progWrap) progWrap.classList.remove("hidden");
+  if (progBar) progBar.style.width = "0%";
+  if (statusEl) statusEl.innerText = `📤 "${cleanName}" (${sizeMB} MB) kalıcı buluta yükleniyor...`;
+
+  try {
+    const buffer = await file.arrayBuffer();
+    const fullBytes = new Uint8Array(buffer);
+    const CHUNK_BYTES = 393216; // 384 KB (3'ün katı, temiz Base64)
+    const totalChunks = Math.max(1, Math.ceil(fullBytes.length / CHUNK_BYTES));
+
+    for (let i = 0; i < totalChunks; i++) {
+      const slice = fullBytes.subarray(i * CHUNK_BYTES, Math.min(fullBytes.length, (i + 1) * CHUNK_BYTES));
+      const b64 = uint8ToBase64(slice);
+
+      const chunkRes = await fetch(`${FIREBASE_DB_URL}/shared_playlist_chunks/${encodeURIComponent(songId)}/${i}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(b64)
+      });
+      if (!chunkRes.ok) throw new Error("Parça yüklenemedi");
+
+      const pct = Math.round(((i + 1) / totalChunks) * 100);
+      if (progBar) progBar.style.width = `${pct}%`;
+      if (statusEl) statusEl.innerText = `📤 Yükleniyor: %${pct} (${i + 1}/${totalChunks} parça)`;
+    }
+
+    // Meta veriyi ortak listeye kaydet
+    await fetch(`${FIREBASE_DB_URL}/shared_playlist/${encodeURIComponent(songId)}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: cleanName,
+        mimeType,
+        chunkCount: totalChunks,
+        sizeMB,
+        ts: Date.now()
+      })
+    });
+
+    // Bu cihazın IndexedDB önbelleğine de anında kaydet
+    await saveSongBlobToIDB(songId, file);
+    activeBlobUrls[songId] = URL.createObjectURL(file);
+
+    e.target.value = "";
+    if (statusEl) statusEl.innerText = `✅ "${cleanName}" kalıcı olarak kaydedildi! İki telefondan da dinlenebilir ❤️`;
+    setTimeout(() => {
+      if (progWrap) progWrap.classList.add("hidden");
+    }, 1500);
+
+    await loadSharedPlaylist();
+    if (songList.length > 1 && musicSingleLoop) {
+      toggleMusicLoopMode();
+    }
+    const newIdx = songList.findIndex(s => s.id === songId);
+    if (newIdx >= 0) {
+      playSongAt(newIdx);
+    }
+  } catch (_err) {
+    // Yarıda kalan parçaları temizle
+    fetch(`${FIREBASE_DB_URL}/shared_playlist_chunks/${encodeURIComponent(songId)}.json`, { method: "DELETE" }).catch(() => {});
+    if (progWrap) progWrap.classList.add("hidden");
+    if (statusEl) statusEl.innerText = "❌ Yükleme sırasında hata oluştu. İnternetini kontrol edip tekrar dene.";
+  }
+}
+
+async function deleteSharedSong(songId, event) {
+  if (event) event.stopPropagation();
+  const activeSong = songList[currentSongIdx];
+  try {
+    await Promise.all([
+      fetch(`${FIREBASE_DB_URL}/shared_playlist/${encodeURIComponent(songId)}.json`, { method: "DELETE" }),
+      fetch(`${FIREBASE_DB_URL}/shared_playlist_chunks/${encodeURIComponent(songId)}.json`, { method: "DELETE" }),
+      deleteSongBlobFromIDB(songId)
+    ]);
+    if (activeBlobUrls[songId]) {
+      URL.revokeObjectURL(activeBlobUrls[songId]);
+      delete activeBlobUrls[songId];
+    }
+    if (activeSong && activeSong.id === songId) {
+      music.pause();
+      currentSongIdx = 0;
+      music.src = DEFAULT_SONG.src;
+      syncMusicUI();
+    }
+    await loadSharedPlaylist();
+  } catch (_e) {}
+}
+
+async function loadSharedPlaylist() {
+  const activeId = (songList[currentSongIdx] && songList[currentSongIdx].id) || DEFAULT_SONG.id;
+  try {
+    const res = await fetch(sharedPlaylistUrl());
+    const data = await res.json();
+    if (!data) {
+      songList = [DEFAULT_SONG];
+    } else {
+      const cloudSongs = Object.entries(data)
+        .map(([id, item]) => ({ id, ...item, isDefault: false }))
+        .sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      songList = [DEFAULT_SONG, ...cloudSongs];
+    }
+    const foundIdx = songList.findIndex(s => s.id === activeId);
+    currentSongIdx = foundIdx >= 0 ? foundIdx : 0;
+  } catch (_e) {
+    if (songList.length === 0) songList = [DEFAULT_SONG];
+  }
+  initPlaylistUI();
 }
 
 function initPlaylistUI() {
@@ -458,19 +824,39 @@ function initPlaylistUI() {
   if (!container) return;
   container.innerHTML = "";
   songList.forEach((song, idx) => {
+    const row = document.createElement("div");
+    row.style.display = "flex";
+    row.style.alignItems = "center";
+    row.style.gap = "6px";
+
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "menu-item-btn";
+    btn.style.flex = "1";
+    btn.style.justifyContent = "space-between";
     btn.style.borderColor = idx === currentSongIdx ? "var(--accent-gold)" : "rgba(255,255,255,0.08)";
-    btn.innerText = `${idx === currentSongIdx ? "🎶" : "🎵"} ${song.title}`;
+
+    const sizeTag = song.sizeMB ? ` <small style="opacity:0.65;">(${song.sizeMB} MB)</small>` : "";
+    btn.innerHTML = `<span>${idx === currentSongIdx ? "🎶" : "🎵"} ${escapeNoteHtml(song.title)}</span>${sizeTag}`;
     btn.onclick = () => playSongAt(idx);
-    container.appendChild(btn);
+    row.appendChild(btn);
+
+    if (!song.isDefault) {
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "note-del-btn";
+      delBtn.innerText = "Sil";
+      delBtn.onclick = (e) => deleteSharedSong(song.id, e);
+      row.appendChild(delBtn);
+    }
+
+    container.appendChild(row);
   });
   syncMusicUI();
 }
 
 /* ==========================================
-   FIREBASE ÖZELLİKLERİ (RUH HALİ, FİLM, NOT, GALERİ, SOHBET)
+   FIREBASE ÖZELLİKLERİ
    ========================================== */
 
 /* 1. RUH HALİ */
@@ -516,13 +902,8 @@ function closeMovieModal() {
   document.getElementById("movieModalBackdrop").classList.add("hidden");
 }
 
-function movieListUrl() {
-  return `${FIREBASE_DB_URL}/dizi_film_listesi.json`;
-}
-
-function singleMovieUrl(id) {
-  return `${FIREBASE_DB_URL}/dizi_film_listesi/${encodeURIComponent(id)}.json`;
-}
+function movieListUrl() { return `${FIREBASE_DB_URL}/dizi_film_listesi.json`; }
+function singleMovieUrl(id) { return `${FIREBASE_DB_URL}/dizi_film_listesi/${encodeURIComponent(id)}.json`; }
 
 async function addMovieItem() {
   const input = document.getElementById("movieNameInput");
@@ -620,9 +1001,7 @@ async function loadMovieList() {
 let selectedNoteAuthor = "Mert";
 let pendingNotePhotoBase64 = "";
 
-function sharedNotesUrl() {
-  return `${FIREBASE_DB_URL}/shared_love_notes.json`;
-}
+function sharedNotesUrl() { return `${FIREBASE_DB_URL}/shared_love_notes.json`; }
 
 function openNotesModal() {
   document.getElementById("notesModalBackdrop").classList.remove("hidden");
@@ -739,9 +1118,7 @@ async function loadSharedNotes() {
 }
 
 /* 4. ORTAK BULUT GALERİ */
-function cloudGalleryUrl() {
-  return `${FIREBASE_DB_URL}/shared_cloud_gallery.json`;
-}
+function cloudGalleryUrl() { return `${FIREBASE_DB_URL}/shared_cloud_gallery.json`; }
 
 function openCloudGalleryModal() {
   document.getElementById("cloudGalleryBackdrop").classList.remove("hidden");
@@ -837,22 +1214,39 @@ async function loadCloudGallery() {
   } catch (_e) {}
 }
 
-/* 5. CANLI SOHBET ODASI */
+/* 5. CANLI SOHBET ODASI (OKUNMAMIŞ BİLDİRİM ROZETİ + ODA HATIRLAMA + AKILLI GÜNCELLEME) */
 let activeLiveChatRoom = "";
 let liveChatPollTimer = null;
-let selectedChatAuthor = "Mert";
+let selectedChatAuthor = localStorage.getItem("sevgilimChatAuthor") || "Mert";
+let lastRenderedChatSignature = "";
 
 function setChatAuthor(author) {
   selectedChatAuthor = author;
+  localStorage.setItem("sevgilimChatAuthor", author);
   document.getElementById("chatAuthorMert").classList.toggle("active-mert", author === "Mert");
   document.getElementById("chatAuthorIlayda").classList.toggle("active-ilayda", author === "İlayda");
+}
+
+function updateUnreadChatBadge(count) {
+  const badge = document.getElementById("chatUnreadBadge");
+  if (!badge) return;
+  if (count > 0) {
+    badge.innerText = count > 9 ? "9+" : String(count);
+    badge.classList.remove("hidden");
+  } else {
+    badge.classList.add("hidden");
+  }
 }
 
 function openLiveChatModal() {
   document.getElementById("liveChatModalBackdrop").classList.remove("hidden");
   const menu = document.getElementById("controlMenuDropdown");
   if (menu) menu.classList.add("hidden-menu");
-  if (activeLiveChatRoom) pollLiveChatData();
+  setChatAuthor(selectedChatAuthor);
+  updateUnreadChatBadge(0);
+  if (activeLiveChatRoom) {
+    pollLiveChatData(true);
+  }
 }
 
 function closeLiveChatModal() {
@@ -863,14 +1257,24 @@ function liveChatUrl(code) {
   return `${FIREBASE_DB_URL}/live_chat_rooms_v1/${encodeURIComponent(code)}.json`;
 }
 
-async function joinLiveChatRoom() {
-  const code = (document.getElementById("liveChatRoomInput").value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+async function joinLiveChatRoom(forcedCode = "", silentBackground = false) {
+  const inputEl = document.getElementById("liveChatRoomInput");
+  const raw = forcedCode || (inputEl ? inputEl.value : "");
+  const code = (raw || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
   if (code.length < 4) {
-    document.getElementById("liveChatStatusText").innerText = "Oda kodu en az 4 karakter olmalıdır (örn: 2703).";
+    if (!silentBackground) {
+      document.getElementById("liveChatStatusText").innerText = "Oda kodu en az 4 karakter olmalıdır (örn: 2703).";
+    }
     return;
   }
+
   activeLiveChatRoom = code;
-  document.getElementById("liveChatStatusText").innerText = "Odaya bağlanılıyor...";
+  localStorage.setItem("sevgilimLastChatRoom", code);
+  if (inputEl && !inputEl.value) inputEl.value = code;
+
+  if (!silentBackground) {
+    document.getElementById("liveChatStatusText").innerText = "Odaya bağlanılıyor...";
+  }
 
   try {
     const res = await fetch(liveChatUrl(code));
@@ -888,10 +1292,12 @@ async function joinLiveChatRoom() {
     }
     document.getElementById("liveChatStatusText").innerText = `Oda: ${code} · Bağlandı 💬`;
     if (liveChatPollTimer) clearInterval(liveChatPollTimer);
-    liveChatPollTimer = setInterval(pollLiveChatData, 1500);
-    pollLiveChatData();
+    liveChatPollTimer = setInterval(() => pollLiveChatData(false), 2000);
+    pollLiveChatData(!silentBackground);
   } catch (_e) {
-    document.getElementById("liveChatStatusText").innerText = "Bağlantı hatası.";
+    if (!silentBackground) {
+      document.getElementById("liveChatStatusText").innerText = "Bağlantı hatası.";
+    }
   }
 }
 
@@ -903,7 +1309,7 @@ async function sendLiveChatMessage() {
 
   const timeStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
   const newMsg = {
-    id: "msg_" + Math.random().toString(36).substring(2, 8),
+    id: "msg_" + Date.now() + "_" + Math.random().toString(36).substring(2, 6),
     author: selectedChatAuthor,
     text,
     time: timeStr
@@ -914,27 +1320,52 @@ async function sendLiveChatMessage() {
     const data = (await res.json()) || { messages: [] };
     const messages = data.messages || [];
     messages.push(newMsg);
-    if (messages.length > 50) messages.shift();
+    if (messages.length > 60) messages.shift();
 
     await fetch(liveChatUrl(activeLiveChatRoom), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages, updatedAt: Date.now() })
     });
-    pollLiveChatData();
+    pollLiveChatData(true);
   } catch (_e) {}
 }
 
-async function pollLiveChatData() {
-  if (!activeLiveChatRoom) return;
+async function pollLiveChatData(forceMarkRead = false) {
+  if (!activeLiveChatRoom || !isAppUnlocked) return;
   try {
     const res = await fetch(liveChatUrl(activeLiveChatRoom));
     const data = await res.json();
     if (!data) return;
 
+    const messages = data.messages || [];
+    const lastMsg = messages.length ? messages[messages.length - 1] : null;
+    const seenKey = `sevgilimChatSeen_${activeLiveChatRoom}`;
+    const isModalOpen = !document.getElementById("liveChatModalBackdrop").classList.contains("hidden");
+
+    if (isModalOpen || forceMarkRead) {
+      if (lastMsg && lastMsg.id) {
+        localStorage.setItem(seenKey, lastMsg.id);
+      }
+      updateUnreadChatBadge(0);
+    } else if (lastMsg && lastMsg.id) {
+      const lastSeenId = localStorage.getItem(seenKey) || "";
+      if (!lastSeenId) {
+        localStorage.setItem(seenKey, lastMsg.id);
+      } else if (lastSeenId !== lastMsg.id) {
+        const seenIdx = messages.findIndex(m => m.id === lastSeenId);
+        const unreadCount = seenIdx >= 0 ? (messages.length - 1 - seenIdx) : 1;
+        updateUnreadChatBadge(unreadCount);
+      }
+    }
+
+    const sig = `${messages.length}_${lastMsg ? lastMsg.id : "empty"}`;
+    if (sig === lastRenderedChatSignature) return;
+    lastRenderedChatSignature = sig;
+
     const feed = document.getElementById("liveChatFeed");
     feed.innerHTML = "";
-    (data.messages || []).forEach((msg) => {
+    messages.forEach((msg) => {
       const isMert = msg.author === "Mert";
       const bubble = document.createElement("div");
       bubble.style.padding = "7px 11px";

@@ -12,7 +12,7 @@
 <div id="progressBar"></div>
 <div id="fireworksLayer"></div>
 
-<audio id="bgmusic" loop>
+<audio id="bgmusic" preload="metadata">
 <source src="Rafat Hasanlı - Eriyorum (320 kbps).mp3" type="audio/mpeg">
 </audio>
 
@@ -25,6 +25,7 @@
 <a href="#sec-hisler">💖 Hislerim</a>
 <a href="#sec-zaman">⏳ Zaman Tüneli</a>
 <a href="#sec-hayaller">🌍 Hayaller</a>
+<a href="#sec-kavanoz">🫙 Kavanoz</a>
 <a href="#sec-hatira">🦊 Hatıralar</a>
 <a href="#sec-galeri">📸 Galeri</a>
 <a href="#sec-surpriz-kose">✨ Sürprizler</a>
@@ -32,16 +33,18 @@
 
 <!-- SAĞ ÜST HIZLI KONTROL & OYUN MENÜSÜ -->
 <div class="top-controls">
-<span class="music-tag hidden" id="musicTag">🎵 Eriyorum</span>
+<span class="music-tag hidden" id="musicTag" onclick="openMusicPlayerModal()" title="Müzik Oynatıcıyı Aç">🎵 Eriyorum</span>
 <button class="icon-btn hidden" id="menuToggleBtn" onclick="toggleControlMenu(event)" title="Hızlı Menü & Kontroller">✨</button>
 
 <div class="menu-dropdown-box hidden-menu" id="controlMenuDropdown">
 <span class="menu-group-title">💌 ANILAR & NOTLAR</span>
 <button type="button" class="menu-item-btn" onclick="openLiveChatModal()">💬 Canlı Sohbet Odası</button>
 <button type="button" class="menu-item-btn" onclick="openNotesModal()">💌 Ortak Not Panosu</button>
+<button type="button" class="menu-item-btn" onclick="openTimeCapsuleModal()">⏳ Zaman Kapsülü Mektupları</button>
 <button type="button" class="menu-item-btn" onclick="openVoiceModal()">🎙️ Sesli Mesajlar</button>
 <button type="button" class="menu-item-btn" onclick="openCloudGalleryModal()">🖼️ Bulut Foto Galeri</button>
 <button type="button" class="menu-item-btn" onclick="openCalendarModal()">📅 Fotoğraf Takvimi</button>
+<button type="button" class="menu-item-btn" onclick="openPlacesModal()">📍 Ortak Anı Haritamız</button>
 <div class="menu-divider"></div>
 <span class="menu-group-title">🎬 MEDYA & AKTİVİTE</span>
 <button type="button" class="menu-item-btn" onclick="openWheelModal()">🎡 Bugün Ne Yapalım?</button>
@@ -57,6 +60,7 @@
 <div class="menu-divider"></div>
 <button type="button" class="menu-item-btn" id="menuMusicBtn" onclick="toggleMusic()">🎵 Müziği Aç / Kapat</button>
 <button type="button" class="menu-item-btn" onclick="temaDegistir()">🎨 Tema Değiştir</button>
+<button type="button" class="menu-item-btn" onclick="lockSiteSession()">🔒 Ekranı Kilitle</button>
 </div>
 </div>
 
@@ -84,6 +88,10 @@ Birlikte geçen zamanın, biriken anıların ve kurulan hayallerin küçük bir 
 
 <div class="login-form-box">
 <input type="password" id="password" placeholder="Şifremizi gir sevgilim..." onkeydown="if(event.key==='Enter') checkPassword()">
+<label class="remember-row">
+  <input type="checkbox" id="rememberDeviceCheck" checked>
+  <span>🔐 Bu cihazda oturumu hatırla</span>
+</label>
 <button onclick="checkPassword()">Kalbine Giriş Yap ❤️</button>
 </div>
 </div>
@@ -232,10 +240,10 @@ Sen benim iyikimsin. En güzel tesadüfümsün. En kıymetlimsin.<br><br>
 
 <h3 class="sub-section-heading">🎂 Doğum Günü Sayaçlarımız</h3>
 <div class="bday-grid">
-<div class="bday-card">
+<div class="bday-card" id="mertBdayCard">
 <div class="bday-name">🥳 Mert'in Doğum Günü</div>
 <div class="bday-sub" id="mertBdayDate">10.09.2005</div>
-<div class="bday-mini-counter">
+<div class="bday-mini-counter" id="mertCounterRow">
 <div class="bday-unit"><span id="mertDays">0</span><small>Gün</small></div>
 <div class="bday-unit"><span id="mertHours">0</span><small>Saat</small></div>
 <div class="bday-unit"><span id="mertMins">0</span><small>Dk</small></div>
@@ -243,10 +251,10 @@ Sen benim iyikimsin. En güzel tesadüfümsün. En kıymetlimsin.<br><br>
 </div>
 </div>
 
-<div class="bday-card">
+<div class="bday-card" id="ilaydaBdayCard">
 <div class="bday-name">💖 İlayda'nın Doğum Günü</div>
 <div class="bday-sub" id="ilaydaBdayDate">03.07.2006</div>
-<div class="bday-mini-counter">
+<div class="bday-mini-counter" id="ilaydaCounterRow">
 <div class="bday-unit"><span id="ilaydaDays">0</span><small>Gün</small></div>
 <div class="bday-unit"><span id="ilaydaHours">0</span><small>Saat</small></div>
 <div class="bday-unit"><span id="ilaydaMins">0</span><small>Dk</small></div>
@@ -257,10 +265,10 @@ Sen benim iyikimsin. En güzel tesadüfümsün. En kıymetlimsin.<br><br>
 
 <h3 class="sub-section-heading">💘 Özel Gün Sayaçlarımız</h3>
 <div class="bday-grid">
-<div class="bday-card">
+<div class="bday-card" id="annivCard">
 <div class="bday-name">💍 27 Mart Yıl Dönümümüz</div>
 <div class="bday-sub" id="annivDateSub">27.03</div>
-<div class="bday-mini-counter">
+<div class="bday-mini-counter" id="annivCounterRow">
 <div class="bday-unit"><span id="annivDays">0</span><small>Gün</small></div>
 <div class="bday-unit"><span id="annivHours">0</span><small>Saat</small></div>
 <div class="bday-unit"><span id="annivMins">0</span><small>Dk</small></div>
@@ -268,10 +276,10 @@ Sen benim iyikimsin. En güzel tesadüfümsün. En kıymetlimsin.<br><br>
 </div>
 </div>
 
-<div class="bday-card">
+<div class="bday-card" id="valCard">
 <div class="bday-name">🌹 14 Şubat Sevgililer Günü</div>
 <div class="bday-sub" id="valentineDateSub">14.02</div>
-<div class="bday-mini-counter">
+<div class="bday-mini-counter" id="valCounterRow">
 <div class="bday-unit"><span id="valDays">0</span><small>Gün</small></div>
 <div class="bday-unit"><span id="valHours">0</span><small>Saat</small></div>
 <div class="bday-unit"><span id="valMins">0</span><small>Dk</small></div>
@@ -284,13 +292,12 @@ Sen benim iyikimsin. En güzel tesadüfümsün. En kıymetlimsin.<br><br>
 
 <div class="section-divider"><span>✨ 🌍 ✨</span></div>
 
-<!-- BÖLÜM 5: HAYALLERİMİZ (SABİT YÜKSEKLİK - SIFIRDAN KENDİ LİSTEMİZ) -->
+<!-- BÖLÜM 5: HAYALLERİMİZ -->
 <section class="section" id="sec-hayaller">
   <div class="section-tag">GELECEK PLANLARIMIZ</div>
   <h2>🌍 Bir Gün Birlikte</h2>
 
   <div class="letter" style="max-width:760px; margin:0 auto;">
-    <!-- ÜST BİLGİ & İLERLEME ÇUBUĞU -->
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
       <span style="font-size:13.5px; color:var(--text-muted);">Birlikte gerçekleştireceğimiz hayalleri ekle ✨</span>
       <span id="bucketProgressText" style="font-size:13px; font-weight:700; color:var(--accent-gold);">0 / 0 Gerçekleşti</span>
@@ -300,7 +307,6 @@ Sen benim iyikimsin. En güzel tesadüfümsün. En kıymetlimsin.<br><br>
       <div id="bucketProgressBar" style="width:0%; height:100%; background:linear-gradient(90deg, #ff4d79, #f6bd60); transition:width 0.35s ease;"></div>
     </div>
 
-    <!-- YENİ HAYAL YAZMA KUTUSU -->
     <div style="display:flex; gap:8px; margin-bottom:14px;">
       <input
         type="text"
@@ -318,14 +324,12 @@ Sen benim iyikimsin. En güzel tesadüfümsün. En kıymetlimsin.<br><br>
       </button>
     </div>
 
-    <!-- FİLTRE BUTONLARI -->
     <div style="display:flex; gap:8px; justify-content:center; margin-bottom:14px; flex-wrap:wrap;">
       <button type="button" id="bucketFilterAll" class="mode-pill-btn active-mode" onclick="setBucketFilter('all')">✨ Hepsi</button>
       <button type="button" id="bucketFilterTodo" class="mode-pill-btn" onclick="setBucketFilter('todo')">⏳ Yapılacaklar</button>
       <button type="button" id="bucketFilterDone" class="mode-pill-btn" onclick="setBucketFilter('done')">✅ Gerçekleşenler</button>
     </div>
 
-    <!-- SABİT YÜKSEKLİKLİ KUTU (SAYFAYI UZATMAZ, KENDİ İÇİNDE KAYAR) -->
     <div
       id="customBucketGrid"
       class="dreams-grid"
@@ -335,6 +339,51 @@ Sen benim iyikimsin. En güzel tesadüfümsün. En kıymetlimsin.<br><br>
         Henüz plan eklenmedi. Yukarıdan ilk hayalinizi ekleyin! ❤️
       </p>
     </div>
+  </div>
+</section>
+
+<div class="section-divider"><span>✨ 🫙 ✨</span></div>
+
+<!-- BÖLÜM: SENİ SEVMEMİN SEBEPLERİ ANI KAVANOZU -->
+<section class="section" id="sec-kavanoz">
+  <div class="section-tag">KALBİMİZİN KAVANOZU</div>
+  <h2>🫙 Seni Sevmemin Sebepleri</h2>
+  <div class="letter" style="max-width:760px; margin:0 auto;">
+    <p style="font-size:14.5px; color:var(--text-muted); margin-bottom:12px;">
+      Kavanoza dokun ve içinden sana özel bir sevgi notu çek! İstersen sen de yeni bir sebep ekleyebilirsin. ✨
+    </p>
+    <div class="love-jar-stage">
+      <button type="button" class="glass-jar-btn" id="loveJarBtn" onclick="pullFromLoveJar()" title="Kavanozdan Not Çek">
+        <div class="glass-jar-lid"></div>
+        <div class="glass-jar-ribbon"></div>
+        <div class="glass-jar-hearts">💌❤️<br>💖✨💕</div>
+        <span style="font-size:11.5px;color:#ffe5b4;font-weight:700;margin-top:6px;">Dokun & Çek</span>
+      </button>
+
+      <div class="jar-paper-slip" id="jarPaperResult">
+        ✨ Kavanoza dokunarak içindeki sebeplerden birini çıkar...
+      </div>
+    </div>
+
+    <div class="menu-divider" style="margin:20px 0;"></div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+      <select id="jarAuthorSelect" style="max-width:130px; margin-top:0; padding:10px; font-size:13.5px;">
+        <option value="Mert">💙 Mert</option>
+        <option value="İlayda">💖 İlayda</option>
+      </select>
+      <input
+        type="text"
+        id="newJarReasonInput"
+        placeholder="Kavanoza yeni bir sebep at... (örn: Gülüşün dünyamı güzelleştiriyor)"
+        onkeydown="if(event.key==='Enter') addReasonToLoveJar()"
+        style="flex:1; min-width:210px; margin-top:0; padding:10px 14px; font-size:14px;"
+      />
+      <button type="button" onclick="addReasonToLoveJar()" style="margin-top:0; padding:10px 18px; font-size:14px;">
+        🫙 Kavanoza At
+      </button>
+    </div>
+    <p id="jarStatusText" style="font-size:12.5px; color:#80ed99; margin-top:8px; min-height:18px;"></p>
   </div>
 </section>
 
@@ -376,6 +425,7 @@ Bazı fotoğraflar sadece fotoğraf değildir. Bir günü, bir gülüşü, bir s
 </div>
 <button onclick="sonrakiFoto()" title="Sonraki Fotoğraf">❯</button>
 </div>
+<p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">💡 Fotoğrafı parmağınla sağa/sola kaydırarak da geçebilirsin</p>
 
 <div class="gallery-controls">
 <button class="sub-btn" id="autoSlideBtn" onclick="toggleAutoSlide()">▶️ Otomatik Slayt</button>
@@ -387,7 +437,7 @@ Bazı fotoğraflar sadece fotoğraf değildir. Bir günü, bir gülüşü, bir s
 
 <div class="section-divider"><span>✨ 🎡 ✨</span></div>
 
-<!-- YENİ BÖLÜM: GÜNLÜK SÜRPRİZLER, ÇARK & ANI KÖŞESİ -->
+<!-- BÖLÜM 8: GÜNLÜK SÜRPRİZLER, ÇARK & ANI KÖŞESİ -->
 <section class="section" id="sec-surpriz-kose">
 <div class="section-tag">HER GÜNE ÖZEL</div>
 <h2>✨ Günlük Sürpriz & Anı Köşemiz</h2>
@@ -409,13 +459,15 @@ Bazı fotoğraflar sadece fotoğraf değildir. Bir günü, bir gülüşü, bir s
 </div>
 <div class="menu-divider" style="margin:4px 0;"></div>
 <div>
-<span style="font-size:12px;font-weight:800;color:#72efdd;letter-spacing:1px;">🕰️ GEÇEN YIL BUGÜN / ANI KÖŞESİ</span>
+<span style="font-size:12px;font-weight:800;color:#72efdd;letter-spacing:1px;">🕰️ ANI KÖŞEMİZ</span>
 <p id="onThisDayText" style="font-size:14px;color:var(--text-muted);margin-top:6px;"></p>
 </div>
 </div>
 </div>
 
 <div class="gallery-controls">
+<button type="button" class="sub-btn gold-outline-btn" onclick="openTimeCapsuleModal()">⏳ Zaman Kapsülü Mektupları</button>
+<button type="button" class="sub-btn gold-outline-btn" onclick="openPlacesModal()">📍 Ortak Anı Haritamız</button>
 <button type="button" class="sub-btn gold-outline-btn" onclick="openWheelModal()">🎡 Bugün Ne Yapalım? Çarkı</button>
 <button type="button" class="sub-btn gold-outline-btn" onclick="openVoiceModal()">🎙️ Sesli Mesaj Bırak</button>
 <button type="button" class="sub-btn gold-outline-btn" onclick="openCalendarModal()">📅 Fotoğraf Takvimi</button>
@@ -424,7 +476,7 @@ Bazı fotoğraflar sadece fotoğraf değildir. Bir günü, bir gülüşü, bir s
 
 <div class="section-divider"><span>✨ ⭐ ✨</span></div>
 
-<!-- BÖLÜM 8 & 9: DİLEK YILDIZI & GELECEĞE DOĞRU -->
+<!-- BÖLÜM 9: DİLEK YILDIZI & GELECEĞE DOĞRU -->
 <section class="section">
 <div class="dual-editorial-grid">
 <div class="letter wish-card">
@@ -483,6 +535,62 @@ Sen bu evrenin, bu dünyanın ve en önemlisi benim en güzel sevgilimsin ❤️
 
 </div>
 
+<!-- ZAMAN KAPSÜLÜ MEKTUPLARI MODALI -->
+<div id="timeCapsuleModalBackdrop" class="game-window-backdrop hidden" onclick="if(event.target.id==='timeCapsuleModalBackdrop') closeTimeCapsuleModal()">
+<div class="game-window-card">
+<div class="game-window-top">
+<h2 style="margin:0;font-size:1.45rem;">⏳ Zaman Kapsülü Mektupları</h2>
+<button type="button" class="sub-btn" onclick="closeTimeCapsuleModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
+</div>
+<p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">
+İleri bir tarih seçip birbirinize mühürlü bir mektup bırakın. Seçilen tarih ve saat gelene kadar kilitli kalır! 🔒✨
+</p>
+<div class="note-author-row">
+<button type="button" id="capAuthorMert" class="author-pill active-mert" onclick="setCapsuleAuthor('Mert')">💙 Mert Mühürlüyor</button>
+<button type="button" id="capAuthorIlayda" class="author-pill" onclick="setCapsuleAuthor('İlayda')">💖 İlayda Mühürlüyor</button>
+</div>
+<input type="text" id="capsuleTitleInput" placeholder="Kapsül Başlığı (örn: 1. Yıl Dönümümüze Özel 💍)" style="margin-top:8px;">
+<div style="margin-top:10px;text-align:left;">
+<label style="font-size:12.5px;color:var(--accent-gold);font-weight:700;padding-left:4px;">📅 Kilidin Açılacağı Tarih & Saat:</label>
+<input type="datetime-local" id="capsuleUnlockInput" style="margin-top:4px;">
+</div>
+<textarea id="capsuleMessageInput" placeholder="Gelecekteki sevgiline satırlarını yaz... ❤️" style="margin-top:10px;"></textarea>
+<button type="button" id="saveCapsuleBtn" onclick="saveTimeCapsule()" style="padding:11px 24px;font-size:15px;">🔒 Kapsülü Mühürle & Kaydet</button>
+<p id="capsuleStatusText" style="font-size:12.5px;color:#80ed99;margin-top:8px;min-height:18px;"></p>
+<div id="timeCapsulesFeed" class="notes-feed" style="max-height:360px;"></div>
+</div>
+</div>
+
+<!-- ORTAK ANI HARİTAMIZ MODALI -->
+<div id="placesModalBackdrop" class="game-window-backdrop hidden" onclick="if(event.target.id==='placesModalBackdrop') closePlacesModal()">
+<div class="game-window-card">
+<div class="game-window-top">
+<h2 style="margin:0;font-size:1.45rem;">📍 Ortak Anı Haritamız</h2>
+<button type="button" class="sub-btn" onclick="closePlacesModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
+</div>
+<p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">
+Birlikte gittiğimiz en güzel mekânları ve gelecekte el ele gideceğimiz şehirleri/kafeleri kaydedelim! 🌍❤️
+</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+<input type="text" id="placeNameInput" placeholder="Mekân / Şehir Adı (örn: Kapadokya)" style="flex:1;min-width:180px;margin-top:0;padding:11px;font-size:14px;">
+<select id="placeStatusSelect" style="max-width:155px;margin-top:0;padding:11px;font-size:14px;">
+<option value="visited">✅ Gittik</option>
+<option value="wishlist">🗺️ Gideceğiz</option>
+</select>
+</div>
+<input type="text" id="placeNoteInput" placeholder="Kısa anı notu veya tarih (örn: İlk kahvemiz ☕)" style="margin-top:8px;padding:11px;font-size:14px;">
+<button type="button" onclick="addPlaceItem()" style="padding:10px 22px;font-size:14.5px;margin-top:10px;">📍 Haritaya Ekle</button>
+
+<div class="mode-pills" style="margin-top:14px;">
+<button type="button" id="placeFilterAll" class="mode-pill-btn active-mode" onclick="setPlaceFilter('all')">🌍 Tümü</button>
+<button type="button" id="placeFilterVisited" class="mode-pill-btn" onclick="setPlaceFilter('visited')">✅ Gittiklerimiz</button>
+<button type="button" id="placeFilterWishlist" class="mode-pill-btn" onclick="setPlaceFilter('wishlist')">🗺️ Gideceklerimiz</button>
+</div>
+
+<div id="placesListContainer" class="notes-feed" style="max-height:340px;"></div>
+</div>
+</div>
+
 <!-- DİZİ & FİLM TAKİBİ PENCERESİ -->
 <div id="movieModalBackdrop" class="game-window-backdrop hidden" onclick="if(event.target.id==='movieModalBackdrop') closeMovieModal()">
 <div class="game-window-card">
@@ -499,32 +607,58 @@ Birlikte izlenecek veya izlenen film/dizileri ekleyin, durumunu işaretleyin ve 
 </div>
 </div>
 
-<!-- MÜZİK OYNATICI MODALI -->
+<!-- GELİŞMİŞ MÜZİK OYNATICI MODALI -->
 <div id="musicPlayerModalBackdrop" class="game-window-backdrop hidden" onclick="if(event.target.id==='musicPlayerModalBackdrop') closeMusicPlayerModal()">
 <div class="game-window-card" style="max-width:520px;">
 <div class="game-window-top">
-<h2 style="margin:0;font-size:1.45rem;">🎵 Müzik Oynatıcı & Ekle</h2>
+<h2 style="margin:0;font-size:1.45rem;">🎵 Ortak Müzik Oynatıcı</h2>
 <button type="button" class="sub-btn" onclick="closeMusicPlayerModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
 </div>
 <p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;margin-bottom:12px;">
-Favori şarkılarını çal, listeyi yönet veya telefondan yeni MP3 ekle! ✨
+Eklediğin şarkılar kalıcı olarak ortak listeye kaydedilir ve iki telefondan da silinmeden dinlenir! ✨
 </p>
 <div style="background:rgba(255,77,121,0.12);border:1px solid rgba(246,189,96,0.35);border-radius:18px;padding:16px;text-align:center;margin-bottom:14px;">
-<div id="playerSongTitle" style="font-size:16px;font-weight:700;color:var(--accent-gold);margin-bottom:6px;">Rafat Hasanlı - Eriyorum</div>
-<div style="display:flex;justify-content:center;gap:10px;align-items:center;margin-top:10px;">
+<div id="playerSongTitle" style="font-size:16px;font-weight:700;color:var(--accent-gold);margin-bottom:8px;">Rafat Hasanlı - Eriyorum</div>
+
+<div style="padding:0 6px;">
+<input type="range" id="musicSeekSlider" class="music-range" min="0" max="100" value="0" oninput="seekMusicTrack(this.value)">
+<div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);">
+<span id="musicCurrentTimeEl">00:00</span>
+<span id="musicDurationEl">00:00</span>
+</div>
+</div>
+
+<div style="display:flex;justify-content:center;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap;">
 <button type="button" class="sub-btn" onclick="playPrevSong()" style="margin-top:0;padding:8px 14px;">⏮️</button>
-<button type="button" class="sub-btn" onclick="toggleMusic()" id="playerPlayPauseBtn" style="margin-top:0;padding:10px 20px;background:var(--accent);color:#fff;">⏸️ Durdur</button>
+<button type="button" class="sub-btn" onclick="toggleMusic()" id="playerPlayPauseBtn" style="margin-top:0;padding:10px 20px;background:var(--accent);color:#fff;">▶️ Başlat</button>
 <button type="button" class="sub-btn" onclick="playNextSong()" style="margin-top:0;padding:8px 14px;">⏭️</button>
 </div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);flex-wrap:wrap;">
+<button type="button" id="musicLoopModeBtn" class="sub-btn" onclick="toggleMusicLoopMode()" style="margin-top:0;padding:6px 12px;font-size:12.5px;">🔂 Tek Şarkı Tekrarı</button>
+<div style="display:flex;align-items:center;gap:6px;flex:1;min-width:140px;">
+<span style="font-size:14px;">🔊</span>
+<input type="range" id="musicVolumeSlider" class="music-range" min="0" max="100" value="100" oninput="changeMusicVolume(this.value)">
+<span id="musicVolumeValEl" style="font-size:11.5px;color:var(--accent-gold);min-width:34px;">%100</span>
 </div>
+</div>
+</div>
+
 <div style="margin-bottom:14px;">
 <label for="newMp3FileInput" class="upload-label-btn" style="width:100%;">
-📱 Telefonda MP3 Seç & Listeye Kalıcı Ekle
+📱 Cihazdan Müzik Seç & Kalıcı Ekle (Boyut Sınırı Yok)
 </label>
 <input type="file" id="newMp3FileInput" accept="audio/*" class="hidden" onchange="handleNewMusicUpload(event)">
+<div id="musicUploadProgressWrap" class="hidden" style="margin-top:10px;">
+  <div style="width:100%;height:7px;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden;">
+    <div id="musicUploadProgressBar" style="width:0%;height:100%;background:linear-gradient(90deg,#ff4d79,#f6bd60);transition:width 0.2s ease;"></div>
+  </div>
 </div>
+<p id="musicUploadStatus" style="font-size:12.5px;color:var(--accent-gold);margin-top:6px;min-height:18px;"></p>
+</div>
+
 <div style="text-align:left;">
-<p style="font-size:13.5px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">📋 Çalma Listesi</p>
+<p style="font-size:13.5px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">📋 Ortak Çalma Listemiz</p>
 <div id="playlistContainer" style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;background:rgba(12,5,16,0.55);padding:10px;border-radius:14px;border:1px solid rgba(255,255,255,0.1);"></div>
 </div>
 </div>
@@ -538,7 +672,7 @@ Favori şarkılarını çal, listeyi yönet veya telefondan yeni MP3 ekle! ✨
 <button type="button" class="sub-btn" onclick="closeNotesModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
 </div>
 <p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">
-Buraya yazı ve fotoğraf bırak; telefonundan yüklediğin an buluta kaydedilir, o girdiğinde hemen görür. ❤️
+Buraya yazı ve fotoğraf bırak; cihazından yüklediğin an buluta kaydedilir, o girdiğinde hemen görür. ❤️
 </p>
 <div class="note-author-row">
 <button type="button" id="noteAuthorMert" class="author-pill active-mert" onclick="setNoteAuthor('Mert')">💙 Mert Yazıyor</button>
@@ -546,7 +680,7 @@ Buraya yazı ve fotoğraf bırak; telefonundan yüklediğin an buluta kaydedilir
 </div>
 <textarea id="sharedNoteInput" placeholder="Ona küçük bir not, güzel bir söz veya anı bırak... ❤️"></textarea>
 <div>
-<label for="notePhotoFile" class="upload-label-btn">📷 Telefondan Fotoğraf Ekle (İsteğe Bağlı)</label>
+<label for="notePhotoFile" class="upload-label-btn">📷 Cihazdan Fotoğraf Ekle (İsteğe Bağlı)</label>
 <input type="file" id="notePhotoFile" accept="image/*" class="hidden" onchange="handleNotePhotoSelect(event)">
 <div id="notePhotoPreviewWrap" class="hidden" style="margin-top:10px;">
 <img id="notePhotoPreviewImg" src="" alt="Önizleme" style="max-height:150px;border-radius:12px;">
@@ -570,11 +704,11 @@ Buraya yazı ve fotoğraf bırak; telefonundan yüklediğin an buluta kaydedilir
 <button type="button" class="sub-btn" onclick="closeCloudGalleryModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
 </div>
 <p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">
-Telefondan seçtiğiniz fotoğrafları buraya atın; ikiniz de istediğiniz zaman açıp bakabilirsiniz. ✨
+Cihazdan seçtiğiniz fotoğrafları buraya atın; ikiniz de istediğiniz zaman açıp bakabilirsiniz. ✨
 </p>
 <input type="text" id="cloudPhotoCaptionInput" placeholder="Fotoğraf açıklaması (örn: Bugünkü kahvemiz ☕)" style="margin-top:10px;padding:11px;font-size:14.5px;">
 <label for="cloudGalleryFileInput" class="upload-label-btn">
-📤 Telefondan Fotoğraf Seç & Galeriye At
+📤 Cihazdan Fotoğraf Seç & Galeriye At
 </label>
 <input type="file" id="cloudGalleryFileInput" accept="image/*" multiple class="hidden" onchange="handleCloudGalleryUpload(event)">
 <p id="cloudGalleryStatus" style="font-size:12.5px;color:#80ed99;margin-top:8px;min-height:18px;"></p>
@@ -745,9 +879,9 @@ Telefondan seçtiğiniz fotoğrafları buraya atın; ikiniz de istediğiniz zama
 <p id="memLiveStatusText" style="font-size:12.5px;color:#72efdd;margin-bottom:6px;">Oda kodu seçilmedi</p>
 </div>
 <div class="scoreboard">
-<span style="color:#a0c4ff;" id="memScore1Lbl">💙 Mert/P1: <b id="memScore1El">0</b></span>
-<span style="color:#f6bd60;" id="memTurnLbl">Sıra: Sen</span>
-<span style="color:#ff9bc8;" id="memScore2Lbl">💖 İlayda/P2: <b id="memScore2El">0</b></span>
+<span style="color:#a0c4ff;" id="memScore1Lbl">⭐ Skor: <b id="memScore1El">0</b></span>
+<span style="color:#f6bd60;" id="memTurnLbl">Eşleşen: 0 / 10</span>
+<span style="color:#ff9bc8;" id="memScore2Lbl">🔥 Seri: <b id="memScore2El">0</b></span>
 </div>
 <div class="trivia-stage">
 <div id="memGrid" class="mem-grid"></div>
@@ -806,7 +940,7 @@ Telefondan seçtiğiniz fotoğrafları buraya atın; ikiniz de istediğiniz zama
 <button type="button" class="sub-btn" onclick="closeLiveChatModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
 </div>
 <p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;">
-Aynı oda koduyla bağlanarak anlık mesajlaşabilirsiniz! ❤️
+Aynı oda koduyla bağlanarak anlık mesajlaşabilirsiniz! Oda kodunuz otomatik hatırlanır ve pencere kapalıyken mesaj gelirse bildirim alırsınız. ❤️
 </p>
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0;">
 <input type="text" id="liveChatRoomInput" placeholder="Oda Kodu (örn: ilaydamert27)" style="max-width:210px;margin-top:0;padding:10px;font-size:14px;">
@@ -858,7 +992,7 @@ Aynı oda koduyla bağlanarak anlık mesajlaşabilirsiniz! ❤️
 <h2 style="margin:0;font-size:1.45rem;">🎙️ Ortak Sesli Mesajlarımız</h2>
 <button type="button" class="sub-btn" onclick="closeVoiceModal()" style="margin-top:0;padding:8px 14px;font-size:13.5px;">✕ Kapat</button>
 </div>
-<p style="font-size:13.5px;color:var(--text-muted);margin-bottom:12px;">Mikrofona basıp birbirinize sesli anı bırakın! ❤️ (En fazla 30 sn)</p>
+<p style="font-size:13.5px;color:var(--text-muted);margin-bottom:12px;">Mikrofona basıp birbirinize sesli anı bırakın! ❤️ (En fazla 30 sn · iPhone & Android Uyumlu)</p>
 <div class="note-author-row" style="margin-bottom:10px;">
 <button type="button" id="voiceAuthorMert" class="author-pill active-mert" onclick="setVoiceAuthor('Mert')">💙 Mert Konuşuyor</button>
 <button type="button" id="voiceAuthorIlayda" class="author-pill" onclick="setVoiceAuthor('İlayda')">💖 İlayda Konuşuyor</button>
@@ -897,6 +1031,7 @@ Aynı oda koduyla bağlanarak anlık mesajlaşabilirsiniz! ❤️
 <div id="floatingLiveChatWidget" style="display:none; position:fixed; bottom:78px; right:22px; z-index:9999;">
 <button type="button" class="floating-chat-pill" onclick="openLiveChatModal()">
 💬 Canlı Sohbet
+<span id="chatUnreadBadge" class="chat-unread-badge hidden">0</span>
 </button>
 </div>
 
